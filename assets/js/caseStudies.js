@@ -89,13 +89,13 @@ const caseStudies = {
     fr: {
       problem: "Suivre l'actualité demande de lire, résumer, traduire et archiver de nombreux articles à la main.",
       solution: "Quatre agents Python (collecte, résumé avec GPT-4, traduction avec GPT-4, publication dans Notion) coordonnés par un superviseur, avec relance automatique en cas d'échec et rapport de traitement.",
-      role: "Conception de l'architecture multi-agents et développement.",
+      role: "Projet d'équipe. Lead développeur : conception de l'architecture multi-agents, répartition des tâches entre les membres de l'équipe et développement.",
       result: "Une chaîne entièrement automatisée, de l'URL de l'article jusqu'à la page Notion, en 8 langues, déployable avec Docker."
     },
     en: {
       problem: "Keeping up with the news means reading, summarising, translating and filing many articles by hand.",
       solution: "Four Python agents (scraping, GPT-4 summaries, GPT-4 translation, Notion publishing) coordinated by a supervisor, with automatic retries on failure and a processing report.",
-      role: "Designed the multi-agent architecture and built it.",
+      role: "Team project. Lead developer: designed the multi-agent architecture, split the work across the team and contributed to development.",
       result: "A fully automated pipeline from article URL to Notion page, in 8 languages, deployable with Docker."
     }
   },
@@ -117,13 +117,13 @@ const caseStudies = {
     fr: {
       problem: "Suivre un stock de produits et sa valeur depuis son téléphone, sans passer par un tableur.",
       solution: "Une app React Native (Expo) avec ajout, modification et suppression de produits, calcul automatique des montants, statistiques min, max et total, et graphiques, connectée à une API Node.js/Express et PostgreSQL.",
-      role: "Conception et développement de l'application mobile et de l'API.",
+      role: "Projet réalisé seul : application mobile et API.",
       result: "Une application complète : catalogue, statistiques en temps réel et synchronisation par simple glissement vers le bas."
     },
     en: {
       problem: "Tracking product stock and its value from a phone, without a spreadsheet.",
       solution: "A React Native (Expo) app to add, edit and delete products, with automatic amount calculation, min, max and total statistics, and charts, backed by a Node.js/Express API and PostgreSQL.",
-      role: "Designed and built the mobile app and the API.",
+      role: "Built solo: mobile app and API.",
       result: "A complete app: catalogue, real-time statistics and pull-to-refresh sync."
     }
   }
