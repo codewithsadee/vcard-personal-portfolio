@@ -2,20 +2,20 @@ const projectsData = {
   "autoplan": {
     title: "AutoPlan ENI",
     category: "Full-Stack",
-    image: "./assets/images/capture adomc/miniature.png",
+    image: "./assets/images/capture-adomc/miniature.webp",
     github: "https://github.com/shanny-lala/CDC_ADOMC_EmploiDuTemps_ENI",
     demo: "",
     youtube: "https://youtu.be/j92P8c5s7J4",
     screenshots: [
-      { src: "./assets/images/capture adomc/interface connexion.png", caption: "Connexion", class: "desktop" },
-      { src: "./assets/images/capture adomc/dashboard.png", caption: "Tableau de Bord", class: "desktop" },
-      { src: "./assets/images/capture adomc/interfaces salles.png", caption: "Gestion des Salles", class: "desktop" },
-      { src: "./assets/images/capture adomc/interfaces enseignants.png", caption: "Gestion des Enseignants", class: "desktop" },
-      { src: "./assets/images/capture adomc/interface matiere.png", caption: "Configuration Matières", class: "desktop" },
-      { src: "./assets/images/capture adomc/interface groupe.png", caption: "Gestion des Groupes", class: "desktop" },
-      { src: "./assets/images/capture adomc/interface génération automatique des mes EDT.png", caption: "Configuration Génération", class: "desktop" },
-      { src: "./assets/images/capture adomc/génération d'emploi du temps 50%.png", caption: "En cours de génération", class: "desktop" },
-      { src: "./assets/images/capture adomc/Planing.png", caption: "Résultat (Planning)", class: "desktop" }
+      { src: "./assets/images/capture-adomc/interface-connexion.webp", caption: "Connexion", class: "desktop" },
+      { src: "./assets/images/capture-adomc/dashboard.webp", caption: "Tableau de Bord", class: "desktop" },
+      { src: "./assets/images/capture-adomc/interfaces-salles.webp", caption: "Gestion des Salles", class: "desktop" },
+      { src: "./assets/images/capture-adomc/interfaces-enseignants.webp", caption: "Gestion des Enseignants", class: "desktop" },
+      { src: "./assets/images/capture-adomc/interface-matiere.webp", caption: "Configuration Matières", class: "desktop" },
+      { src: "./assets/images/capture-adomc/interface-groupe.webp", caption: "Gestion des Groupes", class: "desktop" },
+      { src: "./assets/images/capture-adomc/interface-generation-automatique-des-mes-edt.webp", caption: "Configuration Génération", class: "desktop" },
+      { src: "./assets/images/capture-adomc/generation-d-emploi-du-temps-50.webp", caption: "En cours de génération", class: "desktop" },
+      { src: "./assets/images/capture-adomc/planing.webp", caption: "Résultat (Planning)", class: "desktop" }
     ],
     desc_fr: `<h3>1. Vue d'ensemble</h3>
 <p><strong>AutoPlan ENI</strong> est une solution complète de génération et de gestion automatique d'emplois du temps conçue spécifiquement pour l'École Nationale d'Informatique (ENI). Le système repose sur un puissant moteur de contraintes (CSP) couplé à une API moderne et une application multiplateforme.</p>
@@ -73,16 +73,16 @@ const projectsData = {
   "gestion-produits": {
     title: "Gestion de Produits",
     category: "Applications",
-    image: "./assets/images/capture react native/miniature.png",
+    image: "./assets/images/capture-react-native/miniature.webp",
     github: "https://github.com/shanny-lala/gestion-de-produits",
     demo: "",
     youtube: "",
     screenshots: [
-      { src: "./assets/images/capture react native/tableau de bord.jpg", caption: "Tableau de Bord" },
-      { src: "./assets/images/capture react native/les actions editer et supprimer.jpg", caption: "Actions (Éditer / Supprimer)" },
-      { src: "./assets/images/capture react native/editer un produit.jpg", caption: "Formulaire d'édition" },
-      { src: "./assets/images/capture react native/statistiques 1.jpg", caption: "Statistiques — Histogramme" },
-      { src: "./assets/images/capture react native/statistiques 2.jpg", caption: "Statistiques — Camembert" }
+      { src: "./assets/images/capture-react-native/tableau-de-bord.webp", caption: "Tableau de Bord" },
+      { src: "./assets/images/capture-react-native/les-actions-editer-et-supprimer.webp", caption: "Actions (Éditer / Supprimer)" },
+      { src: "./assets/images/capture-react-native/editer-un-produit.webp", caption: "Formulaire d'édition" },
+      { src: "./assets/images/capture-react-native/statistiques-1.webp", caption: "Statistiques — Histogramme" },
+      { src: "./assets/images/capture-react-native/statistiques-2.webp", caption: "Statistiques — Camembert" }
     ],
     desc_fr: `<h3>1. Vue d'ensemble</h3>
 <p><strong>Gestion de Produits</strong> est une application mobile full-stack de gestion d'inventaire développée avec <strong>React Native (Expo)</strong>. Elle permet de gérer un catalogue de produits avec les fonctionnalités CRUD complètes, des statistiques agrégées en temps réel et une visualisation graphique via histogramme et camembert.</p>
@@ -140,20 +140,20 @@ const projectsData = {
   "bg-remover": {
     title: "BG Remover Pro",
     category: "IA & Data",
-    image: "./assets/images/capture background remover/miniature.png",
+    image: "./assets/images/capture-background-remover/miniature.webp",
     github: "https://github.com/shanny-lala/bg-remover-pro",
     demo: "https://shanny01-bg-remover-api.hf.space",
     youtube: "https://youtu.be/PDmwpifNIvY",
     screenshots: [
-      { src: "./assets/images/capture background remover/capture 1.png", caption: "Interface Principale", class: "desktop" },
-      { src: "./assets/images/capture background remover/capture 2.png", caption: "Résultat IA (Transparent)", class: "desktop" },
-      { src: "./assets/images/capture background remover/capture 3.png", caption: "Outil Gomme / Canvas", class: "desktop" },
-      { src: "./assets/images/capture background remover/capture 4.png", caption: "Changement de fond", class: "desktop" },
-      { src: "./assets/images/capture background remover/mobile 1.jpg", caption: "Vue Mobile 1" },
-      { src: "./assets/images/capture background remover/mobile 2.jpg", caption: "Vue Mobile 2" },
-      { src: "./assets/images/capture background remover/mobile 3.jpg", caption: "Vue Mobile 3" },
-      { src: "./assets/images/capture background remover/mobile 4.jpg", caption: "Vue Mobile 4" },
-      { src: "./assets/images/capture background remover/image fond transparent.png", caption: "Export PNG", class: "desktop" }
+      { src: "./assets/images/capture-background-remover/capture-1.webp", caption: "Interface Principale", class: "desktop" },
+      { src: "./assets/images/capture-background-remover/capture-2.webp", caption: "Résultat IA (Transparent)", class: "desktop" },
+      { src: "./assets/images/capture-background-remover/capture-3.webp", caption: "Outil Gomme / Canvas", class: "desktop" },
+      { src: "./assets/images/capture-background-remover/capture-4.webp", caption: "Changement de fond", class: "desktop" },
+      { src: "./assets/images/capture-background-remover/mobile-1.webp", caption: "Vue Mobile 1" },
+      { src: "./assets/images/capture-background-remover/mobile-2.webp", caption: "Vue Mobile 2" },
+      { src: "./assets/images/capture-background-remover/mobile-3.webp", caption: "Vue Mobile 3" },
+      { src: "./assets/images/capture-background-remover/mobile-4.webp", caption: "Vue Mobile 4" },
+      { src: "./assets/images/capture-background-remover/image-fond-transparent.webp", caption: "Export PNG", class: "desktop" }
     ],
     desc_fr: `<h3>1. Aperçu de l'Application</h3>
 <p>Une application web full-stack qui supprime automatiquement l'arrière-plan des images grâce au modèle IA <strong>ISNet</strong> (via <code>rembg</code>). L'interface glassmorphism moderne permet également de retoucher le résultat, changer le fond en temps réel et télécharger l'image dans plusieurs formats.</p>
@@ -229,7 +229,7 @@ const projectsData = {
   "multi-agent": {
     title: "Plateforme Multi-Agents IA",
     category: "IA & Data",
-    image: "./assets/images/project_multi_agent.png",
+    image: "./assets/images/project-multi-agent.webp",
     github: "https://github.com/shanny-lala/ai-multi-agent-orchestrator",
     demo: "",
     youtube: "",
@@ -294,20 +294,20 @@ const projectsData = {
   "hotel-bpm": {
     title: "Hotel & Restaurant SOA — Life Smoothly",
     category: "Full-Stack",
-    image: "./assets/images/project_bpm.png",
+    image: "./assets/images/project-bpm.webp",
     github: "https://github.com/shanny-lala/hotel-soa",
     demo: "",
     youtube: "https://youtu.be/rNbR_hTxMvM",
     screenshots: [
-      { src: "./assets/images/capture bpm/1-Introduction arcitecture.png", caption: "Architecture SOA", class: "desktop" },
-      { src: "./assets/images/capture bpm/2- Tableau de bord(Miniature).png", caption: "Tableau de Bord", class: "desktop" },
-      { src: "./assets/images/capture bpm/3- Réservation.png", caption: "Gestion des réservations", class: "desktop" },
-      { src: "./assets/images/capture bpm/3 prime- Nouvelle Réservation.png", caption: "Nouvelle réservation", class: "desktop" },
-      { src: "./assets/images/capture bpm/4- Facturation et stock.png", caption: "Facturation & Stock", class: "desktop" },
-      { src: "./assets/images/capture bpm/5- Menage.png", caption: "Ménage & Entretien", class: "desktop" },
-      { src: "./assets/images/capture bpm/6- Restaurant.png", caption: "Restaurant", class: "desktop" },
-      { src: "./assets/images/capture bpm/7- N8n-automatisation facebook.png", caption: "Automatisation Facebook (n8n)", class: "desktop" },
-      { src: "./assets/images/capture bpm/8- Conclusion - BPMN.png", caption: "Diagrammes BPMN", class: "desktop" }
+      { src: "./assets/images/capture-bpm/1-introduction-arcitecture.webp", caption: "Architecture SOA", class: "desktop" },
+      { src: "./assets/images/capture-bpm/2-tableau-de-bord-miniature.webp", caption: "Tableau de Bord", class: "desktop" },
+      { src: "./assets/images/capture-bpm/3-reservation.webp", caption: "Gestion des réservations", class: "desktop" },
+      { src: "./assets/images/capture-bpm/3-prime-nouvelle-reservation.webp", caption: "Nouvelle réservation", class: "desktop" },
+      { src: "./assets/images/capture-bpm/4-facturation-et-stock.webp", caption: "Facturation & Stock", class: "desktop" },
+      { src: "./assets/images/capture-bpm/5-menage.webp", caption: "Ménage & Entretien", class: "desktop" },
+      { src: "./assets/images/capture-bpm/6-restaurant.webp", caption: "Restaurant", class: "desktop" },
+      { src: "./assets/images/capture-bpm/7-n8n-automatisation-facebook.webp", caption: "Automatisation Facebook (n8n)", class: "desktop" },
+      { src: "./assets/images/capture-bpm/8-conclusion-bpmn.webp", caption: "Diagrammes BPMN", class: "desktop" }
     ],
     desc_fr: `<h3>1. Vue d'ensemble</h3>
 <p><strong>Life Smoothly</strong> est un système complet de gestion d'hôtel et restaurant basé sur une <strong>Architecture Orientée Services (SOA)</strong> avec modélisation BPMN des processus métier. Il orchestre automatiquement tous les processus : réservation, facturation, ménage, gestion des stocks et suivi en temps réel via un tableau de bord.</p>
@@ -399,24 +399,24 @@ const projectsData = {
   "churn": {
     title: "Prédiction du Churn Telecom",
     category: "IA & Data",
-    image: "./assets/images/capture datamining/miniature.png",
+    image: "./assets/images/capture-datamining/miniature.webp",
     github: "https://github.com/shanny-lala/telco-churn-analysis-knime",
     demo: "",
     youtube: "",
-    report: "./assets/images/capture datamining/Rapport projet SID : DataMining_KNIME_ENI.pdf",
+    report: "./assets/images/capture-datamining/rapport-projet-sid-datamining-knime-eni.pdf",
     screenshots: [
-      { src: "./assets/images/capture datamining/Workflow ETL complet — noeuds 1 a 7 connectes et tous en vert.png", caption: "Workflow ETL complet", class: "desktop" },
-      { src: "./assets/images/capture datamining/Workflow complet — tous les noeuds connectes et en vert.png", caption: "Workflow ML complet", class: "desktop" },
-      { src: "./assets/images/capture datamining/CSV Reader — table de donnees (7 043 lignes x 21 colonnes).png", caption: "Dataset : 7 043 lignes × 21 colonnes", class: "desktop" },
-      { src: "./assets/images/capture datamining/Statistics — tableau des statistiques descriptives de toutes les colonnes.png", caption: "Statistiques descriptives", class: "desktop" },
-      { src: "./assets/images/capture datamining/Rule Engine — regle creant la colonne Churn_Num (0 ou 1).png", caption: "Feature Engineering — Churn_Num", class: "desktop" },
-      { src: "./assets/images/capture datamining/Arbre de decision visualise — Decision Tree View avec branches et noeuds.png", caption: "Arbre de Décision visualisé", class: "desktop" },
-      { src: "./assets/images/capture datamining/Scorer Decision Tree — matrice de confusion et metriques de performance.png", caption: "Scorer — Decision Tree", class: "desktop" },
-      { src: "./assets/images/capture datamining/Scorer Random Forest — matrice de confusion et metriques de performance.png", caption: "Scorer — Random Forest", class: "desktop" },
-      { src: "./assets/images/capture datamining/Courbe ROC — comparaison Decision Tree vs Random Forest.png", caption: "Courbe ROC — Comparaison des modèles", class: "desktop" },
-      { src: "./assets/images/capture datamining/K-Means — centres des 3 clusters et repartition des clients.png", caption: "K-Means : 3 clusters de clients", class: "desktop" },
-      { src: "./assets/images/capture datamining/Silhouette Coefficient — evaluation de la qualite des clusters.png", caption: "Coefficient de Silhouette", class: "desktop" },
-      { src: "./assets/images/capture datamining/Excel Writer — fichier resultats_churn.xlsx genere.png", caption: "Export Excel des prédictions", class: "desktop" }
+      { src: "./assets/images/capture-datamining/workflow-etl-complet-noeuds-1-a-7-connectes-et-tous-en-vert.webp", caption: "Workflow ETL complet", class: "desktop" },
+      { src: "./assets/images/capture-datamining/workflow-complet-tous-les-noeuds-connectes-et-en-vert.webp", caption: "Workflow ML complet", class: "desktop" },
+      { src: "./assets/images/capture-datamining/csv-reader-table-de-donnees-7-043-lignes-x-21-colonnes.webp", caption: "Dataset : 7 043 lignes × 21 colonnes", class: "desktop" },
+      { src: "./assets/images/capture-datamining/statistics-tableau-des-statistiques-descriptives-de-toutes-les-colonnes.webp", caption: "Statistiques descriptives", class: "desktop" },
+      { src: "./assets/images/capture-datamining/rule-engine-regle-creant-la-colonne-churn-num-0-ou-1.webp", caption: "Feature Engineering — Churn_Num", class: "desktop" },
+      { src: "./assets/images/capture-datamining/arbre-de-decision-visualise-decision-tree-view-avec-branches-et-noeuds.webp", caption: "Arbre de Décision visualisé", class: "desktop" },
+      { src: "./assets/images/capture-datamining/scorer-decision-tree-matrice-de-confusion-et-metriques-de-performance.webp", caption: "Scorer — Decision Tree", class: "desktop" },
+      { src: "./assets/images/capture-datamining/scorer-random-forest-matrice-de-confusion-et-metriques-de-performance.webp", caption: "Scorer — Random Forest", class: "desktop" },
+      { src: "./assets/images/capture-datamining/courbe-roc-comparaison-decision-tree-vs-random-forest.webp", caption: "Courbe ROC — Comparaison des modèles", class: "desktop" },
+      { src: "./assets/images/capture-datamining/k-means-centres-des-3-clusters-et-repartition-des-clients.webp", caption: "K-Means : 3 clusters de clients", class: "desktop" },
+      { src: "./assets/images/capture-datamining/silhouette-coefficient-evaluation-de-la-qualite-des-clusters.webp", caption: "Coefficient de Silhouette", class: "desktop" },
+      { src: "./assets/images/capture-datamining/excel-writer-fichier-resultats-churn-xlsx-genere.webp", caption: "Export Excel des prédictions", class: "desktop" }
     ],
     desc_fr: `<h3>1. Vue d'ensemble</h3>
 <p>Projet de <strong>Data Mining</strong> réalisé avec <strong>KNIME Analytics Platform</strong> dans le cadre du module <em>Systèmes d'Information Décisionnels (SID)</em> à l'ENI. L'objectif est de prédire et segmenter les <strong>7 043 clients</strong> d'un opérateur télécom américain susceptibles de résilier leur abonnement.</p>
@@ -488,12 +488,12 @@ const projectsData = {
   "irrigation": {
     title: "SMA Irrigation Intelligente",
     category: "IA & Data",
-    image: "./assets/images/capture sma/miniature.png",
+    image: "./assets/images/capture-sma/miniature.webp",
     github: "https://github.com/shanny-lala/smart-irrigation-sma",
     demo: "",
     youtube: "https://youtu.be/4XEiVhKXBgE",
     screenshots: [
-      { src: "./assets/images/capture sma/miniature.png", caption: "Aperçu de la simulation NetLogo", class: "desktop" }
+      { src: "./assets/images/capture-sma/miniature.webp", caption: "Aperçu de la simulation NetLogo", class: "desktop" }
     ],
     desc_fr: `<h3>1. Vue d'ensemble</h3>
 <p>Système Multi-Agents (SMA) simulant un réseau de capteurs IoT et un moteur de décision pour l'irrigation agricole de précision. Développé sous <strong>NetLogo 6.4.0</strong> (Java) dans le cadre du module Intelligence Artificielle et Systèmes Multi-Agents.</p>
@@ -553,23 +553,23 @@ const projectsData = {
   "e-collecte": {
     title: "Projet E-Collecte",
     category: "Full-Stack",
-    image: "./assets/images/capture e-collecte/miniature e-collecte.png",
+    image: "./assets/images/capture-e-collecte/miniature-e-collecte.webp",
     github: "https://github.com/shanny-lala/e-collecte-showcase",
     demo: "",
     youtube: "https://youtube.com/shorts/lKEkaF7jN48",
     screenshots: [
-      { src: "./assets/images/capture e-collecte/Intro 1.jpg", caption: "Écran d'introduction 1" },
-      { src: "./assets/images/capture e-collecte/Intro 2.jpg", caption: "Écran d'introduction 2" },
-      { src: "./assets/images/capture e-collecte/Intro 3.jpg", caption: "Écran d'introduction 3" },
-      { src: "./assets/images/capture e-collecte/Module iserp.jpg", caption: "Module ISERP" },
-      { src: "./assets/images/capture e-collecte/Types de formulaires.jpg", caption: "Types de formulaires" },
-      { src: "./assets/images/capture e-collecte/Détails de l'enquête.jpg", caption: "Détails de l'enquête" },
-      { src: "./assets/images/capture e-collecte/Analyse des réponses.jpg", caption: "Analyse des réponses" },
-      { src: "./assets/images/capture e-collecte/Analyse des réponse 2.jpg", caption: "Analyse des réponses (vue 2)" },
-      { src: "./assets/images/capture e-collecte/Gestions des utilisateurs.jpg", caption: "Gestion des utilisateurs" },
-      { src: "./assets/images/capture e-collecte/Mon profil admin.jpg", caption: "Profil administrateur" },
-      { src: "./assets/images/capture e-collecte/Statistique.jpg", caption: "Statistiques" },
-      { src: "./assets/images/capture e-collecte/Traçabilité.jpg", caption: "Traçabilité" }
+      { src: "./assets/images/capture-e-collecte/intro-1.webp", caption: "Écran d'introduction 1" },
+      { src: "./assets/images/capture-e-collecte/intro-2.webp", caption: "Écran d'introduction 2" },
+      { src: "./assets/images/capture-e-collecte/intro-3.webp", caption: "Écran d'introduction 3" },
+      { src: "./assets/images/capture-e-collecte/module-iserp.webp", caption: "Module ISERP" },
+      { src: "./assets/images/capture-e-collecte/types-de-formulaires.webp", caption: "Types de formulaires" },
+      { src: "./assets/images/capture-e-collecte/details-de-l-enquete.webp", caption: "Détails de l'enquête" },
+      { src: "./assets/images/capture-e-collecte/analyse-des-reponses.webp", caption: "Analyse des réponses" },
+      { src: "./assets/images/capture-e-collecte/analyse-des-reponse-2.webp", caption: "Analyse des réponses (vue 2)" },
+      { src: "./assets/images/capture-e-collecte/gestions-des-utilisateurs.webp", caption: "Gestion des utilisateurs" },
+      { src: "./assets/images/capture-e-collecte/mon-profil-admin.webp", caption: "Profil administrateur" },
+      { src: "./assets/images/capture-e-collecte/statistique.webp", caption: "Statistiques" },
+      { src: "./assets/images/capture-e-collecte/tracabilite.webp", caption: "Traçabilité" }
     ],
     desc_fr: `<h3>1. Vue d'ensemble</h3>
 <p><strong>E-COLLECTE ISERP</strong> est une application mobile de collecte de données sur le terrain, conçue pour les agents enquêteurs et les administrateurs. Elle permet la gestion complète du cycle de collecte : création de formulaires, saisie de données, suivi des agents, analyses statistiques et gestion des enquêtes ISERP.</p>
@@ -680,21 +680,21 @@ const projectsData = {
   "gke-mern": {
     title: "MERN sur Kubernetes/GKE",
     category: "Full-Stack",
-    image: "./assets/images/capture gcp/miniature.png",
+    image: "./assets/images/capture-gcp/miniature.webp",
     github: "https://github.com/shanny-lala/mern-k8s-gke",
     demo: "",
     youtube: "",
     screenshots: [
-      { src: "./assets/images/capture gcp/Le Déploiement Automatisé avec script d'automatisation, Vérification de la santé de l'API .png", caption: "Déploiement Automatisé", class: "desktop" },
-      { src: "./assets/images/capture gcp/Le Clou : L'Autoscaling HPA, Terminal 1 — Monitoring en temps réel, Terminal 2 — Test de charge Apache Benchmark.png", caption: "Autoscaling HPA", class: "desktop" },
-      { src: "./assets/images/capture gcp/dashboard capture 1.png", caption: "Dashboard 1", class: "desktop" },
-      { src: "./assets/images/capture gcp/dashboard capture 2.png", caption: "Dashboard 2", class: "desktop" },
-      { src: "./assets/images/capture gcp/tâches capture 1.png", caption: "Tâches 1", class: "desktop" },
-      { src: "./assets/images/capture gcp/tâches capture 2.png", caption: "Tâches 2", class: "desktop" },
-      { src: "./assets/images/capture gcp/formulaire création d' une nouvelle tâche.png", caption: "Formulaire création", class: "desktop" },
-      { src: "./assets/images/capture gcp/à propos capture 1.png", caption: "À propos 1", class: "desktop" },
-      { src: "./assets/images/capture gcp/à propos capture 2.png", caption: "À propos 2", class: "desktop" },
-      { src: "./assets/images/capture gcp/à propos capture 3.png", caption: "À propos 3", class: "desktop" }
+      { src: "./assets/images/capture-gcp/le-deploiement-automatise-avec-script-d-automatisation-verification-de-la-sante-de-l-api.webp", caption: "Déploiement Automatisé", class: "desktop" },
+      { src: "./assets/images/capture-gcp/le-clou-l-autoscaling-hpa-terminal-1-monitoring-en-temps-reel-terminal-2-test-de-charge-apache-benchmark.webp", caption: "Autoscaling HPA", class: "desktop" },
+      { src: "./assets/images/capture-gcp/dashboard-capture-1.webp", caption: "Dashboard 1", class: "desktop" },
+      { src: "./assets/images/capture-gcp/dashboard-capture-2.webp", caption: "Dashboard 2", class: "desktop" },
+      { src: "./assets/images/capture-gcp/taches-capture-1.webp", caption: "Tâches 1", class: "desktop" },
+      { src: "./assets/images/capture-gcp/taches-capture-2.webp", caption: "Tâches 2", class: "desktop" },
+      { src: "./assets/images/capture-gcp/formulaire-creation-d-une-nouvelle-tache.webp", caption: "Formulaire création", class: "desktop" },
+      { src: "./assets/images/capture-gcp/a-propos-capture-1.webp", caption: "À propos 1", class: "desktop" },
+      { src: "./assets/images/capture-gcp/a-propos-capture-2.webp", caption: "À propos 2", class: "desktop" },
+      { src: "./assets/images/capture-gcp/a-propos-capture-3.webp", caption: "À propos 3", class: "desktop" }
     ],
     desc_fr: `<h3>1. Vue d'ensemble</h3>
 <p>Application web MERN (MongoDB, Express, React, Node.js) conteneurisée avec Docker et orchestrée par Kubernetes avec Horizontal Pod Autoscaler (HPA). Déploiement sur cluster local (Minikube) et Google Cloud Platform (GKE).</p>

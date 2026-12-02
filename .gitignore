@@ -1,0 +1,7 @@
+# Copies de travail (non publiées)
+CV/
+Claude outputs/
+
+# Fichiers système
+Thumbs.db
+.DS_Store

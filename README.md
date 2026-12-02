@@ -1,44 +1,33 @@
-# vCard - Personal portfolio
+# devwithshanny.com — Portfolio de Shanny RAHAJARASONY
 
-![GitHub repo size](https://img.shields.io/github/repo-size/codewithsadee/vcard-personal-portfolio)
-![GitHub stars](https://img.shields.io/github/stars/codewithsadee/vcard-personal-portfolio?style=social)
-![GitHub forks](https://img.shields.io/github/forks/codewithsadee/vcard-personal-portfolio?style=social)
-[![Twitter Follow](https://img.shields.io/twitter/follow/codewithsadee_?style=social)](https://twitter.com/intent/follow?screen_name=codewithsadee_)
-[![YouTube Video Views](https://img.shields.io/youtube/views/SoxmIlgf2zM?style=social)](https://youtu.be/SoxmIlgf2zM)
+Portfolio personnel de **Shanny RAHAJARASONY**, développeur Full-Stack & IA basé à Fianarantsoa, Madagascar.
 
-vCard is a fully responsive personal portfolio website, responsive for all devices, built using HTML, CSS, and JavaScript.
+🌐 **En ligne :** [devwithshanny.com](https://devwithshanny.com)
 
-## Demo
+## À propos
 
-![vCard Desktop Demo](./website-demo-image/desktop.png "Desktop Demo")
-![vCard Mobile Demo](./website-demo-image/mobile.png "Mobile Demo")
+Développeur full-stack et mobile (Flutter, React, Node.js, Python) diplômé d'un Master 2 en Informatique de l'École Nationale d'Informatique (ENI) de Fianarantsoa. Je conçois des applications web et mobiles, j'intègre de l'IA (GPT-4, vision, machine learning) et je déploie sur le cloud (Docker, Kubernetes, GCP).
 
-## Prerequisites
+## Projets présentés
 
-Before you begin, ensure you have met the following requirements:
+- **AutoPlan ENI** — génération automatique d'emplois du temps (CSP) · Flutter, Node.js, FastAPI
+- **BG Remover Pro** — suppression d'arrière-plan par IA · Flask, rembg, Docker, HF Spaces
+- **E-Collecte** — application mobile de collecte de données terrain · Flutter, Node.js/TypeScript, Prisma, MySQL
+- **MERN sur Kubernetes/GKE** — déploiement cloud avec autoscaling HPA
+- **Hotel & Restaurant SOA** — orchestration Bonita BPM + n8n
+- **Prédiction du Churn** — KNIME, Random Forest, K-Means
+- …et d'autres projets IA, multi-agents et mobiles.
 
-* [Git](https://git-scm.com/downloads "Download Git") must be installed on your operating system.
+## Stack du site
 
-## Installing vCard
-
-To install **vCard**, follow these steps:
-
-Linux and macOS:
-
-```bash
-sudo git clone https://github.com/codewithsadee/vcard-personal-portfolio.git
-```
-
-Windows:
-
-```bash
-git clone https://github.com/codewithsadee/vcard-personal-portfolio.git
-```
+Site statique en HTML, CSS et JavaScript, bilingue FR/EN, hébergé sur Cloudflare et déployé automatiquement à chaque commit sur GitHub.
 
 ## Contact
 
-If you want to contact me you can reach me at [Twitter](https://www.x.com/codewithsadee_).
+- ✉️ [contact@devwithshanny.com](mailto:contact@devwithshanny.com)
+- 💼 [LinkedIn](https://linkedin.com/in/shanny-rahajarasony)
+- 🐙 [GitHub](https://github.com/shanny-lala)
 
-## License
+## Licence
 
-MIT
+Code sous licence MIT. Les textes, images et captures de projets restent la propriété de Shanny RAHAJARASONY.

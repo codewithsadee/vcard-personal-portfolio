@@ -3,605 +3,384 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Shanny RAHAJARASONY — Développeur Full-Stack & IA</title>
+  <meta name="description" content="Shanny RAHAJARASONY, développeur Full-Stack & IA à Fianarantsoa (Madagascar). Applications web et mobiles (Flutter, React, Node.js, Python), intégration d'IA et déploiement cloud (Docker, Kubernetes). Disponible sur place ou en remote.">
+  <meta name="author" content="Shanny RAHAJARASONY">
+  <meta name="theme-color" content="#0D1321">
+  <link rel="canonical" href="https://devwithshanny.com/">
 
-  <!-- favicon -->
-  <link rel="shortcut icon" href="./assets/images/logo.png" type="image/png">
+  <!-- Open Graph / partage LinkedIn, Facebook, WhatsApp -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://devwithshanny.com/">
+  <meta property="og:title" content="Shanny RAHAJARASONY — Développeur Full-Stack & IA">
+  <meta property="og:description" content="Applications web et mobiles de bout en bout, intégration d'IA et déploiement cloud. Disponible à Fianarantsoa ou en remote.">
+  <meta property="og:image" content="https://devwithshanny.com/assets/images/og-shanny.jpg">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
 
-  <!-- custom css link -->
-  <link rel="stylesheet" href="./assets/css/style.css">
+  <link rel="icon" href="./assets/images/logo.png" type="image/png">
 
-  <!-- language toggle styles -->
-  <style>
-    /* Lang switcher inline dans la navbar */
-    .lang-switcher {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
-    .lang-btn {
-      background: transparent;
-      color: var(--light-gray);
-      border: 1px solid var(--jet);
-      padding: 3px 8px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      transition: var(--transition-1);
-      line-height: 1.4;
-    }
-    .lang-btn:hover {
-      color: var(--orange-yellow-crayola);
-      border-color: var(--orange-yellow-crayola);
-    }
-    .lang-btn.active {
-      background: var(--orange-yellow-crayola);
-      color: var(--eerie-black-1);
-      border-color: var(--orange-yellow-crayola);
-    }
-    .lang-switcher-item {
-      margin-left: 4px;
-      padding: 0 !important;
-    }
-    .project-item {
-      display: none;
-    }
-    .project-item.active {
-      display: block;
-      animation: scaleUp 0.25s ease forwards;
-    }
-    .service-icon-box {
-      font-size: 40px;
-      color: var(--orange-yellow-crayola);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-  </style>
-
-  <!-- google font link -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./assets/css/main.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Shanny RAHAJARASONY",
+    "jobTitle": "Développeur Full-Stack & IA",
+    "url": "https://devwithshanny.com",
+    "email": "mailto:contact@devwithshanny.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "Fianarantsoa", "addressCountry": "MG" },
+    "alumniOf": "École Nationale d'Informatique (ENI) de Fianarantsoa",
+    "sameAs": ["https://github.com/shanny-lala", "https://linkedin.com/in/shanny-rahajarasony"]
+  }
+  </script>
 </head>
 
 <body>
+  <a class="skip-link" href="#main" data-i18n="skip">Aller au contenu</a>
 
-  <main>
+  <!-- ═══ EN-TÊTE ═══ -->
+  <header class="site-header" data-header>
+    <div class="wrap header-inner">
+      <a href="#top" class="brand" aria-label="Shanny RAHAJARASONY, accueil">
+        <img src="./assets/images/logo.png" alt="" width="22" height="28">
+        <span>Shanny Rahajarasony</span>
+      </a>
 
-    <!-- SIDEBAR -->
-    <aside class="sidebar" data-sidebar>
-
-      <div class="sidebar-info">
-
-        <figure class="avatar-box">
-          <img src="./assets/images/my-avatar.png" alt="Shanny RAHAJARASONY" width="80">
-        </figure>
-
-        <div class="info-content">
-          <h1 class="name" title="Shanny RAHAJARASONY">Shanny RAHAJARASONY</h1>
-          <p class="title" data-i18n="role">Développeur IA & Full-Stack</p>
-        </div>
-
-        <button class="info_more-btn" data-sidebar-btn>
-          <span data-i18n="show_contacts">Afficher les contacts</span>
-          <ion-icon name="chevron-down"></ion-icon>
-        </button>
-
-      </div>
-
-      <div class="sidebar-info_more">
-        <div class="separator"></div>
-        <ul class="contacts-list">
-          <li class="contact-item">
-            <div class="icon-box">
-              <ion-icon name="mail-outline"></ion-icon>
-            </div>
-            <div class="contact-info">
-              <p class="contact-title" data-i18n="email">Email</p>
-              <a href="mailto:contact@devwithshanny.com" class="contact-link">contact@devwithshanny.com</a>
-            </div>
-          </li>
-          <li class="contact-item">
-            <div class="icon-box">
-              <ion-icon name="phone-portrait-outline"></ion-icon>
-            </div>
-            <div class="contact-info">
-              <p class="contact-title" data-i18n="phone">Téléphone</p>
-              <a href="tel:+261346385112" class="contact-link">+261 34 63 851 12</a>
-            </div>
-          </li>
-          <li class="contact-item">
-            <div class="icon-box">
-              <ion-icon name="location-outline"></ion-icon>
-            </div>
-            <div class="contact-info">
-              <p class="contact-title" data-i18n="location">Localisation</p>
-              <address data-i18n="location_value">Fianarantsoa, Madagascar</address>
-            </div>
-          </li>
-          <li class="contact-item">
-            <div class="icon-box">
-              <ion-icon name="globe-outline"></ion-icon>
-            </div>
-            <div class="contact-info">
-              <p class="contact-title" data-i18n="deployed_project">Projet déployé</p>
-              <a href="https://shanny01-bg-remover-api.hf.space" target="_blank" class="contact-link">bg-remover.hf.space</a>
-            </div>
-          </li>
-        </ul>
-        <div class="separator"></div>
-        <ul class="social-list">
-          <li class="social-item">
-            <a href="https://github.com/shanny-lala" target="_blank" class="social-link" title="GitHub">
-              <ion-icon name="logo-github"></ion-icon>
-            </a>
-          </li>
-          <li class="social-item">
-            <a href="https://linkedin.com/in/shanny-rahajarasony" target="_blank" class="social-link" title="LinkedIn">
-              <ion-icon name="logo-linkedin"></ion-icon>
-            </a>
-          </li>
-        </ul>
-      </div>
-    </aside>
-
-    <!-- MAIN CONTENT -->
-    <div class="main-content">
-
-
-
-      <!-- NAVBAR -->
-      <nav class="navbar">
-        <ul class="navbar-list">
-          <li class="navbar-item">
-            <button class="navbar-link active" data-nav-link data-page-target="about" data-i18n="nav_about">À propos</button>
-          </li>
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link data-page-target="resume" data-i18n="nav_resume">Parcours</button>
-          </li>
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link data-page-target="portfolio" data-i18n="nav_portfolio">Portfolio</button>
-          </li>
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link data-page-target="certifications" data-i18n="nav_certifications">Certifications</button>
-          </li>
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link data-page-target="contact" data-i18n="nav_contact">Contact</button>
-          </li>
-          <!-- Language Switcher intégré dans la navbar -->
-          <li class="navbar-item lang-switcher-item">
-            <div class="lang-switcher">
-              <button class="lang-btn active" data-lang="fr">FR</button>
-              <button class="lang-btn" data-lang="en">EN</button>
-            </div>
-          </li>
-        </ul>
+      <nav class="main-nav" id="main-nav" data-nav>
+        <a href="#projets" data-i18n="nav_projects">Projets</a>
+        <a href="#parcours" data-i18n="nav_experience">Parcours</a>
+        <a href="#competences" data-i18n="nav_skills">Compétences</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
       </nav>
 
-      <!-- ABOUT -->
-      <article class="about active" data-page="about">
-        <header>
-          <h2 class="h2 article-title" data-i18n="about_title">À propos de moi</h2>
-        </header>
-        <section class="about-text">
-          <p data-i18n="about_p1">Développeur passionné par l'intelligence artificielle, l'orchestration de processus et le cloud. Autonome et curieux, j'ai mené à bien plusieurs projets concrets : applications mobiles (Flutter), API backend (Node.js, Flask), workflows BPM (Bonita), déploiements Kubernetes (GKE, Minikube) et modélisation multi-agents (NetLogo, GPT-4).</p>
-          <p data-i18n="about_p2">Je maîtrise la chaîne complète de développement et je m'adapte rapidement à toute nouvelle technologie. Ouvert aux opportunités d'emploi en tant que développeur full-stack / IA, à Fianarantsoa ou en full remote.</p>
-        </section>
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Langue / Language">
+          <button class="lang-btn active" data-lang="fr" aria-pressed="true">FR</button>
+          <button class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a class="btn btn-small btn-primary" href="./assets/cv/CV_Shanny_Rahajarasony.pdf" download data-i18n="cta_cv_short">CV</a>
+        <button class="menu-toggle" aria-controls="main-nav" aria-expanded="false" data-menu-toggle>
+          <span class="sr-only" data-i18n="menu">Menu</span>
+          <span class="bar bar-1"></span><span class="bar bar-2"></span>
+        </button>
+      </div>
+    </div>
+  </header>
 
-        <!-- SERVICES -->
-        <section class="service">
-          <h3 class="h3 service-title" data-i18n="what_im_doing">Ce que je fais</h3>
-          <ul class="service-list">
-            <li class="service-item">
-              <div class="service-icon-box">
-                <ion-icon name="code-slash-outline"></ion-icon>
-              </div>
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title" data-i18n="service_fullstack_title">Développement Full-Stack</h4>
-                <p class="service-item-text" data-i18n="service_fullstack_desc">Création d'applications web et mobiles robustes avec React, Node.js, et Flutter.</p>
-              </div>
-            </li>
-            <li class="service-item">
-              <div class="service-icon-box">
-                <ion-icon name="hardware-chip-outline"></ion-icon>
-              </div>
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title" data-i18n="service_ia_title">Intelligence Artificielle</h4>
-                <p class="service-item-text" data-i18n="service_ia_desc">Intégration d'IA générative (GPT-4, Whisper) et ML (Random Forest, K-Means).</p>
-              </div>
-            </li>
-            <li class="service-item">
-              <div class="service-icon-box">
-                <ion-icon name="cloud-done-outline"></ion-icon>
-              </div>
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title" data-i18n="service_devops_title">DevOps & Cloud</h4>
-                <p class="service-item-text" data-i18n="service_devops_desc">Déploiement d'architectures scalables avec Docker et Kubernetes (GKE, Minikube).</p>
-              </div>
-            </li>
-            <li class="service-item">
-              <div class="service-icon-box">
-                <ion-icon name="git-network-outline"></ion-icon>
-              </div>
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title" data-i18n="service_bpm_title">Orchestration & BPM</h4>
-                <p class="service-item-text" data-i18n="service_bpm_desc">Automatisation et modélisation de processus avec Bonita BPM et n8n.</p>
-              </div>
-            </li>
-          </ul>
-        </section>
-      </article>
+  <main id="main">
 
-      <!-- RESUME -->
-      <article class="resume" data-page="resume">
-        <header>
-          <h2 class="h2 article-title" data-i18n="resume_title">Parcours</h2>
-        </header>
+    <!-- ═══ ACCUEIL ═══ -->
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <p class="hero-role" data-i18n="hero_role">Shanny Rahajarasony, développeur Full-Stack &amp; IA</p>
+          <h1 class="hero-title" data-i18n="hero_title">Je construis des applications web et mobiles de bout en bout, et j'y intègre l'IA quand elle sert le produit.</h1>
+          <p class="hero-lead" data-i18n="hero_lead">Diplômé d'un Master 2 en informatique à l'ENI de Fianarantsoa. Je conçois l'API, l'interface et le déploiement : Flutter, React, Node.js, Python, Docker et Kubernetes.</p>
 
-        <section class="timeline">
-          <div class="title-wrapper">
-            <div class="icon-box"><ion-icon name="book-outline"></ion-icon></div>
-            <h3 class="h3" data-i18n="education">Formations</h3>
+          <p class="availability">
+            <span class="dot" aria-hidden="true"></span>
+            <span data-i18n="hero_available">Disponible pour un poste de développeur, à Fianarantsoa ou en full remote.</span>
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="./assets/cv/CV_Shanny_Rahajarasony.pdf" download>
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span data-i18n="cta_cv">Télécharger mon CV</span>
+            </a>
+            <a class="btn btn-ghost" href="#contact" data-i18n="cta_contact">Me contacter</a>
           </div>
-          <ol class="timeline-list">
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title" data-i18n="edu_m2">Master 2 en Informatique</h4>
-              <span>2025 — 2026</span>
-              <p class="timeline-text" data-i18n="edu_m2_school">École Nationale d'Informatique (ENI) - Fianarantsoa</p>
-              <p class="timeline-text" data-i18n="edu_m2_desc">Parcours Informatique Générale. En cours.</p>
-            </li>
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title" data-i18n="edu_l3">Licence Professionnelle en Informatique</h4>
-              <span>2021 — 2024</span>
-              <p class="timeline-text" data-i18n="edu_l3_school">École Nationale d'Informatique (ENI) - Fianarantsoa</p>
-            </li>
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title" data-i18n="edu_bac">Baccalauréat Général - Série D</h4>
-              <span>2019</span>
-              <p class="timeline-text" data-i18n="edu_bac_school">Lycée Raherivelo Ramamonjy - Fianarantsoa</p>
-            </li>
-          </ol>
-        </section>
 
-        <section class="timeline">
-          <div class="title-wrapper">
-            <div class="icon-box"><ion-icon name="briefcase-outline"></ion-icon></div>
-            <h3 class="h3" data-i18n="experience_pro">Expériences Professionnelles</h3>
-          </div>
-          <ol class="timeline-list">
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title" data-i18n="exp_ecollecte">Développeur Full-Stack (Stage) — Projet E-Collecte</h4>
-              <span data-i18n="date_stage2">Sep. 2024 – Déc. 2024</span>
-              <p class="timeline-text" data-i18n="exp_ecollecte_loc">ISERP - Antanetibe, Analamanga, Madagascar</p>
-              <p class="timeline-text" data-i18n="exp_ecollecte_d1">Application mobile Flutter de collecte de données sur le terrain, avec 47 Écrans, 11 Providers (State), 15 Routes API, 12 Tables BDD, 8 Widgets réutilisables, 3 Services.</p>
-              <p class="timeline-text" data-i18n="exp_ecollecte_d2">Back-end Node.js/TypeScript avec Express.js, Prisma ORM et MySQL.</p>
-              <p class="timeline-text" data-i18n="exp_ecollecte_d3">Projet réalisé en toute autonomie, de la conception à la livraison.</p>
-            </li>
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title" data-i18n="exp_commune">Développeur Web (Stage)</h4>
-              <span data-i18n="date_stage1">Sept. 2023 – Nov. 2023</span>
-              <p class="timeline-text" data-i18n="exp_commune_loc">Commune Urbaine de Fianarantsoa - Fianarantsoa, Madagascar</p>
-              <p class="timeline-text" data-i18n="exp_commune_d1">Création d'un site web pour la Gestion de l'urbanisme avec PHP & WordPress.</p>
-              <p class="timeline-text" data-i18n="exp_commune_d2">Réalisé en hybride, en toute autonomie.</p>
-            </li>
-          </ol>
-        </section>
-
-        <section class="timeline">
-          <div class="title-wrapper">
-            <div class="icon-box"><ion-icon name="code-slash-outline"></ion-icon></div>
-            <h3 class="h3" data-i18n="experience_tech">Projets Techniques Sélectionnés</h3>
-          </div>
-          <ol class="timeline-list">
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title" data-i18n="exp_churn">Prédiction du Churn - KNIME & Data Mining</h4>
-              <span data-i18n="date_mai2026">Mai 2026</span>
-              <p class="timeline-text" data-i18n="exp_churn_d1">Pipeline ETL complet (7 043 clients, 21 variables). Random Forest (Accuracy: 85%, AUC: 0.86).</p>
-              <p class="timeline-text" data-i18n="exp_churn_d2">Clustering K-Means (3 profils de risque). Export Excel avec recommandations métier.</p>
-            </li>
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title" data-i18n="exp_autoplan">AutoPlan ENI - Génération d'emplois du temps</h4>
-              <span data-i18n="date_mai2026">Mai 2026</span>
-              <p class="timeline-text" data-i18n="exp_autoplan_d1">Algorithme CSP (AC-3, MRV, Min-Conflicts) — Flutter + Node.js + Python FastAPI.</p>
-            </li>
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title" data-i18n="exp_mern">MERN sur Kubernetes/GKE</h4>
-              <span data-i18n="date_avr2026">Avril 2026</span>
-              <p class="timeline-text" data-i18n="exp_mern_d1">Déploiement stack MERN complète sur Google Kubernetes Engine avec CI/CD.</p>
-            </li>
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title" data-i18n="exp_irrigation">SMA Irrigation Intelligente - NetLogo</h4>
-              <span data-i18n="date_avr2026">Avril 2026</span>
-              <p class="timeline-text" data-i18n="exp_irrigation_d1">Simulation multi-agents IoT : capteurs, irrigators, météo dynamique. Économie d'eau > 35%.</p>
-            </li>
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title" data-i18n="exp_hotel">Hotel/Restaurant - Orchestration Bonita BPM</h4>
-              <span data-i18n="date_mar2026">Mars 2026</span>
-              <p class="timeline-text" data-i18n="exp_hotel_d1">Architecture SOA, 5 processus BPMN. Services REST Node.js. Automatisation Messenger via n8n.</p>
-            </li>
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title" data-i18n="exp_gestion">Gestion de Produits - React Native</h4>
-              <span data-i18n="date_mar2026">Mars 2026</span>
-              <p class="timeline-text" data-i18n="exp_gestion_d1">Application mobile React Native + backend Node.js/Express pour gestion de stock.</p>
-            </li>
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title" data-i18n="exp_bg">BG Remover Pro - Suppression d'arrière-plan IA</h4>
-              <span data-i18n="date_fev2026">Février 2026</span>
-              <p class="timeline-text" data-i18n="exp_bg_d1">Modèle ISNet via rembg (alpha matting, post-processing NumPy), backend Flask hexagonal.</p>
-              <p class="timeline-text" data-i18n="exp_bg_d2">Frontend vanilla JS : drag & drop, canvas interactif. Docker + Gunicorn sur HF Spaces.</p>
-            </li>
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title" data-i18n="exp_multi">Plateforme Multi-Agents IA</h4>
-              <span data-i18n="date_sep2025">Septembre 2025</span>
-              <p class="timeline-text" data-i18n="exp_multi_d1">4 agents Python collaborant via superviseur (scraping, résumé, traduction, publication).</p>
-              <p class="timeline-text" data-i18n="exp_multi_d2">OpenAI GPT-4 pour résumé automatique et traduction multilingue, Notion API.</p>
-            </li>
-          </ol>
-        </section>
-
-        <section class="skill">
-          <h3 class="h3 skills-title" data-i18n="skills_title">Mes Compétences</h3>
-          <ul class="skills-list content-card">
-            <li class="skills-item">
-              <div class="title-wrapper"><h5 class="h5" data-i18n="skill_lang">Langages (JS/TS, Python, Dart, SQL, Prolog, PHP)</h5><span class="skill-level avance" data-i18n="level_avance">Avancé</span></div>
-            </li>
-            <li class="skills-item">
-              <div class="title-wrapper"><h5 class="h5" data-i18n="skill_front">Frontend (React, Flutter, React Native, HTML/CSS)</h5><span class="skill-level avance" data-i18n="level_avance">Avancé</span></div>
-            </li>
-            <li class="skills-item">
-              <div class="title-wrapper"><h5 class="h5" data-i18n="skill_back">Backend (Node.js, Express, Flask, Prisma)</h5><span class="skill-level avance" data-i18n="level_avance">Avancé</span></div>
-            </li>
-            <li class="skills-item">
-              <div class="title-wrapper"><h5 class="h5" data-i18n="skill_db">Base de données (PostgreSQL, MySQL, MongoDB)</h5><span class="skill-level intermediaire" data-i18n="level_inter">Intermédiaire</span></div>
-            </li>
-            <li class="skills-item">
-              <div class="title-wrapper"><h5 class="h5" data-i18n="skill_ai">IA & Data (GPT-4, rembg, KNIME, scikit-learn)</h5><span class="skill-level intermediaire" data-i18n="level_inter">Intermédiaire</span></div>
-            </li>
-            <li class="skills-item">
-              <div class="title-wrapper"><h5 class="h5" data-i18n="skill_devops">DevOps & Cloud (Docker, K8s, GCP, CI/CD)</h5><span class="skill-level intermediaire" data-i18n="level_inter">Intermédiaire</span></div>
-            </li>
-            <li class="skills-item">
-              <div class="title-wrapper"><h5 class="h5" data-i18n="skill_bpm">Orchestration (Bonita BPM, n8n)</h5><span class="skill-level intermediaire" data-i18n="level_inter">Intermédiaire</span></div>
-            </li>
+          <ul class="hero-links">
+            <li><a href="https://github.com/shanny-lala" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://linkedin.com/in/shanny-rahajarasony" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="mailto:contact@devwithshanny.com">contact@devwithshanny.com</a></li>
           </ul>
-        </section>
-      </article>
+        </div>
 
-      <!-- PORTFOLIO -->
-      <article class="portfolio" data-page="portfolio">
-        <header>
-          <h2 class="h2 article-title" data-i18n="portfolio_title">Portfolio</h2>
-        </header>
+        <figure class="hero-photo">
+          <img src="./assets/images/my-avatar.webp" alt="Portrait de Shanny RAHAJARASONY" width="1074" height="1383" fetchpriority="high">
+          <figcaption data-i18n="hero_location">Fianarantsoa, Madagascar</figcaption>
+        </figure>
+      </div>
+    </section>
 
-        <section class="projects">
-          <ul class="filter-list">
-            <li class="filter-item"><button class="active" data-filter-btn data-i18n="filter_all">Tous</button></li>
-            <li class="filter-item"><button data-filter-btn data-i18n="filter_fs">Full-Stack</button></li>
-            <li class="filter-item"><button data-filter-btn data-i18n="filter_ia">IA & Data</button></li>
-            <li class="filter-item"><button data-filter-btn data-i18n="filter_app">Applications</button></li>
-          </ul>
+    <!-- ═══ PROJETS PHARES ═══ -->
+    <section class="section" id="projets" aria-labelledby="projets-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="projets-title" data-i18n="projects_title">Projets phares</h2>
+          <p data-i18n="projects_intro">Quatre projets qui montrent comment je travaille, du besoin jusqu'à la mise en production.</p>
+        </div>
 
-          <div class="filter-select-box">
-            <button class="filter-select" data-select>
-              <div class="select-value" data-selecct-value data-i18n="filter_all">Tous</div>
-              <div class="select-icon"><ion-icon name="chevron-down"></ion-icon></div>
-            </button>
-            <ul class="select-list">
-              <li class="select-item"><button data-select-item data-i18n="filter_all">Tous</button></li>
-              <li class="select-item"><button data-select-item data-i18n="filter_fs">Full-Stack</button></li>
-              <li class="select-item"><button data-select-item data-i18n="filter_ia">IA & Data</button></li>
-              <li class="select-item"><button data-select-item data-i18n="filter_app">Applications</button></li>
+        <!-- E-Collecte -->
+        <article class="feature">
+          <a class="feature-media" href="project-details.html?id=e-collecte" tabindex="-1" aria-hidden="true">
+            <img src="./assets/images/capture-e-collecte/miniature-e-collecte.webp" alt="" loading="lazy" width="1366" height="768">
+          </a>
+          <div class="feature-body">
+            <p class="feature-context" data-i18n="p_ecollecte_ctx">Stage en entreprise, ISERP, 2024</p>
+            <h3><a href="project-details.html?id=e-collecte">E-Collecte</a></h3>
+            <p data-i18n="p_ecollecte_sum">Application mobile de collecte de données sur le terrain, avec son back-end, conçue et livrée seul pour l'ISERP.</p>
+            <ul class="facts">
+              <li data-i18n="p_ecollecte_f1">47 écrans Flutter, 15 routes API, 12 tables</li>
+              <li data-i18n="p_ecollecte_f2">Projet mené seul, de la conception à la livraison</li>
+            </ul>
+            <ul class="tags"><li>Flutter</li><li>Node.js</li><li>TypeScript</li><li>Prisma</li><li>MySQL</li></ul>
+            <div class="feature-links">
+              <a href="project-details.html?id=e-collecte" class="link-strong" data-i18n="see_case">Voir le projet</a>
+              <a href="https://github.com/shanny-lala/e-collecte-showcase" target="_blank" rel="noopener">GitHub</a>
+              <a href="https://youtube.com/shorts/lKEkaF7jN48" target="_blank" rel="noopener" data-i18n="video">Vidéo</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- BG Remover -->
+        <article class="feature feature-flip">
+          <a class="feature-media" href="project-details.html?id=bg-remover" tabindex="-1" aria-hidden="true">
+            <img src="./assets/images/capture-background-remover/miniature.webp" alt="" loading="lazy" width="672" height="373">
+          </a>
+          <div class="feature-body">
+            <p class="feature-context" data-i18n="p_bg_ctx">Projet personnel en production, 2026</p>
+            <h3><a href="project-details.html?id=bg-remover">BG Remover Pro</a></h3>
+            <p data-i18n="p_bg_sum">Suppression d'arrière-plan par IA, utilisable en ligne. Modèle ISNet avec alpha matting, API Flask en architecture hexagonale.</p>
+            <ul class="facts">
+              <li data-i18n="p_bg_f1">En ligne sur Hugging Face Spaces, testable tout de suite</li>
+              <li data-i18n="p_bg_f2">Conteneurisé avec Docker et Gunicorn</li>
+            </ul>
+            <ul class="tags"><li>Python</li><li>Flask</li><li>rembg</li><li>NumPy</li><li>Docker</li></ul>
+            <div class="feature-links">
+              <a href="https://shanny01-bg-remover-api.hf.space" target="_blank" rel="noopener" class="link-strong" data-i18n="try_demo">Essayer la démo</a>
+              <a href="project-details.html?id=bg-remover" data-i18n="see_case">Voir le projet</a>
+              <a href="https://github.com/shanny-lala/bg-remover-pro" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- AutoPlan -->
+        <article class="feature">
+          <a class="feature-media" href="project-details.html?id=autoplan" tabindex="-1" aria-hidden="true">
+            <img src="./assets/images/capture-adomc/miniature.webp" alt="" loading="lazy" width="1366" height="768">
+          </a>
+          <div class="feature-body">
+            <p class="feature-context" data-i18n="p_autoplan_ctx">Projet d'équipe, ENI, 2026</p>
+            <h3><a href="project-details.html?id=autoplan">AutoPlan ENI</a></h3>
+            <p data-i18n="p_autoplan_sum">Génération automatique des emplois du temps de l'école à partir des contraintes de salles, d'enseignants et de groupes.</p>
+            <ul class="facts">
+              <li data-i18n="p_autoplan_f1">Solveur CSP : AC-3, heuristiques MRV et Min-Conflicts</li>
+              <li data-i18n="p_autoplan_f2">Trois services : app Flutter, API Node.js, solveur FastAPI</li>
+            </ul>
+            <ul class="tags"><li>Flutter</li><li>Node.js</li><li>Python</li><li>FastAPI</li><li>PostgreSQL</li></ul>
+            <div class="feature-links">
+              <a href="project-details.html?id=autoplan" class="link-strong" data-i18n="see_case">Voir le projet</a>
+              <a href="https://github.com/shanny-lala/CDC_ADOMC_EmploiDuTemps_ENI" target="_blank" rel="noopener">GitHub</a>
+              <a href="https://youtu.be/j92P8c5s7J4" target="_blank" rel="noopener" data-i18n="video">Vidéo</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- GKE -->
+        <article class="feature feature-flip">
+          <a class="feature-media" href="project-details.html?id=gke-mern" tabindex="-1" aria-hidden="true">
+            <img src="./assets/images/capture-gcp/miniature.webp" alt="" loading="lazy" width="1366" height="768">
+          </a>
+          <div class="feature-body">
+            <p class="feature-context" data-i18n="p_gke_ctx">Projet cloud, 2026</p>
+            <h3><a href="project-details.html?id=gke-mern">MERN sur Kubernetes (GKE)</a></h3>
+            <p data-i18n="p_gke_sum">Une application MERN complète déployée sur Google Kubernetes Engine, avec un déploiement automatisé et une mise à l'échelle automatique.</p>
+            <ul class="facts">
+              <li data-i18n="p_gke_f1">Autoscaling HPA validé par un test de charge</li>
+              <li data-i18n="p_gke_f2">Script de déploiement et vérification de santé de l'API</li>
+            </ul>
+            <ul class="tags"><li>Kubernetes</li><li>GKE</li><li>Docker</li><li>MongoDB</li><li>React</li><li>Node.js</li></ul>
+            <div class="feature-links">
+              <a href="project-details.html?id=gke-mern" class="link-strong" data-i18n="see_case">Voir le projet</a>
+              <a href="https://github.com/shanny-lala/mern-k8s-gke" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Autres projets -->
+        <h3 class="subhead" data-i18n="more_projects">Autres projets</h3>
+        <ul class="project-grid">
+          <li class="card">
+            <a href="project-details.html?id=hotel-bpm">
+              <img src="./assets/images/project-bpm.webp" alt="" loading="lazy" width="1024" height="1024">
+              <h4>Hotel &amp; Restaurant SOA</h4>
+              <p data-i18n="p_hotel_sum">Cinq processus BPMN orchestrés dans Bonita, services REST Node.js et réponses Messenger automatisées avec n8n.</p>
+              <ul class="tags"><li>Bonita BPM</li><li>n8n</li><li>Node.js</li></ul>
+            </a>
+          </li>
+          <li class="card">
+            <a href="project-details.html?id=churn">
+              <img src="./assets/images/capture-datamining/miniature.webp" alt="" loading="lazy" width="1366" height="768">
+              <h4 data-i18n="p_churn_title">Prédiction du churn télécom</h4>
+              <p data-i18n="p_churn_sum">7&nbsp;043 clients analysés. Random Forest à 85&nbsp;% de précision (AUC 0,86) et segmentation K-Means en trois profils de risque.</p>
+              <ul class="tags"><li>KNIME</li><li>Random Forest</li><li>K-Means</li></ul>
+            </a>
+          </li>
+          <li class="card">
+            <a href="project-details.html?id=multi-agent">
+              <img src="./assets/images/project-multi-agent.webp" alt="" loading="lazy" width="1024" height="1024">
+              <h4 data-i18n="p_multi_title">Plateforme multi-agents IA</h4>
+              <p data-i18n="p_multi_sum">Quatre agents Python coordonnés par un superviseur : collecte web, résumé et traduction avec GPT-4, publication dans Notion.</p>
+              <ul class="tags"><li>Python</li><li>GPT-4</li><li>Notion API</li></ul>
+            </a>
+          </li>
+          <li class="card">
+            <a href="project-details.html?id=irrigation">
+              <img src="./assets/images/capture-sma/miniature.webp" alt="" loading="lazy" width="1366" height="768">
+              <h4 data-i18n="p_irrig_title">Irrigation intelligente multi-agents</h4>
+              <p data-i18n="p_irrig_sum">Simulation IoT de capteurs, d'irrigateurs et de météo dynamique. Plus de 35&nbsp;% d'eau économisée.</p>
+              <ul class="tags"><li>NetLogo</li><li data-i18n="tag_sma">Systèmes multi-agents</li></ul>
+            </a>
+          </li>
+          <li class="card">
+            <a href="project-details.html?id=gestion-produits">
+              <img src="./assets/images/capture-react-native/miniature.webp" alt="" loading="lazy" width="640" height="640">
+              <h4 data-i18n="p_stock_title">Gestion de produits</h4>
+              <p data-i18n="p_stock_sum">Application mobile de gestion de stock avec statistiques, et son API Node.js/Express.</p>
+              <ul class="tags"><li>React Native</li><li>Node.js</li><li>Express</li></ul>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ═══ PARCOURS ═══ -->
+    <section class="section" id="parcours" aria-labelledby="parcours-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="parcours-title" data-i18n="exp_title">Expérience professionnelle</h2>
+        </div>
+
+        <ol class="timeline">
+          <li>
+            <p class="when" data-i18n="exp1_date">Sept. – déc. 2024</p>
+            <div>
+              <h3 data-i18n="exp1_role">Développeur Full-Stack, stage</h3>
+              <p class="where">ISERP, Antanetibe, Analamanga</p>
+              <p data-i18n="exp1_desc">Conception et livraison, seul, de l'application E-Collecte : app mobile Flutter de collecte terrain (47 écrans, 11 providers) et API Node.js/TypeScript avec Express, Prisma et MySQL.</p>
+            </div>
+          </li>
+          <li>
+            <p class="when" data-i18n="exp2_date">Sept. – nov. 2023</p>
+            <div>
+              <h3 data-i18n="exp2_role">Développeur web, stage</h3>
+              <p class="where" data-i18n="exp2_where">Commune urbaine de Fianarantsoa</p>
+              <p data-i18n="exp2_desc">Création du site de gestion de l'urbanisme de la commune avec PHP et WordPress, en autonomie et en mode hybride.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="two-col">
+          <div>
+            <h2 class="h2-small" data-i18n="edu_title">Formation</h2>
+            <ul class="plain-list">
+              <li>
+                <h3 data-i18n="edu1">Master 2 en informatique</h3>
+                <p>ENI Fianarantsoa <span class="muted">2026</span></p>
+              </li>
+              <li>
+                <h3 data-i18n="edu2">Licence professionnelle en informatique</h3>
+                <p>ENI Fianarantsoa <span class="muted">2024</span></p>
+              </li>
+              <li>
+                <h3 data-i18n="edu3">Baccalauréat série D</h3>
+                <p>Lycée Raherivelo Ramamonjy <span class="muted">2019</span></p>
+              </li>
             </ul>
           </div>
+          <div>
+            <h2 class="h2-small" data-i18n="cert_title">Certifications et compétitions</h2>
+            <ul class="plain-list">
+              <li>
+                <h3 data-i18n="cert1">Monétisation d'applications et services digitaux</h3>
+                <p>Orange Digital Center <span class="muted">2026</span>
+                  <a class="inline-link" href="./assets/images/attestation-de-formation/monetisation-d-application-et-services-digitaux.webp" target="_blank" rel="noopener" data-i18n="see_cert">Voir l'attestation</a>
+                </p>
+              </li>
+              <li>
+                <h3 data-i18n="cert2">Huawei ICT Competition, préliminaires réussies</h3>
+                <p>Huawei <span class="muted">2025</span></p>
+              </li>
+              <li>
+                <h3 data-i18n="cert3">Hack ta 1ère carte électronique</h3>
+                <p>Orange Digital Center <span class="muted">2025</span></p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
 
-          <ul class="project-list">
+    <!-- ═══ COMPÉTENCES ═══ -->
+    <section class="section" id="competences" aria-labelledby="competences-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="competences-title" data-i18n="skills_title">Compétences</h2>
+        </div>
+        <dl class="skills">
+          <div><dt data-i18n="sk_web">Web et mobile</dt><dd><ul class="tags"><li>React</li><li>Flutter</li><li>React Native</li><li>HTML/CSS</li></ul></dd></div>
+          <div><dt data-i18n="sk_back">Back-end et bases de données</dt><dd><ul class="tags"><li>Node.js</li><li>Express</li><li>Flask</li><li>FastAPI</li><li>Prisma</li><li>PostgreSQL</li><li>MySQL</li><li>MongoDB</li></ul></dd></div>
+          <div><dt data-i18n="sk_lang">Langages</dt><dd><ul class="tags"><li>JavaScript / TypeScript</li><li>Python</li><li>Dart</li><li>SQL</li><li>PHP</li><li>Prolog</li></ul></dd></div>
+          <div><dt data-i18n="sk_ai">IA et data</dt><dd><ul class="tags"><li>OpenAI GPT-4</li><li>Whisper</li><li>rembg</li><li>scikit-learn</li><li>KNIME</li></ul></dd></div>
+          <div><dt data-i18n="sk_cloud">Cloud et DevOps</dt><dd><ul class="tags"><li>Docker</li><li>Kubernetes</li><li>Google Cloud (GKE)</li><li>CI/CD</li></ul></dd></div>
+          <div><dt data-i18n="sk_bpm">Automatisation</dt><dd><ul class="tags"><li>Bonita BPM</li><li>n8n</li><li>NetLogo</li></ul></dd></div>
+          <div><dt data-i18n="sk_spoken">Langues</dt><dd><p data-i18n="sk_spoken_val">Malgache (maternelle), français (courant), anglais (technique)</p></dd></div>
+        </dl>
+      </div>
+    </section>
 
-            <li class="project-item active" data-filter-item data-category="full-stack">
-              <a href="project-details.html?id=autoplan">
-                <figure class="project-img">
-                  <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <img src="./assets/images/capture adomc/miniature.png" alt="AutoPlan ENI" loading="lazy">
-                </figure>
-                <h3 class="project-title">AutoPlan ENI</h3>
-                <p class="project-category" data-i18n="cat_fs">Full-Stack</p>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="ia & data">
-              <a href="project-details.html?id=bg-remover">
-                <figure class="project-img">
-                  <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <img src="./assets/images/capture background remover/miniature.png" alt="BG Remover Pro" loading="lazy">
-                </figure>
-                <h3 class="project-title">BG Remover Pro</h3>
-                <p class="project-category" data-i18n="cat_ia">IA & Data</p>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="applications">
-              <a href="project-details.html?id=gestion-produits">
-                <figure class="project-img">
-                  <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <img src="./assets/images/capture react native/miniature.png" alt="Gestion de Produits" loading="lazy">
-                </figure>
-                <h3 class="project-title">Gestion de Produits</h3>
-                <p class="project-category" data-i18n="cat_app">Applications</p>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="full-stack">
-              <a href="project-details.html?id=hotel-bpm">
-                <figure class="project-img">
-                  <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <img src="./assets/images/project_bpm.png" alt="Hotel & Restaurant SOA" loading="lazy">
-                </figure>
-                <h3 class="project-title">Hotel & Restaurant SOA</h3>
-                <p class="project-category" data-i18n="cat_fs">Full-Stack</p>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="full-stack">
-              <a href="project-details.html?id=gke-mern">
-                <figure class="project-img">
-                  <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <img src="./assets/images/capture gcp/miniature.png" alt="MERN sur GKE" loading="lazy">
-                </figure>
-                <h3 class="project-title">MERN sur Kubernetes/GKE</h3>
-                <p class="project-category" data-i18n="cat_fs">Full-Stack</p>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="ia & data">
-              <a href="project-details.html?id=multi-agent">
-                <figure class="project-img">
-                  <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <img src="./assets/images/project_multi_agent.png" alt="Plateforme Multi-Agents IA" loading="lazy">
-                </figure>
-                <h3 class="project-title">Plateforme Multi-Agents IA</h3>
-                <p class="project-category" data-i18n="cat_ia">IA & Data</p>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="ia & data">
-              <a href="project-details.html?id=churn">
-                <figure class="project-img">
-                  <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <img src="./assets/images/capture datamining/miniature.png" alt="Prédiction du Churn" loading="lazy">
-                </figure>
-                <h3 class="project-title">Prédiction du Churn Telecom</h3>
-                <p class="project-category" data-i18n="cat_ia">IA & Data</p>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="applications">
-              <a href="project-details.html?id=e-collecte">
-                <figure class="project-img">
-                  <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <img src="./assets/images/capture e-collecte/miniature e-collecte.png" alt="E-Collecte" loading="lazy">
-                </figure>
-                <h3 class="project-title">Projet E-Collecte</h3>
-                <p class="project-category" data-i18n="cat_app">Applications</p>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="ia & data">
-              <a href="project-details.html?id=irrigation">
-                <figure class="project-img">
-                  <div class="project-item-icon-box"><ion-icon name="eye-outline"></ion-icon></div>
-                  <img src="./assets/images/capture sma/miniature.png" alt="SMA Irrigation" loading="lazy">
-                </figure>
-                <h3 class="project-title">SMA Irrigation Intelligente</h3>
-                <p class="project-category" data-i18n="cat_ia">IA & Data</p>
-              </a>
-            </li>
+    <!-- ═══ CONTACT ═══ -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-grid">
+        <div>
+          <h2 id="contact-title" class="contact-title" data-i18n="contact_title">Vous recrutez un développeur ? Écrivez-moi.</h2>
+          <p data-i18n="contact_lead">Je réponds sous 24 heures. Vous pouvez aussi m'appeler ou m'écrire directement.</p>
+          <ul class="contact-list">
+            <li><span data-i18n="contact_email">Email</span><a href="mailto:contact@devwithshanny.com">contact@devwithshanny.com</a></li>
+            <li><span data-i18n="contact_phone">Téléphone</span><a href="tel:+261346385112">+261 34 63 851 12</a></li>
+            <li><span>LinkedIn</span><a href="https://linkedin.com/in/shanny-rahajarasony" target="_blank" rel="noopener">shanny-rahajarasony</a></li>
+            <li><span>GitHub</span><a href="https://github.com/shanny-lala" target="_blank" rel="noopener">shanny-lala</a></li>
           </ul>
-        </section>
-      </article>
+        </div>
 
-      <!-- CERTIFICATIONS (replaces Blog) -->
-      <article class="certifications" data-page="certifications">
-        <header>
-          <h2 class="h2 article-title" data-i18n="certif_title">Certifications & Intérêts</h2>
-        </header>
-        <section class="timeline">
-          <div class="title-wrapper">
-            <div class="icon-box"><ion-icon name="ribbon-outline"></ion-icon></div>
-            <h3 class="h3" data-i18n="certif_subtitle">Certifications obtenues</h3>
-          </div>
-          <ol class="timeline-list">
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title" data-i18n="certif_odc2">Monétisation d'applications et services digitaux - Orange Digital Center</h4>
-              <span>2026</span>
-              <a href="./assets/images/Attestation de formation/Monétisation d'application et services digitaux.png" target="_blank" style="display: block; margin-top: 15px;">
-                <img src="./assets/images/Attestation de formation/Monétisation d'application et services digitaux.png" alt="Attestation de formation" style="max-width: 250px; border-radius: 10px; border: 1px solid var(--jet); transition: transform 0.2s;">
-              </a>
-            </li>
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title" data-i18n="certif_huawei">Huawei ICT Competition - Préliminaires réussies</h4>
-              <span>2025</span>
-            </li>
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title" data-i18n="certif_odc1">Hack ta 1ère carte électronique - Orange Digital Center</h4>
-              <span>2025</span>
-            </li>
-          </ol>
-        </section>
-
-        <section class="timeline">
-          <div class="title-wrapper">
-            <div class="icon-box"><ion-icon name="language-outline"></ion-icon></div>
-            <h3 class="h3" data-i18n="lang_title">Langues</h3>
-          </div>
-          <ol class="timeline-list">
-            <li class="timeline-item"><p class="timeline-text" data-i18n="lang_mg">Malgache : Langue maternelle</p></li>
-            <li class="timeline-item"><p class="timeline-text" data-i18n="lang_fr">Français : Courant (écrit, technique)</p></li>
-            <li class="timeline-item"><p class="timeline-text" data-i18n="lang_en">Anglais : Technique (documentation, échanges pro)</p></li>
-          </ol>
-        </section>
-
-        <section class="timeline">
-          <div class="title-wrapper">
-            <div class="icon-box"><ion-icon name="heart-outline"></ion-icon></div>
-            <h3 class="h3" data-i18n="interest_title">Centres d'intérêt</h3>
-          </div>
-          <ol class="timeline-list">
-            <li class="timeline-item"><p class="timeline-text" data-i18n="int_1">Veille techno (IA générative, cloud native)</p></li>
-            <li class="timeline-item"><p class="timeline-text" data-i18n="int_2">Open source et partage de connaissances</p></li>
-            <li class="timeline-item"><p class="timeline-text" data-i18n="int_3">Participation aux compétitions tech</p></li>
-          </ol>
-        </section>
-      </article>
-
-      <!-- CONTACT -->
-      <article class="contact" data-page="contact">
-        <header>
-          <h2 class="h2 article-title" data-i18n="contact_title">Contact</h2>
-        </header>
-
-        <section class="mapbox" data-mapbox>
-          <figure>
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d119330.089851608!2d47.00938362635904!3d-21.43958970034638!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x21e73e2261a8ccfd%3A0xc6bf807b1e8e50b9!2sFianarantsoa%2C%20Madagascar!5e0!3m2!1sfr!2smg!4v1689260000000!5m2!1sfr!2smg"
-              width="400" height="300" loading="lazy"></iframe>
-          </figure>
-        </section>
-
-        <section class="contact-form">
-          <h3 class="h3 form-title" data-i18n="contact_form_title">Formulaire de Contact</h3>
-          <!-- Formspree integration -->
-          <form action="https://formspree.io/f/xpqeeygb" method="POST" class="form" data-form>
-            <input type="text" name="_gotcha" style="display:none" />
-            <div class="input-wrapper">
-              <input type="text" name="fullname" class="form-input" placeholder="Nom complet" required data-form-input data-i18n="form_name">
-              <input type="email" name="email" class="form-input" placeholder="Adresse email" required data-form-input data-i18n="form_email">
-            </div>
-            <textarea name="message" class="form-input" placeholder="Votre Message" required data-form-input data-i18n="form_message"></textarea>
-            <button class="form-btn" type="submit" disabled data-form-btn>
-              <ion-icon name="paper-plane"></ion-icon>
-              <span data-i18n="form_submit">Envoyer le message</span>
-            </button>
-          </form>
-        </section>
-
-      </article>
-
-    </div>
+        <form action="https://formspree.io/f/xpqeeygb" method="POST" class="form" data-form novalidate>
+          <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label>
+            <span data-i18n="form_name_label">Nom complet</span>
+            <input type="text" name="fullname" required autocomplete="name" data-form-input>
+          </label>
+          <label>
+            <span data-i18n="form_email_label">Adresse email</span>
+            <input type="email" name="email" required autocomplete="email" data-form-input>
+          </label>
+          <label>
+            <span data-i18n="form_message_label">Votre message</span>
+            <textarea name="message" rows="5" required data-form-input></textarea>
+          </label>
+          <button class="btn btn-primary" type="submit" disabled data-form-btn data-i18n="form_submit">Envoyer le message</button>
+        </form>
+      </div>
+    </section>
   </main>
 
-  <!-- translations logic -->
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© <span data-year>2026</span> Shanny RAHAJARASONY</p>
+      <a href="#top" data-i18n="back_top">Retour en haut</a>
+    </div>
+  </footer>
+
   <script src="./assets/js/translations.js"></script>
-  
-  <!-- custom js link -->
-  <script src="./assets/js/script.js"></script>
-
-  <!-- ionicon link -->
-  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
-  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
-
+  <script src="./assets/js/main.js"></script>
 </body>
 </html>

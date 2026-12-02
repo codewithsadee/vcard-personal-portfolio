@@ -1,282 +1,234 @@
+// Textes du site en français (fr) et en anglais (en).
+// Chaque clé correspond à un attribut data-i18n dans index.html.
 const translations = {
   fr: {
-    "nav_about": "À propos",
-    "nav_resume": "Parcours",
-    "nav_portfolio": "Portfolio",
-    "nav_certifications": "Certifications",
-    "nav_contact": "Contact",
-    "role": "Développeur IA & Full-Stack",
-    "show_contacts": "Afficher les contacts",
-    "email": "Email",
-    "phone": "Téléphone",
-    "location": "Localisation",
-    "location_value": "Fianarantsoa, Madagascar",
-    "github": "GitHub",
-    "linkedin": "LinkedIn",
-    "deployed_project": "Projet déployé",
-    "about_title": "À propos de moi",
-    "about_p1": "Développeur passionné par l'intelligence artificielle, l'orchestration de processus et le cloud. Autonome et curieux, j'ai mené à bien plusieurs projets concrets : applications mobiles (Flutter), API backend (Node.js, Flask), workflows BPM (Bonita), déploiements Kubernetes (GKE, Minikube) et modélisation multi-agents (NetLogo, GPT-4).",
-    "about_p2": "Je maîtrise la chaîne complète de développement et je m'adapte rapidement à toute nouvelle technologie. Ouvert aux opportunités d'emploi en tant que développeur full-stack / IA, à Fianarantsoa ou en full remote.",
-    "what_im_doing": "Ce que je fais",
-    "service_fullstack_title": "Développement Full-Stack Web & Mobile",
-    "service_fullstack_desc": "Création d'applications web et mobiles robustes avec React, Node.js, et Flutter. De la conception de l'API à l'interface utilisateur.",
-    "service_ia_title": "Intelligence Artificielle & Data",
-    "service_ia_desc": "Intégration d'IA générative (GPT-4, Whisper) et de modèles de machine learning (Random Forest, K-Means) pour résoudre des problèmes complexes.",
-    "service_devops_title": "DevOps & Cloud",
-    "service_devops_desc": "Déploiement d'architectures scalables avec Docker et Kubernetes (GKE, Minikube) et intégration continue.",
-    "service_bpm_title": "Orchestration & BPM",
-    "service_bpm_desc": "Automatisation et modélisation de processus métiers complexes avec Bonita BPM et n8n.",
-    "tech_stack": "Technologies maîtrisées",
-    "resume_title": "Parcours",
-    "education": "Formations",
-    "edu_m2": "Master 2 en Informatique",
-    "edu_m2_school": "École Nationale d'Informatique (ENI) - Fianarantsoa",
-    "edu_m2_desc": "Parcours Informatique Générale. En cours.",
-    "edu_l3": "Licence Professionnelle en Informatique",
-    "edu_l3_school": "École Nationale d'Informatique (ENI) - Fianarantsoa",
-    "edu_bac": "Baccalauréat Général - Série D",
-    "edu_bac_school": "Lycée Raherivelo Ramamonjy - Fianarantsoa",
-    "experience": "Expériences & Projets Sélectionnés",
-    "experience_pro": "Expériences Professionnelles",
-    "experience_tech": "Projets Techniques Sélectionnés",
-    "exp_churn": "Prédiction du Churn - KNIME & Data Mining",
-    "exp_churn_d1": "Pipeline ETL complet (7 043 clients, 21 variables). Random Forest (Accuracy: 85%, AUC: 0.86).",
-    "exp_churn_d2": "Clustering K-Means (3 profils de risque). Export Excel avec recommandations métier.",
-    "exp_irrigation": "SMA Irrigation Intelligente - NetLogo",
-    "exp_irrigation_d1": "Simulation multi-agents IoT : capteurs, irrigateurs, météo dynamique. Économie d'eau > 35%.",
-    "exp_hotel": "Hotel/Restaurant - Orchestration Bonita BPM",
-    "exp_hotel_d1": "Architecture SOA, 5 processus BPMN. Services REST Node.js. Automatisation Messenger via n8n.",
-    "exp_bg": "BG Remover Pro - Suppression d'arrière-plan IA",
-    "exp_bg_d1": "Modèle ISNet via rembg (alpha matting, post-processing NumPy), backend Flask hexagonal.",
-    "exp_bg_d2": "Frontend vanilla JS : drag & drop, canvas interactif (gomme, pinceau). Docker + Gunicorn sur HF Spaces.",
-    "exp_video": "VideoIA - Génération de vidéos virales par IA",
-    "exp_video_d1": "Architecture SaaS : Flutter + Node.js/BullMQ (Redis) + GPU worker Python.",
-    "exp_video_d2": "Whisper (transcription), SadTalker (animation), Edge-TTS. Paiements Stripe.",
-    "exp_multi": "Plateforme Multi-Agents IA",
-    "exp_multi_d1": "4 agents Python collaborant via superviseur (scraping, résumé, traduction, publication).",
-    "exp_multi_d2": "OpenAI GPT-4 pour résumé automatique et traduction multilingue (8 langues), Notion API.",
-    "exp_ecollecte": "Développeur Full-Stack (Stage) — Projet E-Collecte",
-    "exp_ecollecte_loc": "ISERP - Antanetibe, Analamanga, Madagascar",
-    "exp_ecollecte_d1": "Application mobile Flutter de collecte de données sur le terrain, avec 47 Écrans, 11 Providers (State), 15 Routes API, 12 Tables BDD, 8 Widgets réutilisables, 3 Services.",
-    "exp_ecollecte_d2": "Back-end Node.js/TypeScript avec Express.js, Prisma ORM et MySQL.",
-    "exp_ecollecte_d3": "Projet réalisé en toute autonomie, de la conception à la livraison.",
-    "exp_commune": "Développeur Web (Stage)",
-    "exp_commune_loc": "Commune Urbaine de Fianarantsoa - Fianarantsoa, Madagascar",
-    "exp_commune_d1": "Création d'un site web pour la Gestion de l'urbanisme avec PHP & WordPress.",
-    "exp_commune_d2": "Réalisé en hybride, en toute autonomie.",
-    "exp_autoplan": "AutoPlan ENI - Génération d'emplois du temps",
-    "exp_autoplan_d1": "Algorithme CSP (AC-3, MRV, Min-Conflicts) — Flutter + Node.js + Python FastAPI.",
-    "exp_mern": "MERN sur Kubernetes/GKE",
-    "exp_mern_d1": "Déploiement stack MERN complète sur Google Kubernetes Engine avec CI/CD.",
-    "exp_gestion": "Gestion de Produits - React Native",
-    "exp_gestion_d1": "Application mobile React Native + backend Node.js/Express pour gestion de stock.",
-    "level_avance": "Avancé",
-    "level_inter": "Intermédiaire",
-    "date_mai2026": "Mai 2026",
-    "date_avr2026": "Avril 2026",
-    "date_mar2026": "Mars 2026",
-    "date_fev2026": "Février 2026",
-    "date_sep2025": "Septembre 2025",
-    "date_stage2": "Sep. 2024 – Déc. 2024",
-    "date_stage1": "Sept. 2023 – Nov. 2023",
-    "skills_title": "Mes Compétences",
-    "skill_lang": "Langages (JS/TS, Python, Dart, SQL, Prolog, PHP)",
-    "skill_front": "Frontend (React, Flutter, React Native, HTML/CSS)",
-    "skill_back": "Backend (Node.js, Express, Flask, Prisma)",
-    "skill_db": "Base de données (PostgreSQL, MySQL, MongoDB)",
-    "skill_ai": "IA & Data (GPT-4, rembg, KNIME, scikit-learn)",
-    "skill_devops": "DevOps & Cloud (Docker, K8s, GCP, CI/CD)",
-    "skill_bpm": "Orchestration (Bonita BPM, n8n)",
-    "portfolio_title": "Portfolio",
-    "filter_all": "Tous",
-    "filter_fs": "Full-Stack",
-    "filter_ia": "IA & Data",
-    "filter_app": "Applications",
-    "cat_fs": "Full-Stack",
-    "cat_ia": "IA & Data",
-    "cat_app": "Applications",
-    "certif_title": "Certifications & Intérêts",
-    "certif_subtitle": "Certifications obtenues",
-    "certif_huawei": "Huawei ICT Competition - Préliminaires réussies (2025)",
-    "certif_odc1": "Hack ta 1ère carte électronique - Orange Digital Center (2025)",
-    "certif_odc2": "Monétisation d'applications et services digitaux - Orange Digital Center (2026)",
-    "lang_title": "Langues",
-    "lang_mg": "Malgache : Langue maternelle",
-    "lang_fr": "Français : Courant (écrit, technique)",
-    "lang_en": "Anglais : Technique (documentation, échanges pro)",
-    "interest_title": "Centres d'intérêt",
-    "int_1": "Veille techno (IA générative, cloud native)",
-    "int_2": "Open source et partage de connaissances",
-    "int_3": "Participation aux compétitions tech",
-    "contact_title": "Contact",
-    "contact_form_title": "Formulaire de Contact",
-    "form_name": "Nom complet",
-    "form_email": "Adresse email",
-    "form_message": "Votre Message",
-    "form_submit": "Envoyer le message"
+    skip: "Aller au contenu",
+    menu: "Menu",
+    nav_projects: "Projets",
+    nav_experience: "Parcours",
+    nav_skills: "Compétences",
+    nav_contact: "Contact",
+    cta_cv_short: "CV",
+
+    hero_role: "Shanny Rahajarasony, développeur Full\u2011Stack & IA",
+    hero_title: "Je construis des applications web et mobiles de bout en bout, et j'y intègre l'IA quand elle sert le produit.",
+    hero_lead: "Diplômé d'un Master 2 en informatique à l'ENI de Fianarantsoa. Je conçois l'API, l'interface et le déploiement : Flutter, React, Node.js, Python, Docker et Kubernetes.",
+    hero_available: "Disponible pour un poste de développeur, à Fianarantsoa ou en full remote.",
+    hero_location: "Fianarantsoa, Madagascar",
+    cta_cv: "Télécharger mon CV",
+    cta_contact: "Me contacter",
+
+    projects_title: "Projets phares",
+    projects_intro: "Quatre projets qui montrent comment je travaille, du besoin jusqu'à la mise en production.",
+    see_case: "Voir le projet",
+    try_demo: "Essayer la démo",
+    video: "Vidéo",
+
+    p_ecollecte_ctx: "Stage en entreprise, ISERP, 2024",
+    p_ecollecte_sum: "Application mobile de collecte de données sur le terrain, avec son back-end, conçue et livrée seul pour l'ISERP.",
+    p_ecollecte_f1: "47 écrans Flutter, 15 routes API, 12 tables",
+    p_ecollecte_f2: "Projet mené seul, de la conception à la livraison",
+
+    p_bg_ctx: "Projet personnel en production, 2026",
+    p_bg_sum: "Suppression d'arrière-plan par IA, utilisable en ligne. Modèle ISNet avec alpha matting, API Flask en architecture hexagonale.",
+    p_bg_f1: "En ligne sur Hugging Face Spaces, testable tout de suite",
+    p_bg_f2: "Conteneurisé avec Docker et Gunicorn",
+
+    p_autoplan_ctx: "Projet d'équipe, ENI, 2026",
+    p_autoplan_sum: "Génération automatique des emplois du temps de l'école à partir des contraintes de salles, d'enseignants et de groupes.",
+    p_autoplan_f1: "Solveur CSP : AC-3, heuristiques MRV et Min-Conflicts",
+    p_autoplan_f2: "Trois services : app Flutter, API Node.js, solveur FastAPI",
+
+    p_gke_ctx: "Projet cloud, 2026",
+    p_gke_sum: "Une application MERN complète déployée sur Google Kubernetes Engine, avec un déploiement automatisé et une mise à l'échelle automatique.",
+    p_gke_f1: "Autoscaling HPA validé par un test de charge",
+    p_gke_f2: "Script de déploiement et vérification de santé de l'API",
+
+    more_projects: "Autres projets",
+    p_hotel_sum: "Cinq processus BPMN orchestrés dans Bonita, services REST Node.js et réponses Messenger automatisées avec n8n.",
+    p_churn_title: "Prédiction du churn télécom",
+    p_churn_sum: "7\u00a0043 clients analysés. Random Forest à 85\u00a0% de précision (AUC 0,86) et segmentation K-Means en trois profils de risque.",
+    p_multi_title: "Plateforme multi-agents IA",
+    p_multi_sum: "Quatre agents Python coordonnés par un superviseur : collecte web, résumé et traduction avec GPT-4, publication dans Notion.",
+    p_irrig_title: "Irrigation intelligente multi-agents",
+    p_irrig_sum: "Simulation IoT de capteurs, d'irrigateurs et de météo dynamique. Plus de 35\u00a0% d'eau économisée.",
+    tag_sma: "Systèmes multi-agents",
+    p_stock_title: "Gestion de produits",
+    p_stock_sum: "Application mobile de gestion de stock avec statistiques, et son API Node.js/Express.",
+
+    exp_title: "Expérience professionnelle",
+    exp1_date: "Sept. – déc. 2024",
+    exp1_role: "Développeur Full-Stack, stage",
+    exp1_desc: "Conception et livraison, seul, de l'application E-Collecte : app mobile Flutter de collecte terrain (47 écrans, 11 providers) et API Node.js/TypeScript avec Express, Prisma et MySQL.",
+    exp2_date: "Sept. – nov. 2023",
+    exp2_role: "Développeur web, stage",
+    exp2_where: "Commune urbaine de Fianarantsoa",
+    exp2_desc: "Création du site de gestion de l'urbanisme de la commune avec PHP et WordPress, en autonomie et en mode hybride.",
+
+    edu_title: "Formation",
+    edu1: "Master 2 en informatique",
+    edu2: "Licence professionnelle en informatique",
+    edu3: "Baccalauréat série D",
+    cert_title: "Certifications et compétitions",
+    cert1: "Monétisation d'applications et services digitaux",
+    cert2: "Huawei ICT Competition, préliminaires réussies",
+    cert3: "Hack ta 1ère carte électronique",
+    see_cert: "Voir l'attestation",
+
+    skills_title: "Compétences",
+    sk_web: "Web et mobile",
+    sk_back: "Back-end et bases de données",
+    sk_lang: "Langages",
+    sk_ai: "IA et data",
+    sk_cloud: "Cloud et DevOps",
+    sk_bpm: "Automatisation",
+    sk_spoken: "Langues",
+    sk_spoken_val: "Malgache (maternelle), français (courant), anglais (technique)",
+
+    contact_title: "Vous recrutez un développeur ? Écrivez-moi.",
+    contact_lead: "Je réponds sous 24 heures. Vous pouvez aussi m'appeler ou m'écrire directement.",
+    contact_email: "Email",
+    contact_phone: "Téléphone",
+    form_name_label: "Nom complet",
+    form_email_label: "Adresse email",
+    form_message_label: "Votre message",
+    form_submit: "Envoyer le message",
+    back_top: "Retour en haut",
+    back_projects: "Tous les projets",
+    detail_cta: "Ce projet vous parle ? Je peux faire la même chose pour votre équipe."
   },
+
   en: {
-    "nav_about": "About",
-    "nav_resume": "Resume",
-    "nav_portfolio": "Portfolio",
-    "nav_certifications": "Certifications",
-    "nav_contact": "Contact",
-    "role": "AI & Full-Stack Developer",
-    "show_contacts": "Show Contacts",
-    "email": "Email",
-    "phone": "Phone",
-    "location": "Location",
-    "location_value": "Fianarantsoa, Madagascar",
-    "github": "GitHub",
-    "linkedin": "LinkedIn",
-    "deployed_project": "Deployed Project",
-    "about_title": "About Me",
-    "about_p1": "A developer passionate about Artificial Intelligence, process orchestration, and cloud technologies. Autonomous and curious, I have successfully completed several real-world projects: mobile apps (Flutter), backend APIs (Node.js, Flask), BPM workflows (Bonita), Kubernetes deployments (GKE, Minikube), and multi-agent modeling (NetLogo, GPT-4).",
-    "about_p2": "I master the complete development chain and adapt quickly to any new technology. Open to job opportunities as a full-stack / AI developer, in Fianarantsoa or fully remote.",
-    "what_im_doing": "What I'm Doing",
-    "service_fullstack_title": "Full-Stack Web & Mobile Development",
-    "service_fullstack_desc": "Creating robust web and mobile applications with React, Node.js, and Flutter. From API design to user interface.",
-    "service_ia_title": "Artificial Intelligence & Data",
-    "service_ia_desc": "Integrating generative AI (GPT-4, Whisper) and machine learning models (Random Forest, K-Means) to solve complex problems.",
-    "service_devops_title": "DevOps & Cloud",
-    "service_devops_desc": "Deploying scalable architectures with Docker and Kubernetes (GKE, Minikube) and continuous integration.",
-    "service_bpm_title": "Orchestration & BPM",
-    "service_bpm_desc": "Automating and modeling complex business processes using Bonita BPM and n8n.",
-    "tech_stack": "Technologies Mastered",
-    "resume_title": "Resume",
-    "education": "Education",
-    "edu_m2": "Master's Degree in Computer Science",
-    "edu_m2_school": "National School of Computer Science (ENI) - Fianarantsoa",
-    "edu_m2_desc": "General Computer Science major. Ongoing.",
-    "edu_l3": "Bachelor's Degree in Computer Science",
-    "edu_l3_school": "National School of Computer Science (ENI) - Fianarantsoa",
-    "edu_bac": "High School Diploma - Science",
-    "edu_bac_school": "Raherivelo Ramamonjy High School - Fianarantsoa",
-    "experience": "Selected Experience & Projects",
-    "experience_pro": "Professional Experience",
-    "experience_tech": "Selected Technical Projects",
-    "exp_churn": "Churn Prediction - KNIME & Data Mining",
-    "exp_churn_d1": "Complete ETL pipeline (7,043 clients, 21 variables). Random Forest (Accuracy: 85%, AUC: 0.86).",
-    "exp_churn_d2": "K-Means Clustering (3 risk profiles). Excel export with business recommendations.",
-    "exp_irrigation": "Smart Irrigation MAS - NetLogo",
-    "exp_irrigation_d1": "IoT multi-agent simulation: sensors, irrigators, dynamic weather. Water savings > 35%.",
-    "exp_hotel": "Hotel/Restaurant - Bonita BPM Orchestration",
-    "exp_hotel_d1": "SOA architecture, 5 BPMN processes. Node.js REST services. Messenger automation via n8n.",
-    "exp_bg": "BG Remover Pro - AI Background Removal",
-    "exp_bg_d1": "ISNet model via rembg (alpha matting, NumPy post-processing), hexagonal Flask backend.",
-    "exp_bg_d2": "Vanilla JS frontend: drag & drop, interactive canvas. Docker + Gunicorn on HF Spaces.",
-    "exp_video": "VideoIA - Viral Video Generation via AI",
-    "exp_video_d1": "SaaS Architecture: Flutter + Node.js/BullMQ (Redis) + Python GPU worker.",
-    "exp_video_d2": "Whisper (transcription), SadTalker (animation), Edge-TTS. Stripe payments.",
-    "exp_multi": "AI Multi-Agent Platform",
-    "exp_multi_d1": "4 collaborating Python agents via a supervisor (scraping, summarizing, translation, publishing).",
-    "exp_multi_d2": "OpenAI GPT-4 for automatic summarization and multilingual translation (8 languages), Notion API.",
-    "exp_ecollecte": "Full-Stack Developer (Internship) — E-Collecte Project",
-    "exp_ecollecte_loc": "ISERP - Antanetibe, Analamanga, Madagascar",
-    "exp_ecollecte_d1": "Flutter mobile application for field data collection, featuring 47 Screens, 11 Providers (State), 15 API Routes, 12 DB Tables, 8 reusable Widgets, 3 Services.",
-    "exp_ecollecte_d2": "Node.js/TypeScript backend with Express.js, Prisma ORM, and MySQL.",
-    "exp_ecollecte_d3": "Project completed in full autonomy, from conception to delivery.",
-    "exp_commune": "Web Developer (Internship)",
-    "exp_commune_loc": "Commune Urbaine de Fianarantsoa - Fianarantsoa, Madagascar",
-    "exp_commune_d1": "Creation of an urban planning management website with PHP & WordPress.",
-    "exp_commune_d2": "Completed in a hybrid setup, in full autonomy.",
-    "exp_autoplan": "AutoPlan ENI - Schedule Generation",
-    "exp_autoplan_d1": "CSP Algorithm (AC-3, MRV, Min-Conflicts) — Flutter + Node.js + Python FastAPI.",
-    "exp_mern": "MERN on Kubernetes/GKE",
-    "exp_mern_d1": "Full MERN stack deployment on Google Kubernetes Engine with CI/CD.",
-    "exp_gestion": "Product Management - React Native",
-    "exp_gestion_d1": "React Native mobile app + Node.js/Express backend for stock management.",
-    "level_avance": "Advanced",
-    "level_inter": "Intermediate",
-    "date_mai2026": "May 2026",
-    "date_avr2026": "April 2026",
-    "date_mar2026": "March 2026",
-    "date_fev2026": "February 2026",
-    "date_sep2025": "September 2025",
-    "date_stage2": "Sep. 2024 – Dec. 2024",
-    "date_stage1": "Sept. 2023 – Nov. 2023",
-    "skills_title": "My Skills",
-    "skill_lang": "Languages (JS/TS, Python, Dart, SQL, Prolog, PHP)",
-    "skill_front": "Frontend (React, Flutter, React Native, HTML/CSS)",
-    "skill_back": "Backend (Node.js, Express, Flask, Prisma)",
-    "skill_db": "Databases (PostgreSQL, MySQL, MongoDB)",
-    "skill_ai": "AI & Data (GPT-4, rembg, KNIME, scikit-learn)",
-    "skill_devops": "DevOps & Cloud (Docker, K8s, GCP, CI/CD)",
-    "skill_bpm": "Orchestration (Bonita BPM, n8n)",
-    "portfolio_title": "Portfolio",
-    "filter_all": "All",
-    "filter_fs": "Full-Stack",
-    "filter_ia": "AI & Data",
-    "filter_app": "Applications",
-    "cat_fs": "Full-Stack",
-    "cat_ia": "AI & Data",
-    "cat_app": "Applications",
-    "certif_title": "Certifications & Interests",
-    "certif_subtitle": "Obtained Certifications",
-    "certif_huawei": "Huawei ICT Competition - Passed Preliminaries (2025)",
-    "certif_odc1": "Hack your first electronic board - Orange Digital Center (2025)",
-    "certif_odc2": "App & Digital Service Monetization - Orange Digital Center (2026)",
-    "lang_title": "Languages",
-    "lang_mg": "Malagasy: Native",
-    "lang_fr": "French: Fluent (written, technical)",
-    "lang_en": "English: Technical (documentation, pro exchanges)",
-    "interest_title": "Interests",
-    "int_1": "Tech watch (Generative AI, Cloud Native)",
-    "int_2": "Open source & knowledge sharing",
-    "int_3": "Participation in tech competitions",
-    "contact_title": "Contact",
-    "contact_form_title": "Contact Form",
-    "form_name": "Full name",
-    "form_email": "Email address",
-    "form_message": "Your Message",
-    "form_submit": "Send Message"
+    skip: "Skip to content",
+    menu: "Menu",
+    nav_projects: "Projects",
+    nav_experience: "Experience",
+    nav_skills: "Skills",
+    nav_contact: "Contact",
+    cta_cv_short: "Resume",
+
+    hero_role: "Shanny Rahajarasony, Full\u2011Stack & AI developer",
+    hero_title: "I build web and mobile apps end to end, and add AI where it actually serves the product.",
+    hero_lead: "Master's degree in Computer Science from ENI Fianarantsoa. I design the API, the interface and the deployment: Flutter, React, Node.js, Python, Docker and Kubernetes.",
+    hero_available: "Available for a developer role, on-site in Fianarantsoa or fully remote.",
+    hero_location: "Fianarantsoa, Madagascar",
+    cta_cv: "Download my resume",
+    cta_contact: "Get in touch",
+
+    projects_title: "Featured projects",
+    projects_intro: "Four projects that show how I work, from the initial need to production.",
+    see_case: "View project",
+    try_demo: "Try the demo",
+    video: "Video",
+
+    p_ecollecte_ctx: "Internship, ISERP, 2024",
+    p_ecollecte_sum: "Mobile field data collection app and its back-end, designed and delivered on my own for ISERP.",
+    p_ecollecte_f1: "47 Flutter screens, 15 API routes, 12 tables",
+    p_ecollecte_f2: "Built solo, from design to delivery",
+
+    p_bg_ctx: "Personal project in production, 2026",
+    p_bg_sum: "AI background removal you can use online. ISNet model with alpha matting, Flask API built on a hexagonal architecture.",
+    p_bg_f1: "Live on Hugging Face Spaces, ready to try",
+    p_bg_f2: "Containerised with Docker and Gunicorn",
+
+    p_autoplan_ctx: "Team project, ENI, 2026",
+    p_autoplan_sum: "Automatic timetable generation for the school, based on room, teacher and group constraints.",
+    p_autoplan_f1: "CSP solver: AC-3, MRV heuristics and Min-Conflicts",
+    p_autoplan_f2: "Three services: Flutter app, Node.js API, FastAPI solver",
+
+    p_gke_ctx: "Cloud project, 2026",
+    p_gke_sum: "A complete MERN application deployed on Google Kubernetes Engine, with automated deployment and autoscaling.",
+    p_gke_f1: "HPA autoscaling validated with a load test",
+    p_gke_f2: "Deployment script and API health checks",
+
+    more_projects: "More projects",
+    p_hotel_sum: "Five BPMN processes orchestrated in Bonita, Node.js REST services and automated Messenger replies with n8n.",
+    p_churn_title: "Telecom churn prediction",
+    p_churn_sum: "7,043 customers analysed. Random Forest at 85% accuracy (AUC 0.86) and K-Means segmentation into three risk profiles.",
+    p_multi_title: "AI multi-agent platform",
+    p_multi_sum: "Four Python agents coordinated by a supervisor: web scraping, GPT-4 summaries and translation, publishing to Notion.",
+    p_irrig_title: "Smart irrigation multi-agent system",
+    p_irrig_sum: "IoT simulation of sensors, irrigators and dynamic weather. Over 35% water saved.",
+    tag_sma: "Multi-agent systems",
+    p_stock_title: "Product management",
+    p_stock_sum: "Mobile stock management app with statistics, and its Node.js/Express API.",
+
+    exp_title: "Work experience",
+    exp1_date: "Sep. – Dec. 2024",
+    exp1_role: "Full-Stack Developer, internship",
+    exp1_desc: "Designed and delivered the E-Collecte app on my own: a Flutter field data collection app (47 screens, 11 providers) and a Node.js/TypeScript API with Express, Prisma and MySQL.",
+    exp2_date: "Sep. – Nov. 2023",
+    exp2_role: "Web Developer, internship",
+    exp2_where: "Fianarantsoa City Council",
+    exp2_desc: "Built the city's urban planning management website with PHP and WordPress, working independently in a hybrid setup.",
+
+    edu_title: "Education",
+    edu1: "Master's degree in Computer Science",
+    edu2: "Professional Bachelor's in Computer Science",
+    edu3: "Baccalaureate, science track (D)",
+    cert_title: "Certifications and competitions",
+    cert1: "App and digital service monetisation",
+    cert2: "Huawei ICT Competition, passed preliminaries",
+    cert3: "Build your first electronic board",
+    see_cert: "View certificate",
+
+    skills_title: "Skills",
+    sk_web: "Web and mobile",
+    sk_back: "Back-end and databases",
+    sk_lang: "Languages",
+    sk_ai: "AI and data",
+    sk_cloud: "Cloud and DevOps",
+    sk_bpm: "Automation",
+    sk_spoken: "Spoken languages",
+    sk_spoken_val: "Malagasy (native), French (fluent), English (technical)",
+
+    contact_title: "Hiring a developer? Let's talk.",
+    contact_lead: "I reply within 24 hours. You can also call or email me directly.",
+    contact_email: "Email",
+    contact_phone: "Phone",
+    form_name_label: "Full name",
+    form_email_label: "Email address",
+    form_message_label: "Your message",
+    form_submit: "Send message",
+    back_top: "Back to top",
+    back_projects: "All projects",
+    detail_cta: "Like this project? I can build the same kind of thing for your team."
   }
 };
 
-let currentLang = 'fr';
+const pageMeta = {
+  fr: { title: "Shanny RAHAJARASONY — Développeur Full-Stack & IA" },
+  en: { title: "Shanny RAHAJARASONY — Full-Stack & AI Developer" }
+};
 
 function setLanguage(lang) {
-  currentLang = lang;
-  
-  // Update translation attributes
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const key = el.getAttribute('data-i18n');
-    if (translations[lang] && translations[lang][key]) {
-      // Check if it's an input placeholder or standard text
-      if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
-        el.placeholder = translations[lang][key];
-      } else {
-        el.textContent = translations[lang][key];
-      }
-    }
+  if (!translations[lang]) lang = "fr";
+  document.documentElement.lang = lang;
+  document.title = pageMeta[lang].title;
+
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const text = translations[lang][el.dataset.i18n];
+    if (!text) return;
+    if (el.tagName === "INPUT" || el.tagName === "TEXTAREA") el.placeholder = text;
+    else el.textContent = text;
   });
 
-  // Update active state of language buttons
-  document.querySelectorAll('.lang-btn').forEach(btn => {
-    if (btn.getAttribute('data-lang') === lang) {
-      btn.classList.add('active');
-    } else {
-      btn.classList.remove('active');
-    }
+  document.querySelectorAll(".lang-btn").forEach((btn) => {
+    const on = btn.dataset.lang === lang;
+    btn.classList.toggle("active", on);
+    btn.setAttribute("aria-pressed", on);
   });
 
-  // Save to local storage
-  localStorage.setItem('portfolio_lang', lang);
+  try { localStorage.setItem("portfolio_lang", lang); } catch (e) { /* stockage indisponible */ }
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  // Determine default language
-  let userLang = localStorage.getItem('portfolio_lang') || navigator.language || navigator.userLanguage;
-  if (userLang.startsWith('en')) {
-    setLanguage('en');
-  } else {
-    setLanguage('fr');
-  }
+document.addEventListener("DOMContentLoaded", () => {
+  let saved = null;
+  try { saved = localStorage.getItem("portfolio_lang"); } catch (e) { /* ignore */ }
+  const preferred = saved || navigator.language || "fr";
+  setLanguage(preferred.startsWith("en") ? "en" : "fr");
 
-  // Setup language toggle buttons
-  document.querySelectorAll('.lang-btn').forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      setLanguage(e.target.getAttribute('data-lang'));
-    });
+  document.querySelectorAll(".lang-btn").forEach((btn) => {
+    btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
   });
 });
