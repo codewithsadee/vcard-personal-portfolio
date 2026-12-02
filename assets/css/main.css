@@ -621,3 +621,33 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .prose .flow > li:not(:last-child) { margin-right: 0; margin-bottom: 18px; }
   .prose .flow > li:not(:last-child)::after { position: absolute; left: 24px; bottom: -16px; width: 2px; height: 14px; margin: 0; background: linear-gradient(180deg, var(--line), var(--gold)); }
 }
+
+/* ── Transitions entre les pages ──────────────────────────── */
+@view-transition { navigation: auto; }
+
+.site-header { view-transition-name: site-header; }
+.scroll-progress { view-transition-name: scroll-progress; }
+
+::view-transition-old(root) { animation: vt-out .28s cubic-bezier(.4,0,1,1) both; }
+::view-transition-new(root) { animation: vt-in .42s cubic-bezier(0,0,.2,1) .08s both; }
+@keyframes vt-out { to { opacity: 0; transform: translateY(-12px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(16px); } }
+
+::view-transition-group(project-title) {
+  animation-duration: .55s;
+  animation-timing-function: cubic-bezier(.2,.75,.15,1);
+  z-index: 60;
+}
+::view-transition-old(project-title),
+::view-transition-new(project-title) { height: 100%; width: auto; object-fit: contain; object-position: left top; }
+::view-transition-group(site-header) { z-index: 100; }
+
+/* pas d'animation d'apparition sur l'élément qui reçoit la transition */
+.fx .no-anim, .fx .no-anim .feature-media { transition: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
+/* titres morphés : largeur ajustée au texte pour éviter les déformations */
+.detail-title, .card h4, .pn-title { width: fit-content; max-width: 100%; }
+.feature h3 a { display: inline-block; }

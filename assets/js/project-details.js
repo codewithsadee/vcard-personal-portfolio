@@ -283,8 +283,11 @@
   });
 
   // Rendu initial (après le choix de langue) puis à chaque changement de langue
-  document.addEventListener("DOMContentLoaded", () => {
-    render();
-    document.querySelectorAll(".lang-btn").forEach((b) => b.addEventListener("click", render));
-  });
+  // Rendu immédiat (avant le premier affichage) pour que la transition
+  // depuis l'accueil trouve déjà l'image de couverture.
+  let saved = null;
+  try { saved = localStorage.getItem("portfolio_lang"); } catch (e) { /* ignore */ }
+  document.documentElement.lang = (saved || navigator.language || "fr").startsWith("en") ? "en" : "fr";
+  render();
+  document.querySelectorAll(".lang-btn").forEach((b) => b.addEventListener("click", render));
 })();

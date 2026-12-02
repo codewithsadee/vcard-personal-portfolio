@@ -12,7 +12,7 @@
   const REVEAL = [
     ".section-head", ".feature", ".subhead", ".project-grid > li", ".timeline > li",
     ".two-col > div", ".skills > div", ".contact-grid > *", ".counters > li",
-    ".detail-head", ".case-cell", ".details-title", ".detail-cover", ".stats-grid", ".info-card", ".tech-row", ".flow", ".prose > :not(.info-grid):not(.tech-table)", ".shots h2", ".shots-grid > li", ".detail-cta-inner", ".pn-link"
+    ".detail-head", ".case-cell", ".details-title", ".stats-grid", ".info-card", ".tech-row", ".flow", ".prose > :not(.info-grid):not(.tech-table)", ".shots h2", ".shots-grid > li", ".detail-cta-inner", ".pn-link"
   ].join(",");
 
   const revealObserver = !reduceMotion && "IntersectionObserver" in window
