@@ -12,7 +12,7 @@
   const REVEAL = [
     ".section-head", ".feature", ".subhead", ".project-grid > li", ".timeline > li",
     ".two-col > div", ".skills > div", ".contact-grid > *", ".counters > li",
-    ".detail-head", ".detail-cover", ".prose > *", ".shots h2", ".shots-grid > li", ".detail-cta-inner"
+    ".detail-head", ".case-cell", ".details-title", ".detail-cover", ".prose > *", ".shots h2", ".shots-grid > li", ".detail-cta-inner"
   ].join(",");
 
   const revealObserver = !reduceMotion && "IntersectionObserver" in window
@@ -32,7 +32,7 @@
       // léger décalage entre éléments voisins d'une même liste
       const siblings = el.parentElement ? [...el.parentElement.children] : [];
       const i = Math.min(siblings.indexOf(el), 5);
-      if (el.matches(".project-grid > li, .counters > li, .shots-grid > li, .skills > div, .two-col > div"))
+      if (el.matches(".project-grid > li, .counters > li, .shots-grid > li, .skills > div, .two-col > div, .case-cell"))
         el.style.setProperty("--reveal-delay", `${i * 70}ms`);
       if (revealObserver) revealObserver.observe(el);
       else el.classList.add("is-in");

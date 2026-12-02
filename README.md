@@ -12,7 +12,7 @@ Développeur full-stack et mobile (Flutter, React, Node.js, Python) diplômé d'
 
 - **AutoPlan ENI** — génération automatique d'emplois du temps (CSP) · Flutter, Node.js, FastAPI
 - **BG Remover Pro** — suppression d'arrière-plan par IA · Flask, rembg, Docker, HF Spaces
-- **E-Collecte** — application mobile de collecte de données terrain · Flutter, Node.js/TypeScript, Prisma, MySQL
+- **E-Collecte** — application mobile de collecte de données terrain · Flutter, Node.js/TypeScript, Prisma, PostgreSQL
 - **MERN sur Kubernetes/GKE** — déploiement cloud avec autoscaling HPA
 - **Hotel & Restaurant SOA** — orchestration Bonita BPM + n8n
 - **Prédiction du Churn** — KNIME, Random Forest, K-Means

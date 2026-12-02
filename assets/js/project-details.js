@@ -7,10 +7,12 @@
   const ui = {
     fr: { back: "Tous les projets", code: "Code source", demo: "Démo en ligne", video: "Vidéo", report: "Rapport complet (PDF)",
           shots: "Captures d'écran", notFound: "Projet introuvable", notFoundText: "Ce projet n'existe pas ou le lien est incorrect. Retrouvez tous les projets sur la page d'accueil.",
-          open: "Agrandir la capture" },
+          open: "Agrandir la capture",
+          problem: "Le problème", solution: "Ce que j'ai fait", role: "Mon rôle", result: "Le résultat", summary: "Le projet en bref", details: "Le projet en détail" },
     en: { back: "All projects", code: "Source code", demo: "Live demo", video: "Video", report: "Full report (PDF)",
           shots: "Screenshots", notFound: "Project not found", notFoundText: "This project doesn't exist or the link is wrong. You can find every project on the home page.",
-          open: "Enlarge screenshot" }
+          open: "Enlarge screenshot",
+          problem: "The problem", solution: "What I built", role: "My role", result: "The outcome", summary: "Project at a glance", details: "Project details" }
   };
 
   const icon = {
@@ -55,6 +57,15 @@
         </ul>
       </section>` : "";
 
+    const cs = typeof caseStudies !== "undefined" && caseStudies[id] ? caseStudies[id][lang()] : null;
+    const caseHtml = cs ? `
+      <section class="case" aria-label="${t.summary}">
+        <div class="case-cell"><h2>${t.problem}</h2><p>${cs.problem}</p></div>
+        <div class="case-cell"><h2>${t.solution}</h2><p>${cs.solution}</p></div>
+        <div class="case-cell"><h2>${t.role}</h2><p>${cs.role}</p></div>
+        <div class="case-cell case-result"><h2>${t.result}</h2><p>${cs.result}</p></div>
+      </section>` : "";
+
     root.innerHTML = `
       <a href="index.html#projets" class="back-link">${t.back}</a>
       <header class="detail-head">
@@ -62,7 +73,9 @@
         <h1 class="detail-title">${project.title}</h1>
         <div class="detail-links">${links.join("")}</div>
       </header>
+      ${caseHtml}
       <figure class="detail-cover"><img src="${project.image}" alt="" fetchpriority="high"></figure>
+      ${cs ? `<h2 class="details-title">${t.details}</h2>` : ""}
       <div class="prose">${lang() === "en" ? project.desc_en : project.desc_fr}</div>
       ${gallery}`;
 

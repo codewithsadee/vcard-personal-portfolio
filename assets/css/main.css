@@ -500,3 +500,21 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @media (prefers-reduced-motion: reduce) {
   .form-success, .form-success .check circle, .form-success .check path { animation: none; stroke-dashoffset: 0; }
 }
+
+/* ── Étude de cas en haut des pages projet ────────────────── */
+.case {
+  margin-top: 44px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+  background: var(--line); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden;
+}
+.case-cell { background: var(--panel); padding: clamp(22px, 3vw, 32px); }
+.case-cell h2 { font-size: 1rem; color: var(--gold); font-weight: 600; margin-bottom: 10px; letter-spacing: 0; }
+.case-cell p { color: #C3CBD9; max-width: 56ch; }
+.case-result { background: linear-gradient(135deg, rgba(244,185,66,.10), rgba(244,185,66,.02)), var(--panel); }
+.case-result p { color: var(--text); font-weight: 500; }
+.details-title { font-size: var(--fs-xl); letter-spacing: -0.02em; margin-bottom: 28px; }
+.case + .detail-cover { margin-top: 32px; }
+
+@media (max-width: 700px) {
+  .case { grid-template-columns: 1fr; }
+}
