@@ -9,11 +9,13 @@
           shots: "Captures d'écran", notFound: "Projet introuvable", notFoundText: "Ce projet n'existe pas ou le lien est incorrect. Retrouvez tous les projets sur la page d'accueil.",
           open: "Agrandir la capture",
           prev: "Projet précédent", next: "Projet suivant", moreProjects: "Autres projets",
+          toc: "Sur cette page", figures: "Chiffres clés",
           problem: "Le problème", solution: "Ce que j'ai fait", role: "Mon rôle", result: "Le résultat", summary: "Le projet en bref", details: "Le projet en détail" },
     en: { back: "All projects", code: "Source code", demo: "Live demo", video: "Video", report: "Full report (PDF)",
           shots: "Screenshots", notFound: "Project not found", notFoundText: "This project doesn't exist or the link is wrong. You can find every project on the home page.",
           open: "Enlarge screenshot",
           prev: "Previous project", next: "Next project", moreProjects: "More projects",
+          toc: "On this page", figures: "Key figures",
           problem: "The problem", solution: "What I built", role: "My role", result: "The outcome", summary: "Project at a glance", details: "Project details" }
   };
 
@@ -26,6 +28,136 @@
 
   // Même ordre que sur la page d'accueil
   const ORDER = ["e-collecte", "bg-remover", "autoplan", "gke-mern", "hotel-bpm", "churn", "multi-agent", "irrigation", "gestion-produits"];
+
+
+  // ── Mise en forme de la description longue ─────────────────
+  // Transforme le HTML de projectsData.js : sommaire, cartes, étapes,
+  // tableau des technologies et chiffres remontés en haut.
+  const TECH_RE = /technolog|architecture technique|technical architecture|stack/i;
+  const STATS_RE = /récapitulatif|summary|key figures|en chiffres/i;
+  const ARROW = /\s*(?:→|&rarr;)\s*/;
+
+  // Coupe « a, b (c, d), e » en ["a", "b (c, d)", "e"]
+  function splitList(text) {
+    const out = []; let depth = 0, cur = "";
+    for (const ch of text) {
+      if (ch === "(") depth++;
+      if (ch === ")") depth--;
+      if ((ch === "," || ch === "+") && depth === 0) { if (cur.trim()) out.push(cur.trim()); cur = ""; }
+      else cur += ch;
+    }
+    if (cur.trim()) out.push(cur.trim());
+    return out;
+  }
+
+  // Sépare un <li><strong>Titre</strong> : texte</li> en { title, html }
+  function splitItem(li) {
+    const strong = li.querySelector(":scope > strong:first-child");
+    if (!strong) return null;
+    const clone = li.cloneNode(true);
+    clone.querySelector(":scope > strong:first-child").remove();
+    const html = clone.innerHTML.replace(/^\s*:?\s*/, "").trim();
+    return { title: strong.textContent.trim().replace(/\s*:$/, ""), html };
+  }
+
+  const steps = (parts) =>
+    `<ol class="flow">${parts.map((p) => `<li>${p}</li>`).join("")}</ol>`;
+
+  function enhanceProse(prose, caseEl, t) {
+    // 1. Chiffres : on remonte la grille juste sous l'étude de cas
+    const stats = prose.querySelector(".stats-grid");
+    if (stats) {
+      let prev = stats.previousElementSibling;
+      if (prev && /^H[34]$/.test(prev.tagName) && STATS_RE.test(prev.textContent)) prev.remove();
+      stats.setAttribute("aria-label", t.figures);
+      stats.querySelectorAll(".stat-number").forEach((el) => {
+        const m = el.textContent.trim().match(/^(\d[\d\s  ]*)([.,]\d+)?\s*(%?)$/);
+        if (!m) return;
+        const intPart = m[1].replace(/[\s  ]/g, "");
+        const dec = m[2] ? m[2].slice(1) : "";
+        el.dataset.count = intPart + (dec ? "." + dec : "");
+        el.dataset.decimals = dec.length;
+        el.dataset.grouping = /[\s  ]/.test(m[1]) ? "1" : "";
+        el.dataset.suffix = m[3] ? " %" : "";
+      });
+      (caseEl || prose).insertAdjacentElement(caseEl ? "afterend" : "beforebegin", stats);
+    }
+
+    // 2. Titres : sans numérotation, avec un identifiant pour le sommaire
+    const heads = [...prose.querySelectorAll("h3")];
+    heads.forEach((h, i) => {
+      h.textContent = h.textContent.replace(/^\s*\d+\.\s*/, "");
+      h.id = `section-${i + 1}`;
+    });
+
+    // 3. Listes : étapes, tableau des technologies ou cartes
+    prose.querySelectorAll("ul").forEach((ul) => {
+      const lis = [...ul.children].filter((n) => n.tagName === "LI");
+      if (!lis.length) return;
+
+      // Titre de contexte le plus proche (h3 ou h4 au-dessus)
+      let ctx = ul.previousElementSibling;
+      while (ctx && !/^H[34]$/.test(ctx.tagName)) ctx = ctx.previousElementSibling;
+      const ctxText = ctx ? ctx.textContent : "";
+      const items = lis.map(splitItem);
+      const allLabelled = items.every(Boolean);
+
+      // a) chaîne de processus « A → B → C » sans libellés
+      if (!allLabelled && lis.some((li) => ARROW.test(li.innerHTML))) {
+        const parts = lis.flatMap((li) => li.innerHTML.split(ARROW)).map((x) => x.trim()).filter(Boolean);
+        ul.outerHTML = steps(parts);
+        return;
+      }
+      if (!allLabelled) return;
+
+      // b) technologies : tableau libellé + badges
+      if (TECH_RE.test(ctxText)) {
+        const rows = items.map((it) => {
+          const text = it.html.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+          const badges = splitList(text).map((b) => `<li>${b}</li>`).join("");
+          return `<div class="tech-row"><dt>${it.title}</dt><dd><ul class="tags">${badges}</ul></dd></div>`;
+        }).join("");
+        ul.outerHTML = `<dl class="tech-table">${rows}</dl>`;
+        return;
+      }
+
+      // c) cartes, avec étapes à l'intérieur si l'élément est une chaîne « A → B »
+      const cards = items.map((it) => {
+        const body = ARROW.test(it.html) && it.html.split(ARROW).length > 2
+          ? steps(it.html.split(ARROW).map((x) => x.trim()).filter(Boolean))
+          : `<p>${it.html}</p>`;
+        return `<li class="info-card"><h4>${it.title}</h4>${body}</li>`;
+      }).join("");
+      ul.outerHTML = `<ul class="info-grid">${cards}</ul>`;
+    });
+
+    return heads;
+  }
+
+  // Sommaire fixe avec la section en cours surlignée
+  let tocObserver = null;
+  function buildToc(heads, t) {
+    if (tocObserver) tocObserver.disconnect();
+    if (heads.length < 2) return "";
+    return `
+      <aside class="toc" aria-label="${t.toc}">
+        <p class="toc-title">${t.toc}</p>
+        <ol>${heads.map((h) => `<li><a href="#${h.id}">${h.textContent}</a></li>`).join("")}</ol>
+      </aside>`;
+  }
+  function watchToc() {
+    const links = [...root.querySelectorAll(".toc a")];
+    if (!links.length || !("IntersectionObserver" in window)) return;
+    const byId = new Map(links.map((a) => [a.getAttribute("href").slice(1), a]));
+    tocObserver = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        links.forEach((a) => a.classList.remove("current"));
+        byId.get(e.target.id)?.classList.add("current");
+      });
+    }, { rootMargin: "-20% 0px -70% 0px" });
+    byId.forEach((_, id) => { const h = document.getElementById(id); if (h) tocObserver.observe(h); });
+  }
 
   const lang = () => (document.documentElement.lang === "en" ? "en" : "fr");
 
@@ -100,9 +232,16 @@
       ${caseHtml}
       <figure class="detail-cover"><img src="${project.image}" alt="" fetchpriority="high"></figure>
       ${cs ? `<h2 class="details-title">${t.details}</h2>` : ""}
-      <div class="prose">${lang() === "en" ? project.desc_en : project.desc_fr}</div>
+      <div class="detail-body">
+        <div class="prose">${lang() === "en" ? project.desc_en : project.desc_fr}</div>
+        <div class="toc-slot"></div>
+      </div>
       ${gallery}
       ${navHtml}`;
+
+    const heads = enhanceProse(root.querySelector(".prose"), root.querySelector(".case"), t);
+    root.querySelector(".toc-slot").outerHTML = buildToc(heads, t);
+    watchToc();
 
     if (window.portfolioFX) window.portfolioFX.refresh(root);
     root.querySelectorAll("[data-shot]").forEach((b) => b.addEventListener("click", () => openLb(+b.dataset.shot, b)));

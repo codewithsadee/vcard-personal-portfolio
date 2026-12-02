@@ -12,7 +12,7 @@
   const REVEAL = [
     ".section-head", ".feature", ".subhead", ".project-grid > li", ".timeline > li",
     ".two-col > div", ".skills > div", ".contact-grid > *", ".counters > li",
-    ".detail-head", ".case-cell", ".details-title", ".detail-cover", ".prose > *", ".shots h2", ".shots-grid > li", ".detail-cta-inner", ".pn-link"
+    ".detail-head", ".case-cell", ".details-title", ".detail-cover", ".stats-grid", ".info-card", ".tech-row", ".flow", ".prose > :not(.info-grid):not(.tech-table)", ".shots h2", ".shots-grid > li", ".detail-cta-inner", ".pn-link"
   ].join(",");
 
   const revealObserver = !reduceMotion && "IntersectionObserver" in window
@@ -32,7 +32,7 @@
       // léger décalage entre éléments voisins d'une même liste
       const siblings = el.parentElement ? [...el.parentElement.children] : [];
       const i = Math.min(siblings.indexOf(el), 5);
-      if (el.matches(".project-grid > li, .counters > li, .shots-grid > li, .skills > div, .two-col > div, .case-cell"))
+      if (el.matches(".project-grid > li, .counters > li, .shots-grid > li, .skills > div, .two-col > div, .case-cell, .info-card"))
         el.style.setProperty("--reveal-delay", `${i * 70}ms`);
       if (revealObserver) revealObserver.observe(el);
       else el.classList.add("is-in");
@@ -86,24 +86,36 @@
   }
 
   // ── Compteurs ────────────────────────────────────────────
-  const counters = document.querySelectorAll("[data-count]");
-  if (counters.length && !reduceMotion && "IntersectionObserver" in window) {
-    const fmt = (el, n) => { el.innerHTML = n + (el.dataset.suffix || ""); };
-    counters.forEach((el) => fmt(el, 0));
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        io.unobserve(e.target);
-        const el = e.target, target = +el.dataset.count, t0 = performance.now(), dur = 1400;
-        const tick = (now) => {
-          const p = Math.min((now - t0) / dur, 1);
-          fmt(el, Math.round(target * (1 - Math.pow(1 - p, 3))));
-          if (p < 1) requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
-      });
-    }, { threshold: 0.6 });
-    counters.forEach((el) => io.observe(el));
+  const fmtNumber = (el, n) => {
+    const dec = +(el.dataset.decimals || 0);
+    const lang = document.documentElement.lang === "en" ? "en-US" : "fr-FR";
+    let txt = n.toLocaleString(lang, { minimumFractionDigits: dec, maximumFractionDigits: dec, useGrouping: !!el.dataset.grouping || n >= 10000 });
+    el.innerHTML = txt + (el.dataset.suffix || "");
+  };
+  const counterObserver = !reduceMotion && "IntersectionObserver" in window
+    ? new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          counterObserver.unobserve(e.target);
+          const el = e.target, target = +el.dataset.count, t0 = performance.now(), dur = 1400;
+          const dec = +(el.dataset.decimals || 0), f = Math.pow(10, dec);
+          const tick = (now) => {
+            const p = Math.min((now - t0) / dur, 1);
+            fmtNumber(el, Math.round(target * (1 - Math.pow(1 - p, 3)) * f) / f);
+            if (p < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        });
+      }, { threshold: 0.6 })
+    : null;
+  function setupCounters(root = document) {
+    root.querySelectorAll("[data-count]").forEach((el) => {
+      if (el.dataset.countReady) return;
+      el.dataset.countReady = "1";
+      if (!counterObserver) return;
+      fmtNumber(el, 0);
+      counterObserver.observe(el);
+    });
   }
 
   // ── Cartes 3D au survol ──────────────────────────────────
@@ -158,6 +170,7 @@
 
   function refresh(root = document) {
     setupReveal(root);
+    setupCounters(root);
     setupTilt(root);
     setupMagnetic(root);
   }

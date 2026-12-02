@@ -544,3 +544,80 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .project-nav { grid-template-columns: 1fr; margin-top: 64px; }
   .pn-link img { width: 96px; }
 }
+
+/* ── « Le projet en détail » : sommaire, cartes, étapes, technologies ── */
+.detail-body { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: clamp(32px, 5vw, 72px); align-items: start; }
+.detail-body .prose { max-width: 760px; }
+.prose h3 { scroll-margin-top: calc(var(--header-h) + 24px); }
+
+.toc { position: sticky; top: calc(var(--header-h) + 28px); border-left: 1px solid var(--line); padding-left: 20px; }
+.toc-title { font-size: var(--fs-sm); color: var(--muted); margin-bottom: 14px; }
+.toc ol { display: grid; gap: 4px; }
+.toc a {
+  display: block; position: relative; padding: 6px 0; text-decoration: none;
+  color: var(--muted); font-size: 0.92rem; line-height: 1.35; transition: color .2s;
+}
+.toc a::before {
+  content: ""; position: absolute; left: -21px; top: 6px; bottom: 6px; width: 2px;
+  background: var(--gold); transform: scaleY(0); transition: transform .25s;
+}
+.toc a:hover { color: var(--text); }
+.toc a.current { color: var(--text); font-weight: 500; }
+.toc a.current::before { transform: scaleY(1); }
+
+/* Chiffres clés remontés sous l'étude de cas */
+.case + .stats-grid { margin: 1px 0 0; border-top: 0; border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+.case:has(+ .stats-grid) { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+.stat-number { font-variant-numeric: tabular-nums; }
+
+/* Cartes d'information */
+.prose .info-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin: 16px 0 28px; }
+.prose .info-grid > li.info-card { padding: 18px 20px; }
+.prose .info-grid > li::before { display: none; }
+.info-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; transition: border-color .2s; }
+.info-card:hover { border-color: #3A4866; }
+.prose .info-card h4 { font-family: var(--font-display); font-size: 1.02rem; margin: 0 0 8px; color: var(--text); display: flex; gap: 10px; align-items: center; }
+.prose .info-card h4::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+.prose .info-card p { margin: 0; font-size: 0.95rem; color: var(--muted); }
+
+/* Étapes d'un processus */
+.prose .flow { list-style: none; counter-reset: step; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 0; margin: 16px 0 28px; padding: 0; }
+.prose .flow > li {
+  counter-increment: step; position: relative; display: inline-flex; align-items: center; gap: 10px;
+  padding: 10px 14px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line);
+  font-size: 0.92rem; color: var(--text);
+}
+.prose .flow > li::before {
+  content: counter(step); position: static; width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
+  display: grid; place-items: center; background: var(--gold-soft); color: var(--gold);
+  font: 600 0.75rem/1 var(--font-body);
+}
+.prose .flow > li:not(:last-child)::after {
+  content: ""; width: 22px; height: 2px; margin-right: -38px; margin-left: 4px; flex-shrink: 0;
+  background: linear-gradient(90deg, var(--line), var(--gold));
+}
+.prose .flow > li:not(:last-child) { margin-right: 34px; }
+.info-card .flow { margin: 10px 0 0; }
+.info-card .flow > li { padding: 7px 10px; font-size: 0.85rem; }
+
+/* Tableau des technologies */
+.tech-table { margin: 16px 0 28px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.tech-row { display: grid; grid-template-columns: 200px 1fr; gap: 20px; padding: 14px 20px; align-items: baseline; }
+.tech-row + .tech-row { border-top: 1px solid var(--line); }
+.tech-row:nth-child(odd) { background: var(--panel); }
+.tech-row dt { font-weight: 600; color: var(--text); font-size: 0.95rem; }
+.tech-row dd { margin: 0; }
+.prose .tech-row .tags { margin: 0; gap: 6px; display: flex; }
+.prose .tech-row .tags li { padding: 4px 10px; color: #C8D0DE; }
+.prose .tech-row .tags li::before { display: none; }
+
+@media (max-width: 1000px) {
+  .detail-body { grid-template-columns: 1fr; }
+  .toc { display: none; }
+}
+@media (max-width: 600px) {
+  .tech-row { grid-template-columns: 1fr; gap: 8px; }
+  .prose .flow { flex-direction: column; align-items: stretch; }
+  .prose .flow > li:not(:last-child) { margin-right: 0; margin-bottom: 18px; }
+  .prose .flow > li:not(:last-child)::after { position: absolute; left: 24px; bottom: -16px; width: 2px; height: 14px; margin: 0; background: linear-gradient(180deg, var(--line), var(--gold)); }
+}
