@@ -12,7 +12,7 @@
   const REVEAL = [
     ".section-head", ".feature", ".subhead", ".project-grid > li", ".timeline > li",
     ".two-col > div", ".skills > div", ".contact-grid > *", ".counters > li",
-    ".detail-head", ".case-cell", ".details-title", ".stats-grid", ".info-card", ".tech-row", ".flow", ".prose > :not(.info-grid):not(.tech-table)", ".shots h2", ".shots-grid > li", ".detail-cta-inner", ".pn-link"
+    ".detail-head", ".case-cell", ".details-title", ".stats-grid", ".info-card", ".tech-row", ".flow", ".prose > :not(.info-grid):not(.tech-table)", ".shots h2", ".shots-grid > li", ".detail-cta-inner", ".pn-link", ".gh-grid > div"
   ].join(",");
 
   const revealObserver = !reduceMotion && "IntersectionObserver" in window
@@ -32,7 +32,7 @@
       // léger décalage entre éléments voisins d'une même liste
       const siblings = el.parentElement ? [...el.parentElement.children] : [];
       const i = Math.min(siblings.indexOf(el), 5);
-      if (el.matches(".project-grid > li, .counters > li, .shots-grid > li, .skills > div, .two-col > div, .case-cell, .info-card"))
+      if (el.matches(".project-grid > li, .counters > li, .shots-grid > li, .skills > div, .two-col > div, .case-cell, .info-card, .gh-grid > div"))
         el.style.setProperty("--reveal-delay", `${i * 70}ms`);
       if (revealObserver) revealObserver.observe(el);
       else el.classList.add("is-in");

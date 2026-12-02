@@ -651,3 +651,52 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* titres morphés : largeur ajustée au texte pour éviter les déformations */
 .detail-title, .card h4, .pn-title { width: fit-content; max-width: 100%; }
 .feature h3 a { display: inline-block; }
+
+/* ── Section GitHub ───────────────────────────────────────── */
+.gh-head { max-width: none; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; }
+.gh-head > div { max-width: 640px; }
+.gh-grid { display: grid; grid-template-columns: 220px 1fr 1.25fr; gap: 20px; }
+.gh-grid > div { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 24px; min-height: 180px; }
+.gh-grid h3 { font-size: 1rem; font-weight: 600; margin-bottom: 18px; }
+
+.gh-stats { display: grid; gap: 22px; align-content: start; }
+.gh-stats > div { display: grid; gap: 4px; }
+.gh-stats strong { font-family: var(--font-display); font-size: 2.4rem; font-weight: 700; color: var(--gold); line-height: 1; }
+.gh-stats strong.gh-ago { font-size: 1.25rem; line-height: 1.2; color: var(--text); }
+.gh-stats span { color: var(--muted); font-size: var(--fs-sm); }
+
+.gh-bar { display: flex; height: 12px; border-radius: 999px; overflow: hidden; gap: 2px; background: var(--line); }
+.gh-bar span { display: block; height: 100%; transform-origin: left; }
+.fx .github.is-loaded .gh-bar span { animation: grow-x .9s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes grow-x { from { transform: scaleX(0); } }
+.gh-legend { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 18px; font-size: var(--fs-sm); }
+.gh-legend li { display: inline-flex; align-items: center; gap: 8px; }
+.gh-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+
+.gh-repos { display: grid; gap: 4px; }
+.gh-repo { display: grid; gap: 4px; padding: 10px 12px; margin: 0 -12px; border-radius: 10px; text-decoration: none; transition: background-color .2s; }
+.gh-repo:hover { background: var(--panel-2); }
+.gh-repo-name { font-weight: 600; font-family: var(--font-display); }
+.gh-repo:hover .gh-repo-name { color: var(--gold); }
+.gh-repo-desc { color: var(--muted); font-size: 0.9rem; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.gh-repo-meta { display: flex; gap: 16px; color: var(--muted); font-size: 0.8rem; }
+.gh-repo-meta > span { display: inline-flex; align-items: center; gap: 6px; }
+
+/* squelettes pendant le chargement */
+.sk { display: block; background: linear-gradient(90deg, var(--panel-2) 0%, #222D44 50%, var(--panel-2) 100%); background-size: 200% 100%; border-radius: 8px; animation: shimmer 1.4s linear infinite; }
+.gh-stats strong.sk { width: 70px; height: 38px; }
+.sk-line { width: 110px; height: 12px; }
+.sk-bar { height: 12px; margin-top: 34px; }
+.sk-block { height: 120px; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+.github.is-failed .gh-grid { display: none; }
+
+@media (max-width: 1000px) {
+  .gh-grid { grid-template-columns: 1fr 1fr; }
+  .gh-stats { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; min-height: 0 !important; }
+}
+@media (max-width: 640px) {
+  .gh-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .sk { animation: none; } }
+.github.is-failed .gh-live { display: none; }

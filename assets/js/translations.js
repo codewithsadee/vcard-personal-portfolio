@@ -91,6 +91,10 @@ const translations = {
     sk_spoken: "Langues",
     sk_spoken_val: "Malgache (maternelle), français (courant), anglais (technique)",
 
+    gh_title: "Sur GitHub",
+    gh_intro: "Tout le code de mes projets est public.",
+    gh_live: "Ces informations sont lues en direct depuis mon profil.",
+    gh_cta: "Voir mon profil GitHub",
     contact_title: "Vous recrutez un développeur ? Écrivez-moi.",
     contact_lead: "Je réponds sous 24 heures. Vous pouvez aussi m'appeler ou m'écrire directement.",
     contact_email: "Email",
@@ -199,6 +203,10 @@ const translations = {
     sk_spoken: "Spoken languages",
     sk_spoken_val: "Malagasy (native), French (fluent), English (technical)",
 
+    gh_title: "On GitHub",
+    gh_intro: "All the code behind my projects is public.",
+    gh_live: "This section is read live from my profile.",
+    gh_cta: "View my GitHub profile",
     contact_title: "Hiring a developer? Let's talk.",
     contact_lead: "I reply within 24 hours. You can also call or email me directly.",
     contact_email: "Email",
