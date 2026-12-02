@@ -5,13 +5,13 @@
   const project = typeof projectsData !== "undefined" ? projectsData[id] : null;
 
   const ui = {
-    fr: { back: "Tous les projets", code: "Code source", demo: "Démo en ligne", video: "Vidéo", report: "Rapport complet (PDF)",
+    fr: { back: "Tous les projets", code: "Code source", presentation: "Présentation sur GitHub", demo: "Démo en ligne", video: "Vidéo", report: "Rapport complet (PDF)",
           shots: "Captures d'écran", notFound: "Projet introuvable", notFoundText: "Ce projet n'existe pas ou le lien est incorrect. Retrouvez tous les projets sur la page d'accueil.",
           open: "Agrandir la capture",
           prev: "Projet précédent", next: "Projet suivant", moreProjects: "Autres projets",
           toc: "Sur cette page", figures: "Chiffres clés",
           problem: "Le problème", solution: "Ce que j'ai fait", role: "Mon rôle", result: "Le résultat", summary: "Le projet en bref", details: "Le projet en détail" },
-    en: { back: "All projects", code: "Source code", demo: "Live demo", video: "Video", report: "Full report (PDF)",
+    en: { back: "All projects", code: "Source code", presentation: "Overview on GitHub", demo: "Live demo", video: "Video", report: "Full report (PDF)",
           shots: "Screenshots", notFound: "Project not found", notFoundText: "This project doesn't exist or the link is wrong. You can find every project on the home page.",
           open: "Enlarge screenshot",
           prev: "Previous project", next: "Next project", moreProjects: "More projects",
@@ -24,6 +24,11 @@
     demo: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
     video: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>',
     report: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 3h8l5 5v13H6z M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>'
+  };
+
+  // Projets dont le code appartient à un client : pas de bouton « Code source »
+  const PROPRIETARY = {
+    "e-collecte": { fr: "Code source propriétaire de l'ISERP, non publié.", en: "Proprietary source code owned by ISERP, not published." }
   };
 
   // Même ordre que sur la page d'accueil
@@ -174,7 +179,8 @@
 
     document.title = `${project.title} — Shanny RAHAJARASONY`;
 
-    const links = [`<a class="btn btn-ghost" href="${project.github}" target="_blank" rel="noopener">${icon.github}<span>${t.code}</span></a>`];
+    const priv = PROPRIETARY[id];
+    const links = [`<a class="btn btn-ghost" href="${project.github}" target="_blank" rel="noopener">${icon.github}<span>${priv ? t.presentation : t.code}</span></a>`];
     if (project.demo) links.unshift(`<a class="btn btn-primary" href="${project.demo}" target="_blank" rel="noopener">${icon.demo}<span>${t.demo}</span></a>`);
     if (project.youtube) links.push(`<a class="btn btn-ghost" href="${project.youtube}" target="_blank" rel="noopener">${icon.video}<span>${t.video}</span></a>`);
     if (project.report) links.push(`<a class="btn btn-ghost" href="${project.report}" target="_blank" rel="noopener">${icon.report}<span>${t.report}</span></a>`);
@@ -228,6 +234,7 @@
         <p class="feature-context">${project.category}</p>
         <h1 class="detail-title">${project.title}</h1>
         <div class="detail-links">${links.join("")}</div>
+        ${priv ? `<p class="proprietary">${priv[lang()]}</p>` : ""}
       </header>
       ${caseHtml}
       <figure class="detail-cover"><img src="${project.image}" alt="" fetchpriority="high"></figure>

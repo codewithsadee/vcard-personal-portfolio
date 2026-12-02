@@ -10,15 +10,15 @@ const translations = {
     nav_contact: "Contact",
     cta_cv_short: "CV",
 
-    hero_role: "Shanny Rahajarasony, développeur Full-Stack & IA",
-    hero_role_prefix: "Shanny Rahajarasony, développeur",
+    hero_role: "Shanny Rahajarasony, ingénieur informatique Full-Stack & IA",
+    hero_role_prefix: "Shanny Rahajarasony, ingénieur",
     typed_words: ["Full\u2011Stack", "mobile Flutter", "IA", "cloud & DevOps"],
     stat_projects: "projets présentés",
     stat_screens: "écrans Flutter livrés pour l'ISERP",
     stat_accuracy: "de précision sur la prédiction du churn",
     stat_internships: "stages en entreprise",
     hero_title: "Je construis des applications web et mobiles de bout en bout, et j'y intègre l'IA quand elle sert le produit.",
-    hero_lead: "Diplômé d'un Master 2 en informatique à l'ENI de Fianarantsoa. Je conçois l'API, l'interface et le déploiement : Flutter, React, Node.js, Python, Docker et Kubernetes.",
+    hero_lead: "Ingénieur informatique diplômé de l'ENI de Fianarantsoa en 2026. Je conçois l'API, l'interface et le déploiement : Flutter, React, Node.js, Python, Docker et Kubernetes.",
     hero_available: "Disponible pour un poste de développeur, à Fianarantsoa ou en full remote.",
     hero_location: "Fianarantsoa, Madagascar",
     cta_cv: "Télécharger mon CV",
@@ -72,7 +72,7 @@ const translations = {
     exp2_desc: "Création du site de gestion de l'urbanisme de la commune avec PHP et WordPress, en autonomie et en mode hybride.",
 
     edu_title: "Formation",
-    edu1: "Master 2 en informatique",
+    edu1: "Diplôme d'ingénieur en informatique (niveau Master 2)",
     edu2: "Licence professionnelle en informatique",
     edu3: "Baccalauréat série D",
     cert_title: "Certifications et compétitions",
@@ -91,6 +91,8 @@ const translations = {
     sk_spoken: "Langues",
     sk_spoken_val: "Malgache (maternelle), français (courant), anglais (technique)",
 
+    gh_presentation: "Présentation sur GitHub",
+    p_ecollecte_private: "Code source propriétaire de l'ISERP, non publié.",
     gh_title: "Sur GitHub",
     gh_intro: "Tout le code de mes projets est public.",
     gh_live: "Ces informations sont lues en direct depuis mon profil.",
@@ -122,15 +124,15 @@ const translations = {
     nav_contact: "Contact",
     cta_cv_short: "Resume",
 
-    hero_role: "Shanny Rahajarasony, Full-Stack & AI developer",
+    hero_role: "Shanny Rahajarasony, Full-Stack & AI software engineer",
     hero_role_prefix: "Shanny Rahajarasony,",
-    typed_words: ["Full\u2011Stack developer", "Flutter mobile developer", "AI developer", "cloud & DevOps engineer"],
+    typed_words: ["Full\u2011Stack engineer", "Flutter mobile engineer", "AI engineer", "cloud & DevOps engineer"],
     stat_projects: "projects showcased",
     stat_screens: "Flutter screens delivered for ISERP",
     stat_accuracy: "accuracy on churn prediction",
     stat_internships: "company internships",
     hero_title: "I build web and mobile apps end to end, and add AI where it actually serves the product.",
-    hero_lead: "Master's degree in Computer Science from ENI Fianarantsoa. I design the API, the interface and the deployment: Flutter, React, Node.js, Python, Docker and Kubernetes.",
+    hero_lead: "Software engineer, graduated from ENI Fianarantsoa in 2026. I design the API, the interface and the deployment: Flutter, React, Node.js, Python, Docker and Kubernetes.",
     hero_available: "Available for a developer role, on-site in Fianarantsoa or fully remote.",
     hero_location: "Fianarantsoa, Madagascar",
     cta_cv: "Download my resume",
@@ -184,7 +186,7 @@ const translations = {
     exp2_desc: "Built the city's urban planning management website with PHP and WordPress, working independently in a hybrid setup.",
 
     edu_title: "Education",
-    edu1: "Master's degree in Computer Science",
+    edu1: "Engineering degree in Computer Science (Master's level)",
     edu2: "Professional Bachelor's in Computer Science",
     edu3: "Baccalaureate, science track (D)",
     cert_title: "Certifications and competitions",
@@ -203,6 +205,8 @@ const translations = {
     sk_spoken: "Spoken languages",
     sk_spoken_val: "Malagasy (native), French (fluent), English (technical)",
 
+    gh_presentation: "Overview on GitHub",
+    p_ecollecte_private: "Proprietary source code owned by ISERP, not published.",
     gh_title: "On GitHub",
     gh_intro: "All the code behind my projects is public.",
     gh_live: "This section is read live from my profile.",
@@ -227,8 +231,8 @@ const translations = {
 };
 
 const pageMeta = {
-  fr: { title: "Shanny RAHAJARASONY — Développeur Full-Stack & IA" },
-  en: { title: "Shanny RAHAJARASONY — Full-Stack & AI Developer" }
+  fr: { title: "Shanny RAHAJARASONY — Ingénieur informatique, Full-Stack & IA" },
+  en: { title: "Shanny RAHAJARASONY — Software Engineer, Full-Stack & AI" }
 };
 
 function setLanguage(lang) {

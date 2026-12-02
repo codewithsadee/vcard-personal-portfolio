@@ -1,12 +1,12 @@
 # devwithshanny.com — Portfolio de Shanny RAHAJARASONY
 
-Portfolio personnel de **Shanny RAHAJARASONY**, développeur Full-Stack & IA basé à Fianarantsoa, Madagascar.
+Portfolio personnel de **Shanny RAHAJARASONY**, ingénieur informatique Full-Stack & IA basé à Fianarantsoa, Madagascar.
 
 🌐 **En ligne :** [devwithshanny.com](https://devwithshanny.com)
 
 ## À propos
 
-Développeur full-stack et mobile (Flutter, React, Node.js, Python) diplômé d'un Master 2 en Informatique de l'École Nationale d'Informatique (ENI) de Fianarantsoa. Je conçois des applications web et mobiles, j'intègre de l'IA (GPT-4, vision, machine learning) et je déploie sur le cloud (Docker, Kubernetes, GCP).
+Ingénieur informatique diplômé en 2026 de l'École Nationale d'Informatique (ENI) de Fianarantsoa, spécialisé en développement full-stack et mobile (Flutter, React, Node.js, Python). Je conçois des applications web et mobiles, j'intègre de l'IA (GPT-4, vision, machine learning) et je déploie sur le cloud (Docker, Kubernetes, GCP).
 
 ## Projets présentés
 
