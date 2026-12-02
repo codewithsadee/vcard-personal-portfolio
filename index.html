@@ -45,6 +45,7 @@
 
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Aller au contenu</a>
+  <div class="scroll-progress" aria-hidden="true" data-progress></div>
 
   <!-- ═══ EN-TÊTE ═══ -->
   <header class="site-header" data-header>
@@ -79,9 +80,17 @@
 
     <!-- ═══ ACCUEIL ═══ -->
     <section class="hero" id="top">
+      <div class="hero-bg" aria-hidden="true">
+        <span class="glow glow-gold"></span>
+        <span class="glow glow-blue"></span>
+        <span class="grid-lines"></span>
+      </div>
       <div class="wrap hero-grid">
         <div class="hero-text">
-          <p class="hero-role" data-i18n="hero_role">Shanny Rahajarasony, développeur Full-Stack &amp; IA</p>
+          <p class="hero-role" data-i18n-aria="hero_role" aria-label="Shanny Rahajarasony, développeur Full-Stack & IA">
+            <span aria-hidden="true" data-i18n="hero_role_prefix">Shanny Rahajarasony, développeur</span>
+            <span class="typed" aria-hidden="true" data-typed>Full&#8209;Stack</span><span class="caret" aria-hidden="true"></span>
+          </p>
           <h1 class="hero-title" data-i18n="hero_title">Je construis des applications web et mobiles de bout en bout, et j'y intègre l'IA quand elle sert le produit.</h1>
           <p class="hero-lead" data-i18n="hero_lead">Diplômé d'un Master 2 en informatique à l'ENI de Fianarantsoa. Je conçois l'API, l'interface et le déploiement : Flutter, React, Node.js, Python, Docker et Kubernetes.</p>
 
@@ -91,11 +100,11 @@
           </p>
 
           <div class="hero-cta">
-            <a class="btn btn-primary" href="./assets/cv/CV_Shanny_Rahajarasony.pdf" download>
+            <a class="btn btn-primary" href="./assets/cv/CV_Shanny_Rahajarasony.pdf" download data-magnetic>
               <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               <span data-i18n="cta_cv">Télécharger mon CV</span>
             </a>
-            <a class="btn btn-ghost" href="#contact" data-i18n="cta_contact">Me contacter</a>
+            <a class="btn btn-ghost" href="#contact" data-magnetic data-i18n="cta_contact">Me contacter</a>
           </div>
 
           <ul class="hero-links">
@@ -109,6 +118,26 @@
           <img src="./assets/images/my-avatar.webp" alt="Portrait de Shanny RAHAJARASONY" width="1074" height="1383" fetchpriority="high">
           <figcaption data-i18n="hero_location">Fianarantsoa, Madagascar</figcaption>
         </figure>
+      </div>
+    </section>
+
+    <!-- ═══ CHIFFRES CLÉS ═══ -->
+    <section class="stats-band" aria-label="Chiffres clés">
+      <div class="wrap">
+        <ul class="counters">
+          <li><strong data-count="9">9</strong><span data-i18n="stat_projects">projets présentés</span></li>
+          <li><strong data-count="47">47</strong><span data-i18n="stat_screens">écrans Flutter livrés pour l'ISERP</span></li>
+          <li><strong data-count="85" data-suffix="&nbsp;%">85&nbsp;%</strong><span data-i18n="stat_accuracy">de précision sur la prédiction du churn</span></li>
+          <li><strong data-count="2">2</strong><span data-i18n="stat_internships">stages en entreprise</span></li>
+        </ul>
+      </div>
+
+      <div class="marquee" aria-label="Technologies utilisées">
+        <ul class="marquee-track">
+          <li>Flutter</li><li>React</li><li>React Native</li><li>Node.js</li><li>TypeScript</li><li>Python</li>
+          <li>FastAPI</li><li>Flask</li><li>Prisma</li><li>PostgreSQL</li><li>MongoDB</li><li>Docker</li>
+          <li>Kubernetes</li><li>Google Cloud</li><li>OpenAI GPT-4</li><li>scikit-learn</li><li>Bonita BPM</li><li>n8n</li>
+        </ul>
       </div>
     </section>
 
@@ -367,7 +396,7 @@
             <span data-i18n="form_message_label">Votre message</span>
             <textarea name="message" rows="5" required data-form-input></textarea>
           </label>
-          <button class="btn btn-primary" type="submit" disabled data-form-btn data-i18n="form_submit">Envoyer le message</button>
+          <button class="btn btn-primary" type="submit" disabled data-magnetic data-form-btn data-i18n="form_submit">Envoyer le message</button>
         </form>
       </div>
     </section>
@@ -382,5 +411,6 @@
 
   <script src="./assets/js/translations.js"></script>
   <script src="./assets/js/main.js"></script>
+  <script src="./assets/js/effects.js"></script>
 </body>
 </html>

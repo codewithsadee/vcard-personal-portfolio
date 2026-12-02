@@ -66,6 +66,7 @@
       <div class="prose">${lang() === "en" ? project.desc_en : project.desc_fr}</div>
       ${gallery}`;
 
+    if (window.portfolioFX) window.portfolioFX.refresh(root);
     root.querySelectorAll("[data-shot]").forEach((b) => b.addEventListener("click", () => openLb(+b.dataset.shot, b)));
   }
 

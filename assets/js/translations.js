@@ -10,7 +10,13 @@ const translations = {
     nav_contact: "Contact",
     cta_cv_short: "CV",
 
-    hero_role: "Shanny Rahajarasony, développeur Full\u2011Stack & IA",
+    hero_role: "Shanny Rahajarasony, développeur Full-Stack & IA",
+    hero_role_prefix: "Shanny Rahajarasony, développeur",
+    typed_words: ["Full\u2011Stack", "mobile Flutter", "IA", "cloud & DevOps"],
+    stat_projects: "projets présentés",
+    stat_screens: "écrans Flutter livrés pour l'ISERP",
+    stat_accuracy: "de précision sur la prédiction du churn",
+    stat_internships: "stages en entreprise",
     hero_title: "Je construis des applications web et mobiles de bout en bout, et j'y intègre l'IA quand elle sert le produit.",
     hero_lead: "Diplômé d'un Master 2 en informatique à l'ENI de Fianarantsoa. Je conçois l'API, l'interface et le déploiement : Flutter, React, Node.js, Python, Docker et Kubernetes.",
     hero_available: "Disponible pour un poste de développeur, à Fianarantsoa ou en full remote.",
@@ -107,7 +113,13 @@ const translations = {
     nav_contact: "Contact",
     cta_cv_short: "Resume",
 
-    hero_role: "Shanny Rahajarasony, Full\u2011Stack & AI developer",
+    hero_role: "Shanny Rahajarasony, Full-Stack & AI developer",
+    hero_role_prefix: "Shanny Rahajarasony,",
+    typed_words: ["Full\u2011Stack developer", "Flutter mobile developer", "AI developer", "cloud & DevOps engineer"],
+    stat_projects: "projects showcased",
+    stat_screens: "Flutter screens delivered for ISERP",
+    stat_accuracy: "accuracy on churn prediction",
+    stat_internships: "company internships",
     hero_title: "I build web and mobile apps end to end, and add AI where it actually serves the product.",
     hero_lead: "Master's degree in Computer Science from ENI Fianarantsoa. I design the API, the interface and the deployment: Flutter, React, Node.js, Python, Docker and Kubernetes.",
     hero_available: "Available for a developer role, on-site in Fianarantsoa or fully remote.",
@@ -208,10 +220,17 @@ function setLanguage(lang) {
 
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const text = translations[lang][el.dataset.i18n];
-    if (!text) return;
+    if (typeof text !== "string") return;
     if (el.tagName === "INPUT" || el.tagName === "TEXTAREA") el.placeholder = text;
     else el.textContent = text;
   });
+
+  document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+    const text = translations[lang][el.dataset.i18nAria];
+    if (text) el.setAttribute("aria-label", text);
+  });
+
+  document.dispatchEvent(new CustomEvent("languagechange", { detail: lang }));
 
   document.querySelectorAll(".lang-btn").forEach((btn) => {
     const on = btn.dataset.lang === lang;
