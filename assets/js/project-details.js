@@ -8,10 +8,12 @@
     fr: { back: "Tous les projets", code: "Code source", demo: "Démo en ligne", video: "Vidéo", report: "Rapport complet (PDF)",
           shots: "Captures d'écran", notFound: "Projet introuvable", notFoundText: "Ce projet n'existe pas ou le lien est incorrect. Retrouvez tous les projets sur la page d'accueil.",
           open: "Agrandir la capture",
+          prev: "Projet précédent", next: "Projet suivant", moreProjects: "Autres projets",
           problem: "Le problème", solution: "Ce que j'ai fait", role: "Mon rôle", result: "Le résultat", summary: "Le projet en bref", details: "Le projet en détail" },
     en: { back: "All projects", code: "Source code", demo: "Live demo", video: "Video", report: "Full report (PDF)",
           shots: "Screenshots", notFound: "Project not found", notFoundText: "This project doesn't exist or the link is wrong. You can find every project on the home page.",
           open: "Enlarge screenshot",
+          prev: "Previous project", next: "Next project", moreProjects: "More projects",
           problem: "The problem", solution: "What I built", role: "My role", result: "The outcome", summary: "Project at a glance", details: "Project details" }
   };
 
@@ -21,6 +23,9 @@
     video: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>',
     report: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 3h8l5 5v13H6z M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>'
   };
+
+  // Même ordre que sur la page d'accueil
+  const ORDER = ["e-collecte", "bg-remover", "autoplan", "gke-mern", "hotel-bpm", "churn", "multi-agent", "irrigation", "gestion-produits"];
 
   const lang = () => (document.documentElement.lang === "en" ? "en" : "fr");
 
@@ -66,6 +71,25 @@
         <div class="case-cell case-result"><h2>${t.result}</h2><p>${cs.result}</p></div>
       </section>` : "";
 
+    const pos = ORDER.indexOf(id);
+    let navHtml = "";
+    if (pos !== -1) {
+      const prevId = ORDER[(pos - 1 + ORDER.length) % ORDER.length];
+      const nextId = ORDER[(pos + 1) % ORDER.length];
+      const link = (pid, label, cls) => {
+        const p = projectsData[pid];
+        return `<a class="pn-link ${cls}" href="project-details.html?id=${pid}" rel="${cls === "pn-prev" ? "prev" : "next"}">
+            <img src="${p.image}" alt="" loading="lazy">
+            <span class="pn-text"><span class="pn-label">${label}</span><span class="pn-title">${p.title}</span></span>
+          </a>`;
+      };
+      navHtml = `
+      <nav class="project-nav" aria-label="${t.moreProjects}">
+        ${link(prevId, t.prev, "pn-prev")}
+        ${link(nextId, t.next, "pn-next")}
+      </nav>`;
+    }
+
     root.innerHTML = `
       <a href="index.html#projets" class="back-link">${t.back}</a>
       <header class="detail-head">
@@ -77,7 +101,8 @@
       <figure class="detail-cover"><img src="${project.image}" alt="" fetchpriority="high"></figure>
       ${cs ? `<h2 class="details-title">${t.details}</h2>` : ""}
       <div class="prose">${lang() === "en" ? project.desc_en : project.desc_fr}</div>
-      ${gallery}`;
+      ${gallery}
+      ${navHtml}`;
 
     if (window.portfolioFX) window.portfolioFX.refresh(root);
     root.querySelectorAll("[data-shot]").forEach((b) => b.addEventListener("click", () => openLb(+b.dataset.shot, b)));

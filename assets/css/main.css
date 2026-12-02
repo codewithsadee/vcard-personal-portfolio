@@ -518,3 +518,29 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @media (max-width: 700px) {
   .case { grid-template-columns: 1fr; }
 }
+
+/* ── Navigation projet précédent / suivant ───────────────── */
+.project-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 88px; padding-top: 40px; border-top: 1px solid var(--line); }
+.pn-link {
+  display: flex; align-items: center; gap: 18px; padding: 14px; text-decoration: none;
+  border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--panel);
+  transition: border-color .2s;
+}
+.pn-link:hover { border-color: rgba(244,185,66,.5); }
+.pn-link img { width: 132px; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 10px; flex-shrink: 0; }
+.pn-next { flex-direction: row-reverse; text-align: right; }
+.pn-text { display: grid; gap: 6px; min-width: 0; }
+.pn-label { color: var(--muted); font-size: var(--fs-sm); display: inline-flex; align-items: center; gap: 8px; }
+.pn-next .pn-label { justify-content: flex-end; }
+.pn-prev .pn-label::before, .pn-next .pn-label::after {
+  content: ""; width: 7px; height: 7px; border-left: 2px solid var(--gold); border-bottom: 2px solid var(--gold);
+}
+.pn-prev .pn-label::before { transform: rotate(45deg); }
+.pn-next .pn-label::after { transform: rotate(-135deg); }
+.pn-title { font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; line-height: 1.2; }
+.pn-link:hover .pn-title { color: var(--gold); }
+
+@media (max-width: 700px) {
+  .project-nav { grid-template-columns: 1fr; margin-top: 64px; }
+  .pn-link img { width: 96px; }
+}

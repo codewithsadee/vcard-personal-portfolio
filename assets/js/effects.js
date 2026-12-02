@@ -12,7 +12,7 @@
   const REVEAL = [
     ".section-head", ".feature", ".subhead", ".project-grid > li", ".timeline > li",
     ".two-col > div", ".skills > div", ".contact-grid > *", ".counters > li",
-    ".detail-head", ".case-cell", ".details-title", ".detail-cover", ".prose > *", ".shots h2", ".shots-grid > li", ".detail-cta-inner"
+    ".detail-head", ".case-cell", ".details-title", ".detail-cover", ".prose > *", ".shots h2", ".shots-grid > li", ".detail-cta-inner", ".pn-link"
   ].join(",");
 
   const revealObserver = !reduceMotion && "IntersectionObserver" in window
@@ -109,7 +109,7 @@
   // ── Cartes 3D au survol ──────────────────────────────────
   function setupTilt(root = document) {
     if (reduceMotion || !finePointer) return;
-    root.querySelectorAll(".feature-media, .card > a, .detail-cover").forEach((el) => {
+    root.querySelectorAll(".feature-media, .card > a, .detail-cover, .pn-link").forEach((el) => {
       if (el.dataset.tilt !== undefined) return;
       el.dataset.tilt = "";
       el.classList.add("tilt");
