@@ -74,7 +74,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .btn-primary { background: var(--gold); color: var(--night); }
 .btn-primary:hover { background: #FFCB5C; }
 .btn-primary:disabled { background: var(--panel-2); color: var(--muted); cursor: not-allowed; }
-.btn-ghost { border-color: var(--line); color: var(--text); }
+.btn-ghost { background: transparent; border-color: var(--line); color: var(--text); }
 .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
 .btn-small { padding: 9px 16px; font-size: var(--fs-sm); }
 
@@ -468,4 +468,35 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @media (prefers-reduced-motion: reduce) {
   .glow, .hero-photo::before, .marquee-track, .caret { animation: none !important; }
   .marquee { overflow-x: auto; }
+}
+
+/* ── Formulaire : envoi, erreur, confirmation ─────────────── */
+.form-wrap { position: relative; }
+.form[hidden], .form-success[hidden] { display: none; }
+.form-error { color: #FCA5A5; font-size: var(--fs-sm); background: rgba(248,113,113,.08); border: 1px solid rgba(248,113,113,.35); border-radius: var(--radius-sm); padding: 10px 14px; }
+.form-error a { color: inherit; font-weight: 600; }
+
+.spinner { display: none; width: 16px; height: 16px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: spin-btn .7s linear infinite; }
+.btn.is-loading .spinner { display: inline-block; }
+.btn.is-loading { cursor: progress; }
+@keyframes spin-btn { to { transform: rotate(360deg); } }
+
+.form-success {
+  display: grid; justify-items: center; text-align: center; gap: 14px;
+  background: var(--night); border: 1px solid var(--line); border-radius: var(--radius-lg);
+  padding: clamp(32px, 5vw, 56px) clamp(22px, 4vw, 40px);
+  animation: success-in .5s cubic-bezier(.2,.7,.2,1);
+}
+.form-success:focus { outline: none; }
+.form-success h3 { font-size: var(--fs-lg); }
+.form-success p { color: var(--muted); max-width: 34ch; }
+.form-success .btn { margin-top: 10px; }
+.form-success .check { color: #4ADE80; }
+.form-success .check circle { stroke-dasharray: 151; stroke-dashoffset: 151; animation: draw .6s ease-out .1s forwards; }
+.form-success .check path { stroke-dasharray: 36; stroke-dashoffset: 36; animation: draw .35s ease-out .6s forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes success-in { from { opacity: 0; transform: translateY(10px) scale(.98); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .form-success, .form-success .check circle, .form-success .check path { animation: none; stroke-dashoffset: 0; }
 }

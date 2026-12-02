@@ -99,6 +99,11 @@ const translations = {
     form_email_label: "Adresse email",
     form_message_label: "Votre message",
     form_submit: "Envoyer le message",
+    form_sending: "Envoi en cours…",
+    form_success_title: "Message envoyé",
+    form_success_text: "Merci ! Je vous réponds sous 24 heures à l'adresse que vous avez indiquée.",
+    form_new: "Envoyer un autre message",
+    form_error: "Le message n'est pas parti. Vérifiez votre connexion et réessayez, ou écrivez-moi directement à",
     back_top: "Retour en haut",
     back_projects: "Tous les projets",
     detail_cta: "Ce projet vous parle ? Je peux faire la même chose pour votre équipe."
@@ -202,6 +207,11 @@ const translations = {
     form_email_label: "Email address",
     form_message_label: "Your message",
     form_submit: "Send message",
+    form_sending: "Sending…",
+    form_success_title: "Message sent",
+    form_success_text: "Thank you! I'll reply within 24 hours to the address you provided.",
+    form_new: "Send another message",
+    form_error: "Your message wasn't sent. Check your connection and try again, or email me directly at",
     back_top: "Back to top",
     back_projects: "All projects",
     detail_cta: "Like this project? I can build the same kind of thing for your team."

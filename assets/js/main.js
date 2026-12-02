@@ -65,6 +65,54 @@
       btn.disabled = !form.checkValidity();
     };
     form.querySelectorAll("[data-form-input]").forEach((el) => el.addEventListener("input", check));
+
+    // Envoi sans quitter la page
+    const errorBox = form.querySelector("[data-form-error]");
+    const label = form.querySelector("[data-form-label]");
+    const success = document.querySelector("[data-form-success]");
+    const t = (key) => {
+      const lang = document.documentElement.lang === "en" ? "en" : "fr";
+      return (typeof translations !== "undefined" && translations[lang][key]) || "";
+    };
+    const showError = () => {
+      errorBox.innerHTML = `${t("form_error")} <a href="mailto:contact@devwithshanny.com">contact@devwithshanny.com</a>`;
+      errorBox.hidden = false;
+    };
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      check();
+      if (!form.checkValidity()) return;
+      errorBox.hidden = true;
+      btn.disabled = true;
+      btn.classList.add("is-loading");
+      label.textContent = t("form_sending");
+      try {
+        const res = await fetch(form.action, {
+          method: "POST",
+          body: new FormData(form),
+          headers: { Accept: "application/json" }
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        form.reset();
+        form.hidden = true;
+        success.hidden = false;
+        success.focus();
+      } catch (err) {
+        showError();
+        btn.disabled = false;
+      } finally {
+        btn.classList.remove("is-loading");
+        label.textContent = t("form_submit");
+      }
+    });
+
+    document.querySelector("[data-form-reset]")?.addEventListener("click", () => {
+      success.hidden = true;
+      form.hidden = false;
+      btn.disabled = true;
+      form.elements.fullname.focus();
+    });
   }
 
   // ── Année courante ────────────────────────────────────────

@@ -389,7 +389,9 @@
           </ul>
         </div>
 
+        <div class="form-wrap">
         <form action="https://formspree.io/f/xpqeeygb" method="POST" class="form" data-form novalidate>
+          <input type="hidden" name="_subject" value="Nouveau message depuis devwithshanny.com">
           <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <label>
             <span data-i18n="form_name_label">Nom complet</span>
@@ -403,8 +405,23 @@
             <span data-i18n="form_message_label">Votre message</span>
             <textarea name="message" rows="5" required data-form-input></textarea>
           </label>
-          <button class="btn btn-primary" type="submit" disabled data-magnetic data-form-btn data-i18n="form_submit">Envoyer le message</button>
+          <p class="form-error" data-form-error role="alert" hidden></p>
+          <button class="btn btn-primary" type="submit" disabled data-magnetic data-form-btn>
+            <span class="spinner" aria-hidden="true"></span>
+            <span data-form-label data-i18n="form_submit">Envoyer le message</span>
+          </button>
         </form>
+
+        <div class="form-success" data-form-success tabindex="-1" hidden>
+          <svg class="check" viewBox="0 0 52 52" width="64" height="64" aria-hidden="true">
+            <circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="2.5"/>
+            <path d="M15 27l7 7 15-16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h3 data-i18n="form_success_title">Message envoyé</h3>
+          <p data-i18n="form_success_text">Merci ! Je vous réponds sous 24 heures à l'adresse que vous avez indiquée.</p>
+          <button type="button" class="btn btn-ghost" data-form-reset data-i18n="form_new">Envoyer un autre message</button>
+        </div>
+        </div>
       </div>
     </section>
   </main>
