@@ -892,3 +892,24 @@ html.theme-switching::view-transition-new(root) {
 .booking-text small { display: block; color: var(--muted); font-size: 0.85rem; }
 .booking-note { color: var(--faint); font-size: 0.8rem; margin-top: 10px; }
 @media (prefers-reduced-motion: reduce) { .booking-card:hover { transform: none; } }
+
+/* ── Page 404 ─────────────────────────────────────────────── */
+.nf { min-height: calc(100vh - var(--header-h) - 90px); display: grid; align-content: center; justify-items: start; padding: 64px 0; }
+.nf-code {
+  font-family: var(--font-display); font-weight: 700; line-height: .85; letter-spacing: -0.05em;
+  font-size: clamp(7rem, 22vw, 15rem);
+  color: transparent; -webkit-text-stroke: 2px var(--gold);
+  background: linear-gradient(180deg, var(--gold-soft), transparent 70%); -webkit-background-clip: text; background-clip: text;
+}
+.nf-title { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 700; letter-spacing: -0.02em; margin-top: 8px; max-width: 20ch; }
+.nf-text { color: var(--muted); margin-top: 16px; max-width: 46ch; }
+.nf .hero-cta { margin-top: 28px; }
+.nf-hint { margin-top: 36px; color: var(--muted); font-size: var(--fs-sm); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.nf-kbd { background: none; border: 0; padding: 0; cursor: pointer; }
+.nf-kbd kbd { font-size: 0.78rem; padding: 4px 8px; }
+.nf-kbd:hover kbd { border-color: var(--gold); color: var(--text); }
+@media (prefers-reduced-motion: no-preference) {
+  .nf > * { opacity: 0; transform: translateY(12px); animation: rise .6s cubic-bezier(.2,.7,.2,1) forwards; }
+  .nf > :nth-child(2) { animation-delay: .08s; } .nf > :nth-child(3) { animation-delay: .16s; }
+  .nf > :nth-child(4) { animation-delay: .24s; } .nf > :nth-child(5) { animation-delay: .32s; }
+}

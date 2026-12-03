@@ -2,7 +2,7 @@
 // copier l'email, télécharger le CV, changer de langue…
 (() => {
   const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
-  const onHome = !location.pathname.endsWith("project-details.html");
+  const onHome = document.getElementById("projets") !== null;
   const home = (hash) => (onHome ? hash : `index.html${hash}`);
   const lang = () => (document.documentElement.lang === "en" ? "en" : "fr");
 

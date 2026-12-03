@@ -131,6 +131,11 @@ const translations = {
     form_new: "Envoyer un autre message",
     form_error: "Le message n'est pas parti. Vérifiez votre connexion et réessayez, ou écrivez-moi directement à",
     back_top: "Retour en haut",
+    nf_title: "Cette page n'existe pas, ou plus.",
+    nf_text: "Le lien est peut-être ancien ou mal copié. Tout le reste du portfolio est là :",
+    nf_home: "Revenir à l'accueil",
+    nf_projects: "Voir les projets",
+    nf_hint: "Vous cherchez quelque chose de précis ? Appuyez sur",
     back_projects: "Tous les projets",
     detail_cta: "Ce projet vous parle ? Je peux faire la même chose pour votre équipe."
   },
@@ -265,6 +270,11 @@ const translations = {
     form_new: "Send another message",
     form_error: "Your message wasn't sent. Check your connection and try again, or email me directly at",
     back_top: "Back to top",
+    nf_title: "This page doesn't exist, or no longer does.",
+    nf_text: "The link may be old or mistyped. Everything else in the portfolio is right here:",
+    nf_home: "Back to home",
+    nf_projects: "See the projects",
+    nf_hint: "Looking for something specific? Press",
     back_projects: "All projects",
     detail_cta: "Like this project? I can build the same kind of thing for your team."
   }
