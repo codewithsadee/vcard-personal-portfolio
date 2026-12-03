@@ -102,7 +102,7 @@ const translations = {
     sk_iot: "IoT et systèmes embarqués",
     sk_bpm: "Automatisation",
     sk_spoken: "Langues",
-    sk_spoken_val: "Malgache (maternelle), français (courant, B2), anglais (A2)",
+    sk_spoken_val: "Français (courant, B2), anglais (A2)",
 
     gh_presentation: "Présentation sur GitHub",
     p_ecollecte_private: "Code source propriétaire de l'ISERP, non publié.",
@@ -245,7 +245,7 @@ const translations = {
     sk_iot: "IoT and embedded systems",
     sk_bpm: "Automation",
     sk_spoken: "Spoken languages",
-    sk_spoken_val: "Malagasy (native), French (fluent, B2), English (A2)",
+    sk_spoken_val: "French (fluent, B2), English (A2)",
 
     gh_presentation: "Overview on GitHub",
     p_ecollecte_private: "Proprietary source code owned by ISERP, not published.",
