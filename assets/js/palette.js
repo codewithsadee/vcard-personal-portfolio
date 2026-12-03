@@ -32,6 +32,7 @@
   };
 
   const PROJECTS = [
+    ["ketsanova", "Ketsanova", "agritech flutter iot esp32 ia gemini plantnet agriculture vftm stage"],
     ["e-collecte", "E-Collecte", "flutter node mobile iserp stage"],
     ["bg-remover", "BG Remover Pro", "ia ai flask python image"],
     ["autoplan", "AutoPlan ENI", "csp emploi du temps timetable flutter fastapi"],

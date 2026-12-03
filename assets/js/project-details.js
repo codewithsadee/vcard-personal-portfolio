@@ -5,13 +5,13 @@
   const project = typeof projectsData !== "undefined" ? projectsData[id] : null;
 
   const ui = {
-    fr: { back: "Tous les projets", code: "Code source", presentation: "Présentation sur GitHub", demo: "Démo en ligne", video: "Vidéo", report: "Rapport complet (PDF)",
+    fr: { back: "Tous les projets", code: "Code source", site: "Site de présentation", presentation: "Présentation sur GitHub", demo: "Démo en ligne", video: "Vidéo", report: "Rapport complet (PDF)",
           shots: "Captures d'écran", notFound: "Projet introuvable", notFoundText: "Ce projet n'existe pas ou le lien est incorrect. Retrouvez tous les projets sur la page d'accueil.",
           open: "Agrandir la capture",
           prev: "Projet précédent", next: "Projet suivant", moreProjects: "Autres projets",
           toc: "Sur cette page", figures: "Chiffres clés",
           problem: "Le problème", solution: "Ce que j'ai fait", role: "Mon rôle", result: "Le résultat", summary: "Le projet en bref", details: "Le projet en détail" },
-    en: { back: "All projects", code: "Source code", presentation: "Overview on GitHub", demo: "Live demo", video: "Video", report: "Full report (PDF)",
+    en: { back: "All projects", code: "Source code", site: "Showcase website", presentation: "Overview on GitHub", demo: "Live demo", video: "Video", report: "Full report (PDF)",
           shots: "Screenshots", notFound: "Project not found", notFoundText: "This project doesn't exist or the link is wrong. You can find every project on the home page.",
           open: "Enlarge screenshot",
           prev: "Previous project", next: "Next project", moreProjects: "More projects",
@@ -32,7 +32,7 @@
   };
 
   // Même ordre que sur la page d'accueil
-  const ORDER = ["e-collecte", "bg-remover", "autoplan", "gke-mern", "hotel-bpm", "churn", "multi-agent", "irrigation", "gestion-produits"];
+  const ORDER = ["ketsanova", "e-collecte", "bg-remover", "autoplan", "gke-mern", "hotel-bpm", "churn", "multi-agent", "irrigation", "gestion-produits"];
 
 
   // ── Mise en forme de la description longue ─────────────────
@@ -164,9 +164,13 @@
     byId.forEach((_, id) => { const h = document.getElementById(id); if (h) tocObserver.observe(h); });
   }
 
+  const capOf = (s) => (lang() === "en" && s.caption_en) || s.caption;
+
   const lang = () => (document.documentElement.lang === "en" ? "en" : "fr");
 
+  let renderedLang = null;
   function render() {
+    renderedLang = lang();
     const t = ui[lang()];
     if (!project) {
       root.innerHTML = `
@@ -180,7 +184,9 @@
     document.title = `${project.title} — Shanny RAHAJARASONY`;
 
     const priv = PROPRIETARY[id];
-    const links = [`<a class="btn btn-ghost" href="${project.github}" target="_blank" rel="noopener">${icon.github}<span>${priv ? t.presentation : t.code}</span></a>`];
+    const links = [];
+    if (project.github) links.push(`<a class="btn btn-ghost" href="${project.github}" target="_blank" rel="noopener">${icon.github}<span>${priv ? t.presentation : t.code}</span></a>`);
+    if (project.site) links.unshift(`<a class="btn btn-primary" href="${project.site}" target="_blank" rel="noopener">${icon.demo}<span>${t.site}</span></a>`);
     if (project.demo) links.unshift(`<a class="btn btn-primary" href="${project.demo}" target="_blank" rel="noopener">${icon.demo}<span>${t.demo}</span></a>`);
     if (project.youtube) links.push(`<a class="btn btn-ghost" href="${project.youtube}" target="_blank" rel="noopener">${icon.video}<span>${t.video}</span></a>`);
     if (project.report) links.push(`<a class="btn btn-ghost" href="${project.report}" target="_blank" rel="noopener">${icon.report}<span>${t.report}</span></a>`);
@@ -190,13 +196,13 @@
       <section class="shots" aria-labelledby="shots-title">
         <h2 id="shots-title">${t.shots}</h2>
         <ul class="shots-grid">
-          ${shots.map((s, i) => `
+          ${shots.map((s, i) => { const cap = capOf(s); return `
             <li>
-              <button class="shot" data-shot="${i}" aria-label="${t.open} : ${s.caption}">
+              <button class="shot ${s.class || ""}" data-shot="${i}" aria-label="${t.open} : ${cap}">
                 <img src="${s.src}" alt="" loading="lazy">
               </button>
-              <p>${s.caption}</p>
-            </li>`).join("")}
+              <p>${cap}</p>
+            </li>`; }).join("")}
         </ul>
       </section>` : "";
 
@@ -265,8 +271,8 @@
     const shots = project.screenshots;
     current = (i + shots.length) % shots.length;
     lbImg.src = shots[current].src;
-    lbImg.alt = shots[current].caption;
-    lbCap.textContent = shots[current].caption;
+    lbImg.alt = capOf(shots[current]);
+    lbCap.textContent = capOf(shots[current]);
     lbCount.textContent = `${current + 1} / ${shots.length}`;
   }
   function openLb(i, from) {
@@ -296,5 +302,6 @@
   try { saved = localStorage.getItem("portfolio_lang"); } catch (e) { /* ignore */ }
   document.documentElement.lang = (saved || navigator.language || "fr").startsWith("en") ? "en" : "fr";
   render();
-  document.querySelectorAll(".lang-btn").forEach((b) => b.addEventListener("click", render));
+  // Nouveau rendu après chaque changement de langue (événement envoyé par translations.js)
+  document.addEventListener("languagechange", (e) => { if (e.detail !== renderedLang) render(); });
 })();

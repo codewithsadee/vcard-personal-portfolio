@@ -1,4 +1,112 @@
 const projectsData = {
+  "ketsanova": {
+    title: "Ketsanova",
+    category: "Mobile & IA",
+    image: "./assets/images/capture-ketsanova/miniature.webp",
+    github: "",
+    demo: "",
+    site: "https://ketsanova-app.devwithshanny.com",
+    youtube: "",
+    screenshots: [
+      { src: "./assets/images/capture-ketsanova/tableau-de-bord.webp", caption: "Accueil et tableau de bord", caption_en: "Home and dashboard", class: "mobile" },
+      { src: "./assets/images/capture-ketsanova/plant-doctor-1.webp", caption: "Docteur des plantes IA", caption_en: "AI Plant Doctor", class: "mobile" },
+      { src: "./assets/images/capture-ketsanova/plant-doctor-2.webp", caption: "Photo de la feuille à analyser", caption_en: "Leaf photo to analyse", class: "mobile" },
+      { src: "./assets/images/capture-ketsanova/diagnostique-plante.webp", caption: "Diagnostic et conseils d'experts", caption_en: "Diagnosis and expert advice", class: "mobile" },
+      { src: "./assets/images/capture-ketsanova/historique-diagnostique-plante.webp", caption: "Historique des diagnostics", caption_en: "Diagnosis history", class: "mobile" },
+      { src: "./assets/images/capture-ketsanova/tableau-de-bord-iot.webp", caption: "Tableau de bord IoT en temps réel", caption_en: "Real-time IoT dashboard", class: "mobile" },
+      { src: "./assets/images/capture-ketsanova/tableau-de-bord-iot-2.webp", caption: "Tendances et alertes IoT", caption_en: "IoT trends and alerts", class: "mobile" },
+      { src: "./assets/images/capture-ketsanova/prevision-meteo.webp", caption: "Météo agricole sur 5 jours", caption_en: "5-day farm weather", class: "mobile" },
+      { src: "./assets/images/capture-ketsanova/ketsanova-market.webp", caption: "Ketsanova Market : prix du marché", caption_en: "Ketsanova Market: market prices", class: "mobile" },
+      { src: "./assets/images/capture-ketsanova/kalendrie.webp", caption: "Calendrier cultural", caption_en: "Crop calendar", class: "mobile" },
+      { src: "./assets/images/capture-ketsanova/suivie-des-cultures.webp", caption: "Suivi des cultures", caption_en: "Crop tracking", class: "mobile" },
+      { src: "./assets/images/capture-ketsanova/forum.webp", caption: "Espace communautaire", caption_en: "Community space", class: "mobile" },
+      { src: "./assets/images/capture-ketsanova/message-prive.webp", caption: "Messagerie", caption_en: "Messaging", class: "mobile" },
+      { src: "./assets/images/capture-ketsanova/menu-lateral.webp", caption: "Menu principal", caption_en: "Main menu", class: "mobile" },
+      { src: "./assets/images/capture-ketsanova/page-de-connexion.webp", caption: "Connexion", caption_en: "Sign in", class: "mobile" },
+      { src: "./assets/images/capture-ketsanova/page-d-inscription.webp", caption: "Création de compte", caption_en: "Sign up", class: "mobile" },
+      { src: "./assets/images/capture-ketsanova/demande-d-autorisation-de-localisation.webp", caption: "Autorisation de localisation", caption_en: "Location permission", class: "mobile" }
+    ],
+    desc_fr: `<h3>Vue d'ensemble</h3>
+<p><strong>Ketsanova</strong> est une application mobile agritech gratuite pour les agriculteurs malgaches. Elle réunit dans une seule application le diagnostic des maladies des plantes par IA, le suivi de l'humidité du sol par capteurs IoT, la météo agricole, les prix du marché et l'entraide entre producteurs. Elle reste utilisable hors connexion, en brousse.</p>
+<p>Projet réalisé pendant mon stage de fin d'études chez VFTM (Fianarantsoa), de juin à octobre 2026.</p>
+
+<h3>Fonctionnalités principales</h3>
+<ul>
+  <li><strong>Docteur des plantes IA</strong> : l'agriculteur photographie une feuille et reçoit un diagnostic de la maladie avec un niveau de confiance et des conseils de traitement, grâce aux API Gemini et Pl@ntNet. L'historique reste consultable hors connexion.</li>
+  <li><strong>Capteurs IoT et humidité du sol</strong> : un boîtier ESP32 mesure l'humidité du sol, la température et l'humidité de l'air ; l'application affiche les données en temps réel, les tendances sur 24 h et des conseils d'irrigation.</li>
+  <li><strong>Météo agricole sur 5 jours</strong> : prévisions locales via l'API OpenWeather, avec des alertes (fortes pluies, vent) et des conseils adaptés aux travaux agricoles.</li>
+  <li><strong>Ketsanova Market</strong> : prix des cultures (riz, maïs, manioc…) avec leur évolution, et mise en relation des producteurs avec les acheteurs.</li>
+  <li><strong>Calendrier et suivi des cultures</strong> : planification des tâches agricoles, suivi de chaque parcelle et recommandations du jour.</li>
+  <li><strong>Espace communautaire</strong> : forum de questions-réponses entre agriculteurs et messagerie privée.</li>
+</ul>
+
+<h3>Architecture</h3>
+<ul>
+  <li><strong>Application mobile</strong> : Flutter, avec base SQLite locale pour le fonctionnement hors connexion. Distribuée en APK Android.</li>
+  <li><strong>API</strong> : Node.js et TypeScript, base PostgreSQL hébergée sur Neon.tech, API déployée sur Render.</li>
+  <li><strong>Comptes et emails</strong> : Supabase pour la vérification d'adresse email et le mot de passe oublié, Brevo pour l'envoi des emails.</li>
+  <li><strong>Tableau de bord d'administration</strong> : gestion de la plateforme et de ses contenus.</li>
+  <li><strong>Site vitrine</strong> : présentation de l'application et téléchargement de l'APK.</li>
+</ul>
+
+<h3>Technologies</h3>
+<ul>
+  <li><strong>Mobile</strong> : Flutter, Dart, SQLite</li>
+  <li><strong>Back-end</strong> : Node.js, TypeScript, PostgreSQL</li>
+  <li><strong>Hébergement</strong> : Render, Neon.tech</li>
+  <li><strong>Authentification et emails</strong> : Supabase, Brevo</li>
+  <li><strong>IA et API externes</strong> : Gemini API, Pl@ntNet API, OpenWeather API</li>
+  <li><strong>IoT</strong> : ESP32, capteur capacitif d'humidité du sol, DHT22, SIM800L</li>
+</ul>
+
+<h3>Récapitulatif chiffré</h3>
+<div class="stats-grid">
+  <div class="stat-card"><span class="stat-number">6</span><span class="stat-label">Fonctionnalités clés</span></div>
+  <div class="stat-card"><span class="stat-number">3</span><span class="stat-label">Livrables : app, admin, site</span></div>
+  <div class="stat-card"><span class="stat-number">5</span><span class="stat-label">Jours de prévisions météo</span></div>
+  <div class="stat-card"><span class="stat-number">4</span><span class="stat-label">Composants IoT</span></div>
+</div>`,
+    desc_en: `<h3>Overview</h3>
+<p><strong>Ketsanova</strong> is a free agritech mobile app for Malagasy farmers. It brings together AI plant disease diagnosis, IoT soil moisture monitoring, farm weather, market prices and peer support between growers in a single app. It keeps working offline, out in the fields.</p>
+<p>Built during my final-year internship at VFTM (Fianarantsoa), from June to October 2026.</p>
+
+<h3>Key features</h3>
+<ul>
+  <li><strong>AI Plant Doctor</strong>: farmers take a photo of a leaf and get a disease diagnosis with a confidence level and treatment advice, powered by the Gemini and Pl@ntNet APIs. The history stays available offline.</li>
+  <li><strong>IoT sensors and soil moisture</strong>: an ESP32 unit measures soil moisture, temperature and air humidity; the app shows live readings, 24-hour trends and irrigation advice.</li>
+  <li><strong>5-day farm weather</strong>: local forecasts from the OpenWeather API, with alerts (heavy rain, wind) and advice tailored to farm work.</li>
+  <li><strong>Ketsanova Market</strong>: crop prices (rice, maize, cassava…) and their trends, connecting growers with buyers.</li>
+  <li><strong>Calendar and crop tracking</strong>: farm task planning, tracking for each plot and daily recommendations.</li>
+  <li><strong>Community space</strong>: a Q&amp;A forum between farmers and private messaging.</li>
+</ul>
+
+<h3>Architecture</h3>
+<ul>
+  <li><strong>Mobile app</strong>: Flutter, with a local SQLite database for offline use. Distributed as an Android APK.</li>
+  <li><strong>API</strong>: Node.js and TypeScript, PostgreSQL database hosted on Neon.tech, API deployed on Render.</li>
+  <li><strong>Accounts and emails</strong>: Supabase for email verification and password reset, Brevo for sending emails.</li>
+  <li><strong>Admin dashboard</strong>: platform and content management.</li>
+  <li><strong>Showcase website</strong>: app presentation and APK download.</li>
+</ul>
+
+<h3>Technologies</h3>
+<ul>
+  <li><strong>Mobile</strong>: Flutter, Dart, SQLite</li>
+  <li><strong>Back-end</strong>: Node.js, TypeScript, PostgreSQL</li>
+  <li><strong>Hosting</strong>: Render, Neon.tech</li>
+  <li><strong>Authentication and emails</strong>: Supabase, Brevo</li>
+  <li><strong>AI and external APIs</strong>: Gemini API, Pl@ntNet API, OpenWeather API</li>
+  <li><strong>IoT</strong>: ESP32, capacitive soil moisture sensor, DHT22, SIM800L</li>
+</ul>
+
+<h3>Summary</h3>
+<div class="stats-grid">
+  <div class="stat-card"><span class="stat-number">6</span><span class="stat-label">Key features</span></div>
+  <div class="stat-card"><span class="stat-number">3</span><span class="stat-label">Deliverables: app, admin, website</span></div>
+  <div class="stat-card"><span class="stat-number">5</span><span class="stat-label">Days of weather forecast</span></div>
+  <div class="stat-card"><span class="stat-number">4</span><span class="stat-label">IoT components</span></div>
+</div>`
+  },
   "autoplan": {
     title: "AutoPlan ENI",
     category: "Full-Stack",

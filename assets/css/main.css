@@ -772,3 +772,8 @@ html.cmdk-open { overflow: hidden; }
 }
 .timeline .proprietary { margin-top: 12px; }
 .timeline li > div > p:not(.where):not(.proprietary) { max-width: 64ch; }
+
+/* Captures d'application mobile (format portrait) */
+.shots-grid:has(.shot.mobile) { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+.shot.mobile { border-radius: 18px; }
+.shot.mobile img { aspect-ratio: 1080 / 2280; object-fit: cover; }

@@ -1,6 +1,20 @@
 // Résumé « étude de cas » affiché en haut de chaque page projet.
 // Quatre questions auxquelles un recruteur veut une réponse en 15 secondes.
 const caseStudies = {
+  "ketsanova": {
+    fr: {
+      problem: "Les agriculteurs malgaches, souvent en zone rurale et mal connectés, manquent d'outils pour repérer les maladies des cultures, anticiper la météo, piloter l'irrigation et connaître les prix du marché.",
+      solution: "Une application Flutter utilisable hors connexion (SQLite) : diagnostic des maladies par photo (API Gemini et Pl@ntNet), humidité du sol par capteurs IoT (ESP32), météo agricole sur 5 jours (OpenWeather), prix du marché, calendrier cultural et espace communautaire, reliée à une API Node.js/TypeScript et PostgreSQL.",
+      role: "Stage de fin d'études chez VFTM. Réalisé seul : application mobile (APK), API, tableau de bord d'administration et site vitrine.",
+      result: "Une application Android (v2.0) disponible au téléchargement, avec 6 fonctionnalités clés, un tableau de bord d'administration et un site de présentation en ligne."
+    },
+    en: {
+      problem: "Malagasy farmers, often in rural areas with poor connectivity, lack tools to spot crop diseases, anticipate the weather, manage irrigation and follow market prices.",
+      solution: "A Flutter app that works offline (SQLite): photo-based disease diagnosis (Gemini and Pl@ntNet APIs), soil moisture from IoT sensors (ESP32), 5-day farm weather (OpenWeather), market prices, crop calendar and a community space, backed by a Node.js/TypeScript API and PostgreSQL.",
+      role: "Final-year internship at VFTM. Built solo: mobile app (APK), API, admin dashboard and showcase website.",
+      result: "An Android app (v2.0) available for download, with 6 key features, an admin dashboard and a live showcase website."
+    }
+  },
   "e-collecte": {
     fr: {
       problem: "Les enquêteurs de l'ISERP collectent des données sur le terrain, souvent sans connexion fiable.",
