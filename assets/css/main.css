@@ -49,6 +49,7 @@
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); }
 
 body {
+  font-optical-sizing: auto;
   margin: 0;
   background: var(--night);
   color: var(--text);
@@ -129,7 +130,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 .hero-role { color: var(--gold-ink); font-weight: 500; margin-bottom: 20px; }
 .hero-title {
-  font-size: var(--fs-hero); font-weight: 700; letter-spacing: -0.025em; line-height: 1.04;
+  font-size: var(--fs-hero); font-weight: 700; letter-spacing: -0.005em; line-height: 1.04;
   max-width: 17ch;
 }
 .hero-lead { color: var(--muted); font-size: var(--fs-md); line-height: 1.55; margin-top: 28px; max-width: 54ch; }
@@ -169,7 +170,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* ── Sections ───────────────────────────────────────────── */
 .section { padding: clamp(64px, 10vh, 112px) 0; border-top: 1px solid var(--line); }
 .section-head { margin-bottom: 48px; max-width: 640px; }
-.section-head h2 { font-size: var(--fs-xl); letter-spacing: -0.02em; }
+.section-head h2 { font-size: var(--fs-xl); letter-spacing: -0.005em; }
 .section-head p { color: var(--muted); margin-top: 12px; }
 .h2-small { font-size: var(--fs-lg); margin-bottom: 24px; }
 .subhead { font-size: var(--fs-lg); margin: 88px 0 28px; }
@@ -236,7 +237,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* ── Contact ────────────────────────────────────────────── */
 .contact { background: var(--panel); }
 .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 6vw, 88px); align-items: start; }
-.contact-title { font-size: var(--fs-xl); letter-spacing: -0.02em; max-width: 16ch; }
+.contact-title { font-size: var(--fs-xl); letter-spacing: -0.005em; max-width: 16ch; }
 .contact-grid > div > p { color: var(--muted); margin-top: 16px; max-width: 44ch; }
 .contact-list { margin-top: 36px; display: grid; gap: 14px; }
 .contact-list li { display: grid; grid-template-columns: 110px 1fr; gap: 12px; font-size: 0.98rem; }
@@ -306,7 +307,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .back-link:hover { color: var(--text); }
 
 .detail-head { max-width: 820px; }
-.detail-title { font-size: clamp(2rem, 4.5vw, 3.2rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1.08; }
+.detail-title { font-size: clamp(2rem, 4.5vw, 3.2rem); font-weight: 700; letter-spacing: -0.005em; line-height: 1.08; }
 .detail-lead { color: var(--muted); margin-top: 16px; max-width: 60ch; }
 .detail-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 .detail-links .btn { font-size: var(--fs-sm); padding: 11px 18px; }
@@ -335,7 +336,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* Galerie */
 .shots { margin-top: 72px; }
-.shots h2 { font-size: var(--fs-xl); letter-spacing: -0.02em; margin-bottom: 28px; }
+.shots h2 { font-size: var(--fs-xl); letter-spacing: -0.005em; margin-bottom: 28px; }
 .shots-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px 20px; }
 .shot { display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--panel); cursor: zoom-in; transition: border-color .2s; }
 .shot:hover { border-color: var(--gold-ink); }
@@ -526,7 +527,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .case-cell p { color: var(--prose); max-width: 56ch; }
 .case-result { background: linear-gradient(135deg, rgba(244,185,66,.10), rgba(244,185,66,.02)), var(--panel); }
 .case-result p { color: var(--text); font-weight: 500; }
-.details-title { font-size: var(--fs-xl); letter-spacing: -0.02em; margin-bottom: 28px; }
+.details-title { font-size: var(--fs-xl); letter-spacing: -0.005em; margin-bottom: 28px; }
 .case + .detail-cover { margin-top: 32px; }
 
 @media (max-width: 700px) {
@@ -901,7 +902,7 @@ html.theme-switching::view-transition-new(root) {
   color: transparent; -webkit-text-stroke: 2px var(--gold);
   background: linear-gradient(180deg, var(--gold-soft), transparent 70%); -webkit-background-clip: text; background-clip: text;
 }
-.nf-title { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 700; letter-spacing: -0.02em; margin-top: 8px; max-width: 20ch; }
+.nf-title { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 700; letter-spacing: -0.005em; margin-top: 8px; max-width: 20ch; }
 .nf-text { color: var(--muted); margin-top: 16px; max-width: 46ch; }
 .nf .hero-cta { margin-top: 28px; }
 .nf-hint { margin-top: 36px; color: var(--muted); font-size: var(--fs-sm); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
