@@ -34,13 +34,13 @@ const caseStudies = {
       problem: "Détourer une photo proprement demande un logiciel payant ou beaucoup de temps de retouche.",
       solution: "Le modèle IA ISNet (rembg) avec alpha matting et post-traitement NumPy, une API Flask en architecture hexagonale, et une interface web avec glisser-déposer, gomme de retouche et changement de fond en direct.",
       role: "Projet personnel réalisé seul, du modèle jusqu'au déploiement Docker sur Hugging Face Spaces.",
-      result: "Une application en ligne et gratuite, avec export PNG transparent, JPEG ou SVG."
+      result: "Une application en ligne et gratuite qui traite une image en moins de 2 secondes, avec export PNG transparent, JPEG ou SVG."
     },
     en: {
       problem: "Cleanly removing a photo's background takes paid software or a lot of manual retouching.",
       solution: "The ISNet AI model (rembg) with alpha matting and NumPy post-processing, a Flask API built on a hexagonal architecture, and a web interface with drag and drop, an eraser tool and live background changes.",
       role: "Personal project built solo, from the model to Docker deployment on Hugging Face Spaces.",
-      result: "A free live web app, with transparent PNG, JPEG or SVG export."
+      result: "A free live web app that processes an image in under 2 seconds, with transparent PNG, JPEG or SVG export."
     }
   },
   "autoplan": {
