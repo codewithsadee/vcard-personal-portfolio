@@ -31,6 +31,16 @@
     "e-collecte": { fr: "Code source propriétaire de l'ISERP, non publié.", en: "Proprietary source code owned by ISERP, not published." }
   };
 
+  // Attributs srcset/sizes : le navigateur choisit la taille d'image adaptée à l'écran
+  function imgAttrs(src, sizes) {
+    const w = typeof IMAGE_WIDTHS !== "undefined" && IMAGE_WIDTHS[src];
+    if (!w) return `src="${src}"`;
+    const set = [480, 800].filter((t) => w > t * 1.15).map((t) => `${src.replace(/\.webp$/, `-${t}.webp`)} ${t}w`);
+    if (!set.length) return `src="${src}"`;
+    set.push(`${src} ${w}w`);
+    return `src="${src}" srcset="${set.join(", ")}" sizes="${sizes}"`;
+  }
+
   // Même ordre que sur la page d'accueil
   const ORDER = ["ketsanova", "e-collecte", "bg-remover", "autoplan", "gke-mern", "hotel-bpm", "churn", "multi-agent", "irrigation", "gestion-produits"];
 
@@ -255,7 +265,7 @@
           ${shots.map((s, i) => { const cap = capOf(s); return `
             <li>
               <button class="shot ${s.class || ""}" data-shot="${i}" aria-label="${t.open} : ${cap}">
-                <img src="${s.src}" alt="" loading="lazy">
+                <img ${imgAttrs(s.src, s.class === "mobile" ? "(max-width: 600px) 45vw, 200px" : "(max-width: 600px) calc(100vw - 40px), 300px")} alt="" loading="lazy">
               </button>
               <p>${cap}</p>
             </li>`; }).join("")}
@@ -279,7 +289,7 @@
       const link = (pid, label, cls) => {
         const p = projectsData[pid];
         return `<a class="pn-link ${cls}" href="project-details.html?id=${pid}" rel="${cls === "pn-prev" ? "prev" : "next"}">
-            <img src="${p.image}" alt="" loading="lazy">
+            <img ${imgAttrs(p.image, "132px")} alt="" loading="lazy">
             <span class="pn-text"><span class="pn-label">${label}</span><span class="pn-title">${p.title}</span></span>
           </a>`;
       };
@@ -299,7 +309,7 @@
         ${priv ? `<p class="proprietary">${priv[lang()]}</p>` : ""}
       </header>
       ${caseHtml}
-      <figure class="detail-cover"><img src="${project.image}" alt="" fetchpriority="high"></figure>
+      <figure class="detail-cover"><img ${imgAttrs(project.image, "(max-width: 1160px) calc(100vw - 40px), 1120px")} alt="" fetchpriority="high"></figure>
       ${cs ? `<h2 class="details-title">${t.details}</h2>` : ""}
       <div class="detail-body">
         <div class="prose">${lang() === "en" ? project.desc_en : project.desc_fr}</div>
