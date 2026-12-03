@@ -1,0 +1,224 @@
+// Palette de commandes (Ctrl + K / ⌘ + K) : aller à une section ou à un projet,
+// copier l'email, télécharger le CV, changer de langue…
+(() => {
+  const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+  const onHome = !location.pathname.endsWith("project-details.html");
+  const home = (hash) => (onHome ? hash : `index.html${hash}`);
+  const lang = () => (document.documentElement.lang === "en" ? "en" : "fr");
+
+  const T = {
+    fr: {
+      placeholder: "Rechercher une page, un projet, une action…",
+      empty: "Aucun résultat. Essayez « projet », « CV » ou « contact ».",
+      nav: "Navigation", projects: "Projets", actions: "Actions", links: "Liens",
+      home: "Accueil", projectsSec: "Projets phares", experience: "Parcours et formation", skills: "Compétences",
+      github: "Activité GitHub", contact: "Contact",
+      cv: "Télécharger mon CV", copy: "Copier mon adresse email", mail: "Écrire un email",
+      call: "Appeler", lang: "Switch to English", demo: "Essayer la démo BG Remover",
+      copied: "Adresse email copiée", copyFail: "Copie impossible, l'email est contact@devwithshanny.com",
+      hintNav: "naviguer", hintOpen: "ouvrir", hintClose: "fermer", label: "Palette de commandes", open: "Ouvrir la palette de commandes"
+    },
+    en: {
+      placeholder: "Search a page, a project, an action…",
+      empty: "No results. Try “project”, “resume” or “contact”.",
+      nav: "Navigation", projects: "Projects", actions: "Actions", links: "Links",
+      home: "Home", projectsSec: "Featured projects", experience: "Experience and education", skills: "Skills",
+      github: "GitHub activity", contact: "Contact",
+      cv: "Download my resume", copy: "Copy my email address", mail: "Send an email",
+      call: "Call", lang: "Passer en français", demo: "Try the BG Remover demo",
+      copied: "Email address copied", copyFail: "Couldn't copy, the email is contact@devwithshanny.com",
+      hintNav: "navigate", hintOpen: "open", hintClose: "close", label: "Command palette", open: "Open the command palette"
+    }
+  };
+
+  const PROJECTS = [
+    ["e-collecte", "E-Collecte", "flutter node mobile iserp stage"],
+    ["bg-remover", "BG Remover Pro", "ia ai flask python image"],
+    ["autoplan", "AutoPlan ENI", "csp emploi du temps timetable flutter fastapi"],
+    ["gke-mern", "MERN sur Kubernetes (GKE)", "cloud docker kubernetes devops"],
+    ["hotel-bpm", "Hotel & Restaurant SOA", "bonita bpmn n8n microservices"],
+    ["churn", "Prédiction du churn télécom", "knime data machine learning random forest"],
+    ["multi-agent", "Plateforme multi-agents IA", "gpt-4 python agents notion"],
+    ["irrigation", "Irrigation intelligente multi-agents", "netlogo iot sma"],
+    ["gestion-produits", "Gestion de produits", "react native stock mobile"]
+  ];
+
+  const icons = {
+    nav: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    project: '<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/>',
+    cv: '<path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/>',
+    copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+    phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/>',
+    lang: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>',
+    link: '<path d="M10 14a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1M14 10a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/>',
+    demo: '<path d="M8 5v14l11-7z"/>'
+  };
+  const svg = (name) => `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icons[name]}</svg>`;
+
+  // ── Commandes ───────────────────────────────────────────────
+  function commands() {
+    const t = T[lang()];
+    const go = (href) => () => { location.href = href; };
+    return [
+      { group: t.nav, icon: "nav", label: t.home, keys: "home accueil haut top", run: go(home("#top")) },
+      { group: t.nav, icon: "nav", label: t.projectsSec, keys: "projects projets portfolio", run: go(home("#projets")) },
+      { group: t.nav, icon: "nav", label: t.experience, keys: "experience parcours formation education stage diplome", run: go(home("#parcours")) },
+      { group: t.nav, icon: "nav", label: t.skills, keys: "skills competences stack technologies", run: go(home("#competences")) },
+      { group: t.nav, icon: "nav", label: t.github, keys: "github code depots repositories", run: go(home("#github")) },
+      { group: t.nav, icon: "nav", label: t.contact, keys: "contact formulaire message", run: go(home("#contact")) },
+      ...PROJECTS.map(([id, title, keys]) => ({
+        group: t.projects, icon: "project", label: title, keys, run: go(`project-details.html?id=${id}`)
+      })),
+      { group: t.actions, icon: "cv", label: t.cv, keys: "cv resume pdf telecharger download", run: () => {
+          const a = document.createElement("a");
+          a.href = "./assets/cv/CV_Shanny_Rahajarasony.pdf"; a.download = ""; document.body.appendChild(a); a.click(); a.remove();
+        } },
+      { group: t.actions, icon: "copy", label: t.copy, keys: "email mail copier copy", hint: "contact@devwithshanny.com", run: copyEmail },
+      { group: t.actions, icon: "mail", label: t.mail, keys: "email mail ecrire write", run: go("mailto:contact@devwithshanny.com") },
+      { group: t.actions, icon: "phone", label: t.call, keys: "telephone phone appeler call", hint: "+261 34 63 851 12", run: go("tel:+261346385112") },
+      { group: t.actions, icon: "lang", label: t.lang, keys: "langue language english francais", run: () => {
+          if (typeof setLanguage === "function") setLanguage(lang() === "en" ? "fr" : "en");
+        } },
+      { group: t.links, icon: "demo", label: t.demo, keys: "demo bg remover hugging face", run: () => window.open("https://shanny01-bg-remover-api.hf.space", "_blank", "noopener") },
+      { group: t.links, icon: "link", label: "GitHub", keys: "github code", hint: "shanny-lala", run: () => window.open("https://github.com/shanny-lala", "_blank", "noopener") },
+      { group: t.links, icon: "link", label: "LinkedIn", keys: "linkedin profil", hint: "shanny-rahajarasony", run: () => window.open("https://linkedin.com/in/shanny-rahajarasony", "_blank", "noopener") }
+    ];
+  }
+
+  // ── Notification ────────────────────────────────────────────
+  const toast = document.createElement("div");
+  toast.className = "toast"; toast.setAttribute("role", "status"); toast.setAttribute("aria-live", "polite");
+  document.body.appendChild(toast);
+  let toastTimer;
+  function notify(msg) {
+    toast.textContent = msg; toast.classList.add("show");
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+  }
+  async function copyEmail() {
+    try { await navigator.clipboard.writeText("contact@devwithshanny.com"); notify(T[lang()].copied); }
+    catch (e) { notify(T[lang()].copyFail); }
+  }
+
+  // ── Fenêtre ─────────────────────────────────────────────────
+  const el = document.createElement("div");
+  el.className = "cmdk"; el.hidden = true;
+  el.innerHTML = `
+    <div class="cmdk-backdrop" data-cmdk-close></div>
+    <div class="cmdk-panel" role="dialog" aria-modal="true">
+      <div class="cmdk-search">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="text" role="combobox" aria-expanded="true" aria-controls="cmdk-list" aria-autocomplete="list" autocomplete="off" spellcheck="false">
+        <kbd>Esc</kbd>
+      </div>
+      <ul class="cmdk-list" id="cmdk-list" role="listbox"></ul>
+      <div class="cmdk-foot" aria-hidden="true"></div>
+    </div>`;
+  document.body.appendChild(el);
+
+  const panel = el.querySelector(".cmdk-panel");
+  const input = el.querySelector("input");
+  const list = el.querySelector(".cmdk-list");
+  const foot = el.querySelector(".cmdk-foot");
+  let items = [], active = 0, lastFocus = null;
+
+  const norm = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+
+  function score(cmd, q) {
+    if (!q) return 1;
+    const label = norm(cmd.label), hay = norm(`${cmd.label} ${cmd.keys} ${cmd.group}`);
+    const words = q.split(/\s+/).filter(Boolean);
+    if (!words.every((w) => hay.includes(w))) return 0;
+    return label.startsWith(q) ? 3 : label.includes(q) ? 2 : 1;
+  }
+
+  function render() {
+    const t = T[lang()];
+    const q = norm(input.value.trim());
+    items = commands().map((c) => ({ ...c, s: score(c, q) })).filter((c) => c.s > 0);
+    if (q) items.sort((a, b) => b.s - a.s);
+    active = Math.min(active, Math.max(items.length - 1, 0));
+
+    if (!items.length) {
+      list.innerHTML = `<li class="cmdk-empty">${t.empty}</li>`;
+      input.removeAttribute("aria-activedescendant");
+      return;
+    }
+    let html = "", group = null;
+    items.forEach((c, i) => {
+      if (!q && c.group !== group) { group = c.group; html += `<li class="cmdk-group" role="presentation">${group}</li>`; }
+      html += `<li id="cmdk-${i}" role="option" class="cmdk-item${i === active ? " active" : ""}" aria-selected="${i === active}" data-i="${i}">
+        <span class="cmdk-icon">${svg(c.icon)}</span>
+        <span class="cmdk-label">${c.label}</span>
+        ${c.hint ? `<span class="cmdk-hint">${c.hint}</span>` : ""}
+      </li>`;
+    });
+    list.innerHTML = html;
+    input.setAttribute("aria-activedescendant", `cmdk-${active}`);
+    list.querySelector(".active")?.scrollIntoView({ block: "nearest" });
+  }
+
+  function setActive(i) {
+    if (!items.length) return;
+    active = (i + items.length) % items.length;
+    list.querySelectorAll(".cmdk-item").forEach((li) => {
+      const on = +li.dataset.i === active;
+      li.classList.toggle("active", on); li.setAttribute("aria-selected", on);
+    });
+    input.setAttribute("aria-activedescendant", `cmdk-${active}`);
+    list.querySelector(".active")?.scrollIntoView({ block: "nearest" });
+  }
+
+  function run(i) {
+    const c = items[i]; if (!c) return;
+    close(false); c.run();
+  }
+
+  function open() {
+    if (!el.hidden) return;
+    const t = T[lang()];
+    lastFocus = document.activeElement;
+    panel.setAttribute("aria-label", t.label);
+    input.placeholder = t.placeholder; input.setAttribute("aria-label", t.placeholder);
+    foot.innerHTML = `<span><kbd>↑</kbd><kbd>↓</kbd> ${t.hintNav}</span><span><kbd>Entrée</kbd> ${t.hintOpen}</span><span><kbd>Esc</kbd> ${t.hintClose}</span>`
+      .replace("Entrée", lang() === "en" ? "Enter" : "Entrée");
+    input.value = ""; active = 0; render();
+    el.hidden = false; document.documentElement.classList.add("cmdk-open");
+    requestAnimationFrame(() => el.classList.add("visible"));
+    input.focus();
+  }
+
+  function close(restore = true) {
+    if (el.hidden) return;
+    el.classList.remove("visible"); el.hidden = true;
+    document.documentElement.classList.remove("cmdk-open");
+    if (restore && lastFocus) lastFocus.focus();
+  }
+
+  input.addEventListener("input", () => { active = 0; render(); });
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown") { e.preventDefault(); setActive(active + 1); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); setActive(active - 1); }
+    else if (e.key === "Enter") { e.preventDefault(); run(active); }
+    else if (e.key === "Escape") { e.preventDefault(); close(); }
+    else if (e.key === "Tab") e.preventDefault(); // le focus reste dans la palette
+  });
+  list.addEventListener("mousemove", (e) => {
+    const li = e.target.closest(".cmdk-item"); if (li && +li.dataset.i !== active) setActive(+li.dataset.i);
+  });
+  list.addEventListener("click", (e) => { const li = e.target.closest(".cmdk-item"); if (li) run(+li.dataset.i); });
+  el.querySelector("[data-cmdk-close]").addEventListener("click", () => close());
+
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); el.hidden ? open() : close(); }
+  });
+
+  // Boutons d'ouverture dans l'en-tête
+  document.querySelectorAll("[data-cmdk-open]").forEach((b) => {
+    b.addEventListener("click", open);
+    const k = b.querySelector("kbd"); if (k) k.textContent = isMac ? "⌘K" : "Ctrl K";
+  });
+  const labelTrigger = () => document.querySelectorAll("[data-cmdk-open]").forEach((b) => b.setAttribute("aria-label", T[lang()].open));
+  labelTrigger();
+  document.addEventListener("languagechange", labelTrigger);
+})();
