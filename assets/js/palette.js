@@ -14,7 +14,7 @@
       home: "Accueil", projectsSec: "Projets phares", experience: "Parcours et formation", skills: "Compétences",
       github: "Activité GitHub", contact: "Contact",
       cvFr: "Télécharger mon CV en français", cvEn: "Télécharger mon CV en anglais", copy: "Copier mon adresse email", mail: "Écrire un email",
-      call: "Appeler", book15: "Réserver un appel de 15 min", book30: "Réserver un entretien de 30 min", toLight: "Passer en mode clair", toDark: "Passer en mode sombre", lang: "Switch to English", demo: "Essayer la démo BG Remover",
+      call: "Appeler", book15: "Réserver un appel de 15 min", book30: "Réserver un entretien de 30 min", book45: "Réserver un échange technique de 45 min", book60: "Réserver un entretien d'une heure", toLight: "Passer en mode clair", toDark: "Passer en mode sombre", lang: "Switch to English", demo: "Essayer la démo BG Remover",
       copied: "Adresse email copiée", copyFail: "Copie impossible, l'email est contact@devwithshanny.com",
       hintNav: "naviguer", hintOpen: "ouvrir", hintClose: "fermer", label: "Palette de commandes", open: "Ouvrir la palette de commandes"
     },
@@ -25,7 +25,7 @@
       home: "Home", projectsSec: "Featured projects", experience: "Experience and education", skills: "Skills",
       github: "GitHub activity", contact: "Contact",
       cvFr: "Download my resume in French", cvEn: "Download my resume in English", copy: "Copy my email address", mail: "Send an email",
-      call: "Call", book15: "Book a 15-min call", book30: "Book a 30-min interview", toLight: "Switch to light mode", toDark: "Switch to dark mode", lang: "Passer en français", demo: "Try the BG Remover demo",
+      call: "Call", book15: "Book a 15-min call", book30: "Book a 30-min interview", book45: "Book a 45-min technical discussion", book60: "Book a 1-hour interview", toLight: "Switch to light mode", toDark: "Switch to dark mode", lang: "Passer en français", demo: "Try the BG Remover demo",
       copied: "Email address copied", copyFail: "Couldn't copy, the email is contact@devwithshanny.com",
       hintNav: "navigate", hintOpen: "open", hintClose: "close", label: "Command palette", open: "Open the command palette"
     }
@@ -77,6 +77,8 @@
       { group: t.actions, icon: "cv", label: t.cvEn, keys: "cv resume pdf telecharger download anglais english", run: () => downloadCv("en") },
       { group: t.actions, icon: "cal", label: t.book15, keys: "appel call rendez-vous meeting reserver book calendly cal 15", run: () => window.open("https://cal.com/shanny-rahajarasony-dcefkg/15min", "_blank", "noopener") },
       { group: t.actions, icon: "cal", label: t.book30, keys: "appel call rendez-vous meeting entretien interview reserver book cal 30", run: () => window.open("https://cal.com/shanny-rahajarasony-dcefkg/30min", "_blank", "noopener") },
+      { group: t.actions, icon: "cal", label: t.book45, keys: "appel call rendez-vous meeting technique demo reserver book cal 45", run: () => window.open("https://cal.com/shanny-rahajarasony-dcefkg/rendez-vous-de-45-min", "_blank", "noopener") },
+      { group: t.actions, icon: "cal", label: t.book60, keys: "appel call rendez-vous meeting entretien interview test heure hour reserver book cal 60", run: () => window.open("https://cal.com/shanny-rahajarasony-dcefkg/rendez-vous-de-1-heure", "_blank", "noopener") },
       { group: t.actions, icon: "copy", label: t.copy, keys: "email mail copier copy", hint: "contact@devwithshanny.com", run: copyEmail },
       { group: t.actions, icon: "mail", label: t.mail, keys: "email mail ecrire write", run: go("mailto:contact@devwithshanny.com") },
       { group: t.actions, icon: "phone", label: t.call, keys: "telephone phone appeler call", hint: "+261 34 63 851 12", run: go("tel:+261346385112") },
