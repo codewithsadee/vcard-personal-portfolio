@@ -63,6 +63,10 @@ const translations = {
     p_stock_sum: "Application mobile de gestion de stock avec statistiques, et son API Node.js/Express.",
 
     exp_title: "Expérience professionnelle",
+    exp0_date: "Juin – oct. 2026",
+    exp0_role: "Développeur Full-Stack, stage de fin d'études",
+    exp0_desc: "Projet Ketsanova : application mobile Flutter d'un projet agritech destiné à aider les paysans. Réalisée en toute autonomie, en mode hybride.",
+    exp0_private: "Code source propriétaire de Ketsanova, non publié.",
     exp1_date: "Sept. – déc. 2024",
     exp1_role: "Développeur Full-Stack, stage",
     exp1_desc: "Conception et livraison, seul, de l'application E-Collecte : app mobile Flutter de collecte terrain (47 écrans, 11 providers) et API Node.js/TypeScript avec Express, Prisma et PostgreSQL.",
@@ -177,6 +181,10 @@ const translations = {
     p_stock_sum: "Mobile stock management app with statistics, and its Node.js/Express API.",
 
     exp_title: "Work experience",
+    exp0_date: "Jun. – Oct. 2026",
+    exp0_role: "Full-Stack Developer, final-year internship",
+    exp0_desc: "Ketsanova project: a Flutter mobile app for an agritech project designed to help farmers. Built independently, in a hybrid setup.",
+    exp0_private: "Source code owned by Ketsanova, not published.",
     exp1_date: "Sep. – Dec. 2024",
     exp1_role: "Full-Stack Developer, internship",
     exp1_desc: "Designed and delivered the E-Collecte app on my own: a Flutter field data collection app (47 screens, 11 providers) and a Node.js/TypeScript API with Express, Prisma and PostgreSQL.",

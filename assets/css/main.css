@@ -770,3 +770,5 @@ html.cmdk-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .cmdk-panel, .cmdk-backdrop, .toast { transition: none; }
 }
+.timeline .proprietary { margin-top: 12px; }
+.timeline li > div > p:not(.where):not(.proprietary) { max-width: 64ch; }
