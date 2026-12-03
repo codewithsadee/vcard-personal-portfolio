@@ -3,16 +3,16 @@
 const caseStudies = {
   "ketsanova": {
     fr: {
-      problem: "Les agriculteurs malgaches, souvent en zone rurale et mal connectés, manquent d'outils pour repérer les maladies des cultures, anticiper la météo, piloter l'irrigation et connaître les prix du marché.",
-      solution: "Une application Flutter utilisable hors connexion (SQLite) : diagnostic des maladies par photo (API Gemini et Pl@ntNet), humidité du sol par capteurs IoT (ESP32), météo agricole sur 5 jours (OpenWeather), prix du marché, calendrier cultural et espace communautaire, reliée à une API Node.js/TypeScript et PostgreSQL.",
-      role: "Stage de fin d'études chez VFTM. Réalisé seul : application mobile (APK), API, tableau de bord d'administration et site vitrine.",
-      result: "Une application Android (v2.0) disponible au téléchargement, avec 6 fonctionnalités clés, un tableau de bord d'administration et un site de présentation en ligne."
+      problem: "Les exploitants de la VFTM, fédération paysanne de la Haute-Matsiatra, doivent suivre leurs cultures, repérer les maladies et accéder à l'information agronomique malgré une connexion intermittente.",
+      solution: "Une plateforme complète : app Flutter qui fonctionne hors connexion (SQLite et file d'actions), aide au diagnostic par photo (Gemini, Pl@ntNet), météo, conseils, suivi IoT, marketplace et espace communautaire, avec une API Node.js/TypeScript/PostgreSQL, une administration et un site vitrine en React.",
+      role: "Stage de fin d'études et mémoire de Master 2. Réalisé seul, en Scrum (6 sprints de juin à octobre 2026) : app mobile, API, administration, site vitrine et programme du capteur IoT.",
+      result: "Plateforme en ligne (API sur Render, APK téléchargeable) avec 35 écrans mobiles et 133 tests automatisés en intégration continue. Le paiement Mobile Money et les mesures des capteurs restent simulés à ce stade."
     },
     en: {
-      problem: "Malagasy farmers, often in rural areas with poor connectivity, lack tools to spot crop diseases, anticipate the weather, manage irrigation and follow market prices.",
-      solution: "A Flutter app that works offline (SQLite): photo-based disease diagnosis (Gemini and Pl@ntNet APIs), soil moisture from IoT sensors (ESP32), 5-day farm weather (OpenWeather), market prices, crop calendar and a community space, backed by a Node.js/TypeScript API and PostgreSQL.",
-      role: "Final-year internship at VFTM. Built solo: mobile app (APK), API, admin dashboard and showcase website.",
-      result: "An Android app (v2.0) available for download, with 6 key features, an admin dashboard and a live showcase website."
+      problem: "Farmers in VFTM, a farmers' federation in Haute-Matsiatra, need to track their crops, spot diseases and access agronomic information despite an intermittent connection.",
+      solution: "A complete platform: a Flutter app that works offline (SQLite and an action queue), photo-based diagnosis support (Gemini, Pl@ntNet), weather, advice, IoT monitoring, a marketplace and a community space, backed by a Node.js/TypeScript/PostgreSQL API, an admin platform and a React showcase website.",
+      role: "Final-year internship and Master's thesis. Built solo with Scrum (6 sprints from June to October 2026): mobile app, API, admin platform, showcase website and IoT sensor firmware.",
+      result: "A live platform (API on Render, downloadable APK) with 35 mobile screens and 133 automated tests in continuous integration. Mobile Money payment and sensor readings are still simulated at this stage."
     }
   },
   "e-collecte": {

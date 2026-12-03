@@ -61,7 +61,8 @@
     if (!strong) return null;
     const clone = li.cloneNode(true);
     clone.querySelector(":scope > strong:first-child").remove();
-    const html = clone.innerHTML.replace(/^\s*:?\s*/, "").trim();
+    const html = clone.innerHTML.replace(/^\s*:?\s*/, "").trim()
+      .replace(/^(\p{Ll})/u, (c) => c.toUpperCase()); // majuscule après « Titre : »
     return { title: strong.textContent.trim().replace(/\s*:$/, ""), html };
   }
 

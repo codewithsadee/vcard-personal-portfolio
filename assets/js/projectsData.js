@@ -1,7 +1,7 @@
 const projectsData = {
   "ketsanova": {
     title: "Ketsanova",
-    category: "Mobile & IA",
+    category: "Full-Stack & IA",
     image: "./assets/images/capture-ketsanova/miniature.webp",
     github: "",
     demo: "",
@@ -27,84 +27,132 @@ const projectsData = {
       { src: "./assets/images/capture-ketsanova/demande-d-autorisation-de-localisation.webp", caption: "Autorisation de localisation", caption_en: "Location permission", class: "mobile" }
     ],
     desc_fr: `<h3>Vue d'ensemble</h3>
-<p><strong>Ketsanova</strong> est une application mobile agritech gratuite pour les agriculteurs malgaches. Elle réunit dans une seule application le diagnostic des maladies des plantes par IA, le suivi de l'humidité du sol par capteurs IoT, la météo agricole, les prix du marché et l'entraide entre producteurs. Elle reste utilisable hors connexion, en brousse.</p>
-<p>Projet réalisé pendant mon stage de fin d'études chez VFTM (Fianarantsoa), de juin à octobre 2026.</p>
+<p><strong>Ketsanova</strong> est une plateforme numérique agricole conçue en partenariat avec la <strong>VFTM</strong>, fédération paysanne de la région Haute-Matsiatra. Elle aide les exploitants à suivre leurs cultures, à repérer les maladies et à accéder à l'information agronomique, même avec une connexion intermittente.</p>
+<p>Projet de mon stage de fin d'études et de mon mémoire de Master 2, mené seul en méthode Agile Scrum : six sprints du 1er juin au 30 octobre 2026. La plateforme comprend une application mobile, une API, une plateforme d'administration et un site vitrine.</p>
 
 <h3>Fonctionnalités principales</h3>
 <ul>
-  <li><strong>Docteur des plantes IA</strong> : l'agriculteur photographie une feuille et reçoit un diagnostic de la maladie avec un niveau de confiance et des conseils de traitement, grâce aux API Gemini et Pl@ntNet. L'historique reste consultable hors connexion.</li>
-  <li><strong>Capteurs IoT et humidité du sol</strong> : un boîtier ESP32 mesure l'humidité du sol, la température et l'humidité de l'air ; l'application affiche les données en temps réel, les tendances sur 24 h et des conseils d'irrigation.</li>
-  <li><strong>Météo agricole sur 5 jours</strong> : prévisions locales via l'API OpenWeather, avec des alertes (fortes pluies, vent) et des conseils adaptés aux travaux agricoles.</li>
-  <li><strong>Ketsanova Market</strong> : prix des cultures (riz, maïs, manioc…) avec leur évolution, et mise en relation des producteurs avec les acheteurs.</li>
-  <li><strong>Calendrier et suivi des cultures</strong> : planification des tâches agricoles, suivi de chaque parcelle et recommandations du jour.</li>
-  <li><strong>Espace communautaire</strong> : forum de questions-réponses entre agriculteurs et messagerie privée.</li>
+  <li><strong>Suivi des cultures et calendrier</strong> : parcelles, étapes de chaque culture, tâches agricoles planifiées et rappels des retards.</li>
+  <li><strong>Aide au diagnostic par photo</strong> : l'exploitant photographie une feuille et obtient un diagnostic avec un niveau de confiance et des conseils de traitement. L'historique reste consultable hors connexion.</li>
+  <li><strong>Météo et fiches de conseils</strong> : prévisions à 5 jours (OpenWeather) avec alertes, et fiches agronomiques classées par catégories.</li>
+  <li><strong>Suivi IoT</strong> : tableau de bord des capteurs (humidité du sol, température) avec alertes au propriétaire. Le programme du capteur est validé en simulation, les mesures sont encore simulées.</li>
+  <li><strong>Marketplace</strong> : annonces de produits, commandes et prix des marchés locaux. Le paiement Mobile Money (MVola, Orange Money, Airtel Money) est préparé en mode simulation.</li>
+  <li><strong>Espace communautaire</strong> : forum de questions avec votes et étiquettes, messagerie privée et groupes en temps réel, abonnements et notifications.</li>
+</ul>
+
+<h3>Aide au diagnostic : la chaîne de secours</h3>
+<p>Pour qu'un diagnostic aboutisse même quand un service externe est indisponible, l'API essaie plusieurs moteurs dans l'ordre :</p>
+<ul>
+  <li>Photo de la feuille → Gemini 2.5 Flash-Lite, puis Gemini 2.5 Flash → Pl@ntNet si Gemini échoue → Moteur agronomique local en dernier recours → Diagnostic, confiance et conseils</li>
+</ul>
+
+<h3>Fonctionnement hors connexion</h3>
+<p>En brousse, le réseau va et vient. L'application continue de fonctionner :</p>
+<ul>
+  <li>Données consultées gardées dans SQLite → Action saisie sans réseau mise en file d'attente → Retour du réseau détecté automatiquement → Envoi des actions en attente à l'API</li>
 </ul>
 
 <h3>Architecture</h3>
 <ul>
-  <li><strong>Application mobile</strong> : Flutter, avec base SQLite locale pour le fonctionnement hors connexion. Distribuée en APK Android.</li>
-  <li><strong>API</strong> : Node.js et TypeScript, base PostgreSQL hébergée sur Neon.tech, API déployée sur Render.</li>
-  <li><strong>Comptes et emails</strong> : Supabase pour la vérification d'adresse email et le mot de passe oublié, Brevo pour l'envoi des emails.</li>
-  <li><strong>Tableau de bord d'administration</strong> : gestion de la plateforme et de ses contenus.</li>
-  <li><strong>Site vitrine</strong> : présentation de l'application et téléchargement de l'APK.</li>
+  <li><strong>Application mobile</strong> : Flutter, 35 écrans et 12 providers ; base SQLite locale, messagerie temps réel (Socket.io), notifications push (Firebase) et mise à jour de l'APK proposée dans l'application.</li>
+  <li><strong>API</strong> : Node.js, Express et TypeScript ; Prisma et PostgreSQL (Neon.tech) avec 38 modèles de données et 22 modules de routes. Déployée automatiquement sur Render, migrations comprises.</li>
+  <li><strong>Plateforme d'administration</strong> : React et TypeScript ; tableau de bord, utilisateurs, cultures, fiches de conseils, marketplace, publications et journal d'audit.</li>
+  <li><strong>Site vitrine</strong> : React, Tailwind et GSAP, publié sur Cloudflare ; l'APK est distribué depuis Cloudflare R2.</li>
+  <li><strong>Prototype IoT</strong> : ESP32-S3, sonde d'humidité du sol, DHT22, modem GSM SIM800L et panneau solaire ; les mesures sont envoyées à l'API avec une clé propre à chaque appareil.</li>
+</ul>
+
+<h3>Sécurité et qualité</h3>
+<ul>
+  <li><strong>Sécurité</strong> : authentification JWT et rôles, en-têtes Helmet, limitation du débit, validation des requêtes, journal d'audit, jeton stocké de façon chiffrée sur le téléphone.</li>
+  <li><strong>Tests</strong> : 98 tests Jest côté serveur et 35 tests côté mobile, lancés par l'intégration continue GitHub Actions.</li>
+  <li><strong>Langues</strong> : interface prévue en malgache, en français et en anglais, avec une première partie des textes déjà traduite.</li>
 </ul>
 
 <h3>Technologies</h3>
 <ul>
-  <li><strong>Mobile</strong> : Flutter, Dart, SQLite</li>
-  <li><strong>Back-end</strong> : Node.js, TypeScript, PostgreSQL</li>
-  <li><strong>Hébergement</strong> : Render, Neon.tech</li>
-  <li><strong>Authentification et emails</strong> : Supabase, Brevo</li>
+  <li><strong>Mobile</strong> : Flutter, Dart, SQLite, Socket.io, Firebase Cloud Messaging</li>
+  <li><strong>Back-end</strong> : Node.js, Express, TypeScript, Prisma, PostgreSQL</li>
+  <li><strong>Web</strong> : React, TypeScript, Vite, Tailwind CSS, GSAP</li>
   <li><strong>IA et API externes</strong> : Gemini API, Pl@ntNet API, OpenWeather API</li>
-  <li><strong>IoT</strong> : ESP32, capteur capacitif d'humidité du sol, DHT22, SIM800L</li>
+  <li><strong>Services</strong> : Brevo (emails), Cloudinary (images), Firebase (notifications)</li>
+  <li><strong>Hébergement</strong> : Render, Neon.tech, Cloudflare Workers, Cloudflare R2</li>
+  <li><strong>IoT</strong> : ESP32-S3, DHT22, SIM800L, simulation Wokwi</li>
+  <li><strong>Méthode et qualité</strong> : Scrum, Jest, Supertest, GitHub Actions</li>
 </ul>
+
+<h3>Prochaines étapes</h3>
+<p>Brancher les API Mobile Money réelles, fabriquer et valider le capteur IoT sur le terrain, et mener une phase pilote avec les exploitants de la VFTM.</p>
 
 <h3>Récapitulatif chiffré</h3>
 <div class="stats-grid">
-  <div class="stat-card"><span class="stat-number">6</span><span class="stat-label">Fonctionnalités clés</span></div>
-  <div class="stat-card"><span class="stat-number">3</span><span class="stat-label">Livrables : app, admin, site</span></div>
-  <div class="stat-card"><span class="stat-number">5</span><span class="stat-label">Jours de prévisions météo</span></div>
-  <div class="stat-card"><span class="stat-number">4</span><span class="stat-label">Composants IoT</span></div>
+  <div class="stat-card"><span class="stat-number">35</span><span class="stat-label">Écrans mobiles</span></div>
+  <div class="stat-card"><span class="stat-number">38</span><span class="stat-label">Modèles de données</span></div>
+  <div class="stat-card"><span class="stat-number">133</span><span class="stat-label">Tests automatisés</span></div>
+  <div class="stat-card"><span class="stat-number">6</span><span class="stat-label">Sprints Scrum</span></div>
 </div>`,
     desc_en: `<h3>Overview</h3>
-<p><strong>Ketsanova</strong> is a free agritech mobile app for Malagasy farmers. It brings together AI plant disease diagnosis, IoT soil moisture monitoring, farm weather, market prices and peer support between growers in a single app. It keeps working offline, out in the fields.</p>
-<p>Built during my final-year internship at VFTM (Fianarantsoa), from June to October 2026.</p>
+<p><strong>Ketsanova</strong> is a digital farming platform built in partnership with <strong>VFTM</strong>, a farmers' federation in the Haute-Matsiatra region of Madagascar. It helps farmers track their crops, spot plant diseases and access agronomic information, even with an intermittent connection.</p>
+<p>This was my final-year internship and Master's thesis project, built solo with Agile Scrum: six sprints from June 1 to October 30, 2026. The platform includes a mobile app, an API, an admin platform and a showcase website.</p>
 
 <h3>Key features</h3>
 <ul>
-  <li><strong>AI Plant Doctor</strong>: farmers take a photo of a leaf and get a disease diagnosis with a confidence level and treatment advice, powered by the Gemini and Pl@ntNet APIs. The history stays available offline.</li>
-  <li><strong>IoT sensors and soil moisture</strong>: an ESP32 unit measures soil moisture, temperature and air humidity; the app shows live readings, 24-hour trends and irrigation advice.</li>
-  <li><strong>5-day farm weather</strong>: local forecasts from the OpenWeather API, with alerts (heavy rain, wind) and advice tailored to farm work.</li>
-  <li><strong>Ketsanova Market</strong>: crop prices (rice, maize, cassava…) and their trends, connecting growers with buyers.</li>
-  <li><strong>Calendar and crop tracking</strong>: farm task planning, tracking for each plot and daily recommendations.</li>
-  <li><strong>Community space</strong>: a Q&amp;A forum between farmers and private messaging.</li>
+  <li><strong>Crop tracking and calendar</strong>: plots, crop stages, planned farm tasks and overdue reminders.</li>
+  <li><strong>Photo-based diagnosis support</strong>: farmers take a photo of a leaf and get a diagnosis with a confidence level and treatment advice. The history stays available offline.</li>
+  <li><strong>Weather and advice sheets</strong>: 5-day forecasts (OpenWeather) with alerts, and agronomic sheets organised by category.</li>
+  <li><strong>IoT monitoring</strong>: a sensor dashboard (soil moisture, temperature) with alerts to the owner. The sensor firmware is validated in simulation, and readings are still simulated.</li>
+  <li><strong>Marketplace</strong>: product listings, orders and local market prices. Mobile Money payment (MVola, Orange Money, Airtel Money) is prepared in simulation mode.</li>
+  <li><strong>Community space</strong>: a Q&amp;A forum with votes and tags, real-time private and group messaging, follows and notifications.</li>
+</ul>
+
+<h3>Diagnosis support: the fallback chain</h3>
+<p>So that a diagnosis still comes back when an external service is down, the API tries several engines in order:</p>
+<ul>
+  <li>Leaf photo → Gemini 2.5 Flash-Lite, then Gemini 2.5 Flash → Pl@ntNet if Gemini fails → Local agronomic engine as a last resort → Diagnosis, confidence and advice</li>
+</ul>
+
+<h3>Offline mode</h3>
+<p>In the countryside, the network comes and goes. The app keeps working:</p>
+<ul>
+  <li>Viewed data kept in SQLite → Action entered offline added to a queue → Network return detected automatically → Queued actions sent to the API</li>
 </ul>
 
 <h3>Architecture</h3>
 <ul>
-  <li><strong>Mobile app</strong>: Flutter, with a local SQLite database for offline use. Distributed as an Android APK.</li>
-  <li><strong>API</strong>: Node.js and TypeScript, PostgreSQL database hosted on Neon.tech, API deployed on Render.</li>
-  <li><strong>Accounts and emails</strong>: Supabase for email verification and password reset, Brevo for sending emails.</li>
-  <li><strong>Admin dashboard</strong>: platform and content management.</li>
-  <li><strong>Showcase website</strong>: app presentation and APK download.</li>
+  <li><strong>Mobile app</strong>: Flutter, 35 screens and 12 providers; local SQLite database, real-time messaging (Socket.io), push notifications (Firebase) and in-app APK updates.</li>
+  <li><strong>API</strong>: Node.js, Express and TypeScript; Prisma and PostgreSQL (Neon.tech) with 38 data models and 22 route modules. Automatically deployed on Render, migrations included.</li>
+  <li><strong>Admin platform</strong>: React and TypeScript; dashboard, users, crops, advice sheets, marketplace, posts and audit log.</li>
+  <li><strong>Showcase website</strong>: React, Tailwind and GSAP, published on Cloudflare; the APK is distributed from Cloudflare R2.</li>
+  <li><strong>IoT prototype</strong>: ESP32-S3, soil moisture probe, DHT22, SIM800L GSM modem and solar panel; readings are sent to the API with a per-device key.</li>
+</ul>
+
+<h3>Security and quality</h3>
+<ul>
+  <li><strong>Security</strong>: JWT authentication and roles, Helmet headers, rate limiting, request validation, audit log, token stored encrypted on the phone.</li>
+  <li><strong>Tests</strong>: 98 Jest tests on the server and 35 tests on mobile, run by GitHub Actions continuous integration.</li>
+  <li><strong>Languages</strong>: interface planned in Malagasy, French and English, with a first set of texts already translated.</li>
 </ul>
 
 <h3>Technologies</h3>
 <ul>
-  <li><strong>Mobile</strong>: Flutter, Dart, SQLite</li>
-  <li><strong>Back-end</strong>: Node.js, TypeScript, PostgreSQL</li>
-  <li><strong>Hosting</strong>: Render, Neon.tech</li>
-  <li><strong>Authentication and emails</strong>: Supabase, Brevo</li>
+  <li><strong>Mobile</strong>: Flutter, Dart, SQLite, Socket.io, Firebase Cloud Messaging</li>
+  <li><strong>Back-end</strong>: Node.js, Express, TypeScript, Prisma, PostgreSQL</li>
+  <li><strong>Web</strong>: React, TypeScript, Vite, Tailwind CSS, GSAP</li>
   <li><strong>AI and external APIs</strong>: Gemini API, Pl@ntNet API, OpenWeather API</li>
-  <li><strong>IoT</strong>: ESP32, capacitive soil moisture sensor, DHT22, SIM800L</li>
+  <li><strong>Services</strong>: Brevo (emails), Cloudinary (images), Firebase (notifications)</li>
+  <li><strong>Hosting</strong>: Render, Neon.tech, Cloudflare Workers, Cloudflare R2</li>
+  <li><strong>IoT</strong>: ESP32-S3, DHT22, SIM800L, Wokwi simulation</li>
+  <li><strong>Method and quality</strong>: Scrum, Jest, Supertest, GitHub Actions</li>
 </ul>
+
+<h3>Next steps</h3>
+<p>Connect the real Mobile Money APIs, build and validate the IoT sensor in the field, and run a pilot with VFTM farmers.</p>
 
 <h3>Summary</h3>
 <div class="stats-grid">
-  <div class="stat-card"><span class="stat-number">6</span><span class="stat-label">Key features</span></div>
-  <div class="stat-card"><span class="stat-number">3</span><span class="stat-label">Deliverables: app, admin, website</span></div>
-  <div class="stat-card"><span class="stat-number">5</span><span class="stat-label">Days of weather forecast</span></div>
-  <div class="stat-card"><span class="stat-number">4</span><span class="stat-label">IoT components</span></div>
+  <div class="stat-card"><span class="stat-number">35</span><span class="stat-label">Mobile screens</span></div>
+  <div class="stat-card"><span class="stat-number">38</span><span class="stat-label">Data models</span></div>
+  <div class="stat-card"><span class="stat-number">133</span><span class="stat-label">Automated tests</span></div>
+  <div class="stat-card"><span class="stat-number">6</span><span class="stat-label">Scrum sprints</span></div>
 </div>`
   },
   "autoplan": {
