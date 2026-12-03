@@ -777,3 +777,20 @@ html.cmdk-open { overflow: hidden; }
 .shots-grid:has(.shot.mobile) { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
 .shot.mobile { border-radius: 18px; }
 .shot.mobile img { aspect-ratio: 1080 / 2280; object-fit: cover; }
+
+/* ── Menu de choix du CV (FR / EN) ───────────────────────── */
+.cv-menu {
+  position: fixed; z-index: 250; width: 250px; padding: 8px;
+  background: var(--panel); border: 1px solid #33405C; border-radius: 14px;
+  box-shadow: 0 24px 60px -16px rgba(0,0,0,.65);
+  opacity: 0; transform: translateY(-6px); transition: opacity .15s, transform .15s;
+}
+.cv-menu[hidden] { display: none; }
+.cv-menu.visible { opacity: 1; transform: none; }
+.cv-menu-title { padding: 6px 10px 8px; color: var(--muted); font-size: 0.78rem; }
+.cv-menu a { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 10px; text-decoration: none; color: var(--text); }
+.cv-menu a:hover, .cv-menu a:focus-visible { background: var(--panel-2); outline: none; box-shadow: inset 2px 0 0 var(--gold); }
+.cv-menu strong { display: block; font-weight: 600; font-size: 0.95rem; }
+.cv-menu small { display: block; color: var(--muted); font-size: 0.78rem; }
+.cv-flag { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; background: var(--gold-soft); color: var(--gold); font-weight: 700; font-size: 0.78rem; flex-shrink: 0; }
+@media (prefers-reduced-motion: reduce) { .cv-menu { transition: none; } }

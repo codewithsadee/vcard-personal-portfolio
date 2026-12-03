@@ -13,7 +13,7 @@
       nav: "Navigation", projects: "Projets", actions: "Actions", links: "Liens",
       home: "Accueil", projectsSec: "Projets phares", experience: "Parcours et formation", skills: "Compétences",
       github: "Activité GitHub", contact: "Contact",
-      cv: "Télécharger mon CV", copy: "Copier mon adresse email", mail: "Écrire un email",
+      cvFr: "Télécharger mon CV en français", cvEn: "Télécharger mon CV en anglais", copy: "Copier mon adresse email", mail: "Écrire un email",
       call: "Appeler", lang: "Switch to English", demo: "Essayer la démo BG Remover",
       copied: "Adresse email copiée", copyFail: "Copie impossible, l'email est contact@devwithshanny.com",
       hintNav: "naviguer", hintOpen: "ouvrir", hintClose: "fermer", label: "Palette de commandes", open: "Ouvrir la palette de commandes"
@@ -24,7 +24,7 @@
       nav: "Navigation", projects: "Projects", actions: "Actions", links: "Links",
       home: "Home", projectsSec: "Featured projects", experience: "Experience and education", skills: "Skills",
       github: "GitHub activity", contact: "Contact",
-      cv: "Download my resume", copy: "Copy my email address", mail: "Send an email",
+      cvFr: "Download my resume in French", cvEn: "Download my resume in English", copy: "Copy my email address", mail: "Send an email",
       call: "Call", lang: "Passer en français", demo: "Try the BG Remover demo",
       copied: "Email address copied", copyFail: "Couldn't copy, the email is contact@devwithshanny.com",
       hintNav: "navigate", hintOpen: "open", hintClose: "close", label: "Command palette", open: "Open the command palette"
@@ -71,10 +71,8 @@
       ...PROJECTS.map(([id, title, keys]) => ({
         group: t.projects, icon: "project", label: title, keys, run: go(`project-details.html?id=${id}`)
       })),
-      { group: t.actions, icon: "cv", label: t.cv, keys: "cv resume pdf telecharger download", run: () => {
-          const a = document.createElement("a");
-          a.href = "./assets/cv/CV_Shanny_Rahajarasony.pdf"; a.download = ""; document.body.appendChild(a); a.click(); a.remove();
-        } },
+      { group: t.actions, icon: "cv", label: t.cvFr, keys: "cv resume pdf telecharger download francais french", run: () => downloadCv("fr") },
+      { group: t.actions, icon: "cv", label: t.cvEn, keys: "cv resume pdf telecharger download anglais english", run: () => downloadCv("en") },
       { group: t.actions, icon: "copy", label: t.copy, keys: "email mail copier copy", hint: "contact@devwithshanny.com", run: copyEmail },
       { group: t.actions, icon: "mail", label: t.mail, keys: "email mail ecrire write", run: go("mailto:contact@devwithshanny.com") },
       { group: t.actions, icon: "phone", label: t.call, keys: "telephone phone appeler call", hint: "+261 34 63 851 12", run: go("tel:+261346385112") },
@@ -85,6 +83,12 @@
       { group: t.links, icon: "link", label: "GitHub", keys: "github code", hint: "shanny-lala", run: () => window.open("https://github.com/shanny-lala", "_blank", "noopener") },
       { group: t.links, icon: "link", label: "LinkedIn", keys: "linkedin profil", hint: "shanny-rahajarasony", run: () => window.open("https://linkedin.com/in/shanny-rahajarasony", "_blank", "noopener") }
     ];
+  }
+
+  function downloadCv(l) {
+    const a = document.createElement("a");
+    a.href = l === "en" ? "./assets/cv/CV_Shanny_Rahajarasony_EN.pdf" : "./assets/cv/CV_Shanny_Rahajarasony.pdf";
+    a.download = ""; document.body.appendChild(a); a.click(); a.remove();
   }
 
   // ── Notification ────────────────────────────────────────────
