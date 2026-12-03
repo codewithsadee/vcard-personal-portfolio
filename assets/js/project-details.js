@@ -169,6 +169,58 @@
 
   const lang = () => (document.documentElement.lang === "en" ? "en" : "fr");
 
+
+  // ── Référencement de la page projet (titre, description, canonique, langues, données structurées) ──
+  const SITE = "https://devwithshanny.com";
+  function setMeta(sel, attr, value) {
+    let el = document.head.querySelector(sel);
+    if (!el) return;
+    el.setAttribute(attr, value);
+  }
+  function summaryOf(html) {
+    const first = (html.match(/<p>(.*?)<\/p>/s) || [, ""])[1].replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+    if (first.length <= 158) return first;
+    return first.slice(0, 155).replace(/\s+\S*$/, "") + "…";
+  }
+  function applySeo(p) {
+    const l = lang();
+    const base = `${SITE}/project-details.html?id=${id}`;
+    const desc = summaryOf(l === "en" ? p.desc_en : p.desc_fr);
+    const title = `${p.title} — Shanny RAHAJARASONY`;
+    document.title = title;
+    setMeta('meta[name="description"]', "content", desc);
+    setMeta('meta[property="og:title"]', "content", title);
+    setMeta('meta[name="twitter:title"]', "content", title);
+    setMeta('meta[property="og:description"]', "content", desc);
+    const canonical = document.head.querySelector('link[rel="canonical"]');
+    if (canonical) {
+      canonical.dataset.base = base;
+      canonical.href = l === "en" ? `${base}&lang=en` : base;
+      setMeta('meta[property="og:url"]', "content", canonical.href);
+    }
+    if (!document.head.querySelector('link[hreflang]')) {
+      [["fr", base], ["en", `${base}&lang=en`], ["x-default", base]].forEach(([hl, href]) => {
+        const link = document.createElement("link");
+        link.rel = "alternate"; link.hreflang = hl; link.href = href;
+        document.head.appendChild(link);
+      });
+    }
+    let ld = document.getElementById("ld-project");
+    if (!ld) { ld = document.createElement("script"); ld.type = "application/ld+json"; ld.id = "ld-project"; document.head.appendChild(ld); }
+    ld.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      "name": p.title,
+      "description": desc,
+      "url": base,
+      "image": SITE + p.image.replace(/^\./, ""),
+      "inLanguage": l,
+      "author": { "@type": "Person", "name": "Shanny RAHAJARASONY", "url": SITE + "/" },
+      ...(p.github ? { "codeRepository": p.github } : {}),
+      ...(p.site || p.demo ? { "sameAs": p.site || p.demo } : {})
+    });
+  }
+
   let renderedLang = null;
   function render() {
     renderedLang = lang();
@@ -179,10 +231,13 @@
         <h1 class="detail-title">${t.notFound}</h1>
         <p class="detail-lead">${t.notFoundText}</p>`;
       document.title = `${t.notFound} — Shanny RAHAJARASONY`;
+      if (!document.head.querySelector('meta[name="robots"]')) {
+        const m = document.createElement("meta"); m.name = "robots"; m.content = "noindex"; document.head.appendChild(m);
+      }
       return;
     }
 
-    document.title = `${project.title} — Shanny RAHAJARASONY`;
+    applySeo(project);
 
     const priv = PROPRIETARY[id];
     const links = [];
@@ -301,7 +356,8 @@
   // depuis l'accueil trouve déjà l'image de couverture.
   let saved = null;
   try { saved = localStorage.getItem("portfolio_lang"); } catch (e) { /* ignore */ }
-  document.documentElement.lang = (saved || navigator.language || "fr").startsWith("en") ? "en" : "fr";
+  const qLang = new URLSearchParams(location.search).get("lang");
+  document.documentElement.lang = (qLang || saved || navigator.language || "fr").startsWith("en") ? "en" : "fr";
   render();
   // Nouveau rendu après chaque changement de langue (événement envoyé par translations.js)
   document.addEventListener("languagechange", (e) => { if (e.detail !== renderedLang) render(); });

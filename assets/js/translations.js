@@ -293,10 +293,34 @@ const pageMeta = {
   en: { title: "Shanny RAHAJARASONY — Software Engineer, Full-Stack & AI" }
 };
 
+// Langue demandée dans l'adresse (?lang=en) : prioritaire, et indexable par Google
+const urlLang = (() => {
+  const l = new URLSearchParams(location.search).get("lang");
+  return l === "en" || l === "fr" ? l : null;
+})();
+
+// Garde l'adresse, l'URL canonique et les balises de partage en accord avec la langue
+function syncLanguageUrl(lang) {
+  try {
+    const url = new URL(location.href);
+    if (lang === "en") url.searchParams.set("lang", "en"); else url.searchParams.delete("lang");
+    if (url.href !== location.href) history.replaceState(history.state, "", url);
+  } catch (e) { /* adresse locale (file://) : rien à faire */ }
+  const canonical = document.querySelector('link[rel="canonical"][data-base]');
+  if (canonical) {
+    const base = canonical.dataset.base;
+    canonical.href = lang === "en" ? base + (base.includes("?") ? "&" : "?") + "lang=en" : base;
+    const og = document.querySelector('meta[property="og:url"]');
+    if (og) og.setAttribute("content", canonical.href);
+  }
+  const loc = document.querySelector('meta[property="og:locale"]');
+  if (loc) loc.setAttribute("content", lang === "en" ? "en_US" : "fr_FR");
+}
+
 function setLanguage(lang) {
   if (!translations[lang]) lang = "fr";
   document.documentElement.lang = lang;
-  document.title = pageMeta[lang].title;
+  if (document.getElementById("top")) document.title = pageMeta[lang].title; // accueil seulement
 
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const text = translations[lang][el.dataset.i18n];
@@ -310,6 +334,7 @@ function setLanguage(lang) {
     if (text) el.setAttribute("aria-label", text);
   });
 
+  syncLanguageUrl(lang);
   document.dispatchEvent(new CustomEvent("languagechange", { detail: lang }));
 
   document.querySelectorAll(".lang-btn").forEach((btn) => {
@@ -324,7 +349,7 @@ function setLanguage(lang) {
 document.addEventListener("DOMContentLoaded", () => {
   let saved = null;
   try { saved = localStorage.getItem("portfolio_lang"); } catch (e) { /* ignore */ }
-  const preferred = saved || navigator.language || "fr";
+  const preferred = urlLang || saved || navigator.language || "fr";
   setLanguage(preferred.startsWith("en") ? "en" : "fr");
 
   document.querySelectorAll(".lang-btn").forEach((btn) => {

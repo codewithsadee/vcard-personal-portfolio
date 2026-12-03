@@ -8,7 +8,10 @@
   <meta name="description" content="Shanny RAHAJARASONY, ingénieur informatique Full-Stack & IA à Fianarantsoa (Madagascar), diplômé de l'ENI en 2026. Applications web et mobiles (Flutter, React, Node.js, Python), intégration d'IA et déploiement cloud (Docker, Kubernetes). Disponible sur place ou en remote.">
   <meta name="author" content="Shanny RAHAJARASONY">
   <meta name="theme-color" content="#0D1321">
-  <link rel="canonical" href="https://devwithshanny.com/">
+  <link rel="canonical" href="https://devwithshanny.com/" data-base="https://devwithshanny.com/">
+  <link rel="alternate" hreflang="fr" href="https://devwithshanny.com/">
+  <link rel="alternate" hreflang="en" href="https://devwithshanny.com/?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://devwithshanny.com/">
 
   <!-- Open Graph / partage LinkedIn, Facebook, WhatsApp -->
   <meta property="og:type" content="website">
@@ -40,15 +43,32 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Shanny RAHAJARASONY",
-    "jobTitle": "Ingénieur informatique, Full-Stack & IA",
-    "hasCredential": { "@type": "EducationalOccupationalCredential", "credentialCategory": "Diplôme d'ingénieur en informatique", "recognizedBy": { "@type": "CollegeOrUniversity", "name": "École Nationale d'Informatique (ENI) de Fianarantsoa" } },
-    "url": "https://devwithshanny.com",
-    "email": "mailto:contact@devwithshanny.com",
-    "address": { "@type": "PostalAddress", "addressLocality": "Fianarantsoa", "addressCountry": "MG" },
-    "alumniOf": "École Nationale d'Informatique (ENI) de Fianarantsoa",
-    "sameAs": ["https://github.com/shanny-lala", "https://linkedin.com/in/shanny-rahajarasony"]
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://devwithshanny.com/#person",
+        "name": "Shanny RAHAJARASONY",
+        "jobTitle": "Ingénieur informatique, Full-Stack & IA",
+        "url": "https://devwithshanny.com/",
+        "image": "https://devwithshanny.com/assets/images/og-shanny.jpg",
+        "email": "mailto:contact@devwithshanny.com",
+        "telephone": "+261346385112",
+        "address": { "@type": "PostalAddress", "addressLocality": "Fianarantsoa", "addressCountry": "MG" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "École Nationale d'Informatique (ENI) de Fianarantsoa" },
+        "hasCredential": { "@type": "EducationalOccupationalCredential", "credentialCategory": "Diplôme d'ingénieur en informatique", "recognizedBy": { "@type": "CollegeOrUniversity", "name": "École Nationale d'Informatique (ENI) de Fianarantsoa" } },
+        "knowsAbout": ["Flutter", "React", "Node.js", "TypeScript", "Python", "PostgreSQL", "Docker", "Kubernetes", "Intelligence artificielle", "Développement mobile", "Développement full-stack"],
+        "knowsLanguage": ["mg", "fr", "en"],
+        "sameAs": ["https://github.com/shanny-lala", "https://linkedin.com/in/shanny-rahajarasony"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://devwithshanny.com/#website",
+        "url": "https://devwithshanny.com/",
+        "name": "Shanny RAHAJARASONY, portfolio",
+        "inLanguage": ["fr", "en"],
+        "publisher": { "@id": "https://devwithshanny.com/#person" }
+      }
+    ]
   }
   </script>
 </head>
