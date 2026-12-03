@@ -115,6 +115,18 @@
     });
   }
 
+  // ── Lien WhatsApp : message pré-rempli dans la langue du site ──
+  const wa = document.querySelector("[data-whatsapp]");
+  const setWa = () => {
+    if (!wa) return;
+    const msg = document.documentElement.lang === "en"
+      ? "Hello Shanny, I'm reaching out from your portfolio."
+      : "Bonjour Shanny, je vous contacte depuis votre portfolio.";
+    wa.href = "https://wa.me/261336174483?text=" + encodeURIComponent(msg);
+  };
+  setWa();
+  document.addEventListener("languagechange", setWa);
+
   // ── Année courante ────────────────────────────────────────
   const year = document.querySelector("[data-year]");
   if (year) year.textContent = new Date().getFullYear();

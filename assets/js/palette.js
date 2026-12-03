@@ -52,6 +52,7 @@
     mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
     phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/>',
     cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    chat: '<path d="M21 12a8.5 8.5 0 01-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1121 12z"/>',
     theme: '<path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/>',
     lang: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>',
     link: '<path d="M10 14a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1M14 10a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/>',
@@ -81,6 +82,7 @@
       { group: t.actions, icon: "cal", label: t.book60, keys: "appel call rendez-vous meeting entretien interview test heure hour reserver book cal 60", run: () => window.open("https://cal.com/shanny-rahajarasony-dcefkg/rendez-vous-de-1-heure", "_blank", "noopener") },
       { group: t.actions, icon: "copy", label: t.copy, keys: "email mail copier copy", hint: "contact@devwithshanny.com", run: copyEmail },
       { group: t.actions, icon: "mail", label: t.mail, keys: "email mail ecrire write", run: go("mailto:contact@devwithshanny.com") },
+      { group: t.actions, icon: "chat", label: "WhatsApp", keys: "whatsapp message chat ecrire telephone", hint: "+261 33 61 744 83", run: () => window.open(waLink(), "_blank", "noopener") },
       { group: t.actions, icon: "phone", label: t.call, keys: "telephone phone appeler call", hint: "+261 34 63 851 12", run: go("tel:+261346385112") },
       { group: t.actions, icon: "theme", label: (window.portfolioTheme && portfolioTheme.current() === "light") ? t.toDark : t.toLight,
         keys: "theme mode clair sombre light dark nuit jour", run: () => window.portfolioTheme && portfolioTheme.toggle() },
@@ -92,6 +94,10 @@
       { group: t.links, icon: "link", label: "LinkedIn", keys: "linkedin profil", hint: "shanny-rahajarasony", run: () => window.open("https://linkedin.com/in/shanny-rahajarasony", "_blank", "noopener") }
     ];
   }
+
+  const waLink = () => "https://wa.me/261336174483?text=" + encodeURIComponent(lang() === "en"
+    ? "Hello Shanny, I'm reaching out from your portfolio."
+    : "Bonjour Shanny, je vous contacte depuis votre portfolio.");
 
   function downloadCv(l) {
     const a = document.createElement("a");
