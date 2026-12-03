@@ -870,3 +870,25 @@ html.theme-switching::view-transition-new(root) {
   .header-actions { gap: 8px; }
   .theme-toggle, .cmdk-trigger { width: 34px; height: 34px; }
 }
+
+/* ── Réservation d'un appel (Cal.com) ─────────────────────── */
+.booking { margin-top: 40px; }
+.booking h3 { font-size: 1.1rem; margin-bottom: 14px; }
+.booking-options { display: grid; gap: 10px; }
+.booking-card {
+  display: flex; align-items: center; gap: 16px; padding: 14px 16px;
+  border: 1px solid var(--line); border-radius: 14px; background: var(--night);
+  text-decoration: none; color: var(--text); transition: border-color .2s, transform .2s;
+}
+.booking-card:hover { border-color: var(--gold); transform: translateX(3px); }
+.booking-card > svg { margin-left: auto; color: var(--muted); flex-shrink: 0; }
+.booking-card:hover > svg { color: var(--gold-ink); }
+.booking-time {
+  display: grid; place-items: center; width: 52px; height: 52px; border-radius: 12px; flex-shrink: 0;
+  background: var(--gold-soft); color: var(--gold-ink); font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; line-height: 1;
+}
+.booking-time small { font-size: 0.65rem; font-weight: 600; margin-top: -6px; }
+.booking-text strong { display: block; font-weight: 600; }
+.booking-text small { display: block; color: var(--muted); font-size: 0.85rem; }
+.booking-note { color: var(--faint); font-size: 0.8rem; margin-top: 10px; }
+@media (prefers-reduced-motion: reduce) { .booking-card:hover { transform: none; } }

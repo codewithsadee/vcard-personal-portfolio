@@ -14,7 +14,7 @@
       home: "Accueil", projectsSec: "Projets phares", experience: "Parcours et formation", skills: "Compétences",
       github: "Activité GitHub", contact: "Contact",
       cvFr: "Télécharger mon CV en français", cvEn: "Télécharger mon CV en anglais", copy: "Copier mon adresse email", mail: "Écrire un email",
-      call: "Appeler", toLight: "Passer en mode clair", toDark: "Passer en mode sombre", lang: "Switch to English", demo: "Essayer la démo BG Remover",
+      call: "Appeler", book15: "Réserver un appel de 15 min", book30: "Réserver un entretien de 30 min", toLight: "Passer en mode clair", toDark: "Passer en mode sombre", lang: "Switch to English", demo: "Essayer la démo BG Remover",
       copied: "Adresse email copiée", copyFail: "Copie impossible, l'email est contact@devwithshanny.com",
       hintNav: "naviguer", hintOpen: "ouvrir", hintClose: "fermer", label: "Palette de commandes", open: "Ouvrir la palette de commandes"
     },
@@ -25,7 +25,7 @@
       home: "Home", projectsSec: "Featured projects", experience: "Experience and education", skills: "Skills",
       github: "GitHub activity", contact: "Contact",
       cvFr: "Download my resume in French", cvEn: "Download my resume in English", copy: "Copy my email address", mail: "Send an email",
-      call: "Call", toLight: "Switch to light mode", toDark: "Switch to dark mode", lang: "Passer en français", demo: "Try the BG Remover demo",
+      call: "Call", book15: "Book a 15-min call", book30: "Book a 30-min interview", toLight: "Switch to light mode", toDark: "Switch to dark mode", lang: "Passer en français", demo: "Try the BG Remover demo",
       copied: "Email address copied", copyFail: "Couldn't copy, the email is contact@devwithshanny.com",
       hintNav: "navigate", hintOpen: "open", hintClose: "close", label: "Command palette", open: "Open the command palette"
     }
@@ -51,6 +51,7 @@
     copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3"/>',
     mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
     phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/>',
+    cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
     theme: '<path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/>',
     lang: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>',
     link: '<path d="M10 14a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1M14 10a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/>',
@@ -74,6 +75,8 @@
       })),
       { group: t.actions, icon: "cv", label: t.cvFr, keys: "cv resume pdf telecharger download francais french", run: () => downloadCv("fr") },
       { group: t.actions, icon: "cv", label: t.cvEn, keys: "cv resume pdf telecharger download anglais english", run: () => downloadCv("en") },
+      { group: t.actions, icon: "cal", label: t.book15, keys: "appel call rendez-vous meeting reserver book calendly cal 15", run: () => window.open("https://cal.com/shanny-rahajarasony-dcefkg/15min", "_blank", "noopener") },
+      { group: t.actions, icon: "cal", label: t.book30, keys: "appel call rendez-vous meeting entretien interview reserver book cal 30", run: () => window.open("https://cal.com/shanny-rahajarasony-dcefkg/30min", "_blank", "noopener") },
       { group: t.actions, icon: "copy", label: t.copy, keys: "email mail copier copy", hint: "contact@devwithshanny.com", run: copyEmail },
       { group: t.actions, icon: "mail", label: t.mail, keys: "email mail ecrire write", run: go("mailto:contact@devwithshanny.com") },
       { group: t.actions, icon: "phone", label: t.call, keys: "telephone phone appeler call", hint: "+261 34 63 851 12", run: go("tel:+261346385112") },
