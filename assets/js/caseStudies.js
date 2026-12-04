@@ -90,7 +90,7 @@ const caseStudies = {
       problem: "Un opérateur télécom perd des clients sans savoir lesquels risquent de partir.",
       solution: "Un workflow KNIME complet : nettoyage et normalisation des données de 7 043 clients, Decision Tree et Random Forest pour prédire, K-Means pour segmenter, puis export Excel des résultats.",
       role: "Projet réalisé seul, dans le cadre du module Systèmes d'information décisionnels à l'ENI.",
-      result: "Un Random Forest à 85 % de précision (AUC 0,86), et trois profils de clients pour cibler les actions de fidélisation."
+      result: "Un Random Forest à 85 % d'exactitude (AUC 0,86), et trois profils de clients pour cibler les actions de fidélisation."
     },
     en: {
       problem: "A telecom operator is losing customers without knowing which ones are likely to leave.",

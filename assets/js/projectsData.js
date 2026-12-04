@@ -343,7 +343,7 @@ const projectsData = {
 <div class="stats-grid">
   <div class="stat-card"><span class="stat-number">ISNet</span><span class="stat-label">Modèle IA</span></div>
   <div class="stat-card"><span class="stat-number">Flask</span><span class="stat-label">Backend API</span></div>
-  <div class="stat-card"><span class="stat-number">3</span><span class="stat-label">Formats (PNG/JPG/SVG)</span></div>
+  <div class="stat-card"><span class="stat-number">3</span><span class="stat-label">Formats d'export (PNG/JPG/SVG)</span></div>
   <div class="stat-card"><span class="stat-number">Docker</span><span class="stat-label">Conteneurisation</span></div>
 </div>`,
     desc_en: `<h3>1. Application Overview</h3>
@@ -378,7 +378,7 @@ const projectsData = {
 <div class="stats-grid">
   <div class="stat-card"><span class="stat-number">ISNet</span><span class="stat-label">AI Model</span></div>
   <div class="stat-card"><span class="stat-number">Flask</span><span class="stat-label">API Backend</span></div>
-  <div class="stat-card"><span class="stat-number">3</span><span class="stat-label">Formats (PNG/JPG/SVG)</span></div>
+  <div class="stat-card"><span class="stat-number">3</span><span class="stat-label">Export formats (PNG/JPG/SVG)</span></div>
   <div class="stat-card"><span class="stat-number">Docker</span><span class="stat-label">Containerization</span></div>
 </div>`
   },
@@ -595,7 +595,7 @@ const projectsData = {
 <h3>3. Résultats et Algorithmes</h3>
 <ul>
   <li><strong>Decision Tree</strong> : Classification supervisée avec visualisation de l'arbre (branches, noeuds, feuilles)</li>
-  <li><strong>Random Forest</strong> : Meilleure précision — surpasse le Decision Tree sur la courbe ROC</li>
+  <li><strong>Random Forest</strong> : Meilleure exactitude (85 %, AUC 0,86) — surpasse le Decision Tree sur la courbe ROC</li>
   <li><strong>K-Means (k=3)</strong> : Segmentation en 3 profils de risque (clients fidèles, risque moyen, churners potentiels)</li>
   <li><strong>Évaluation</strong> : Matrice de confusion, Courbe ROC, Coefficient de Silhouette</li>
 </ul>
@@ -604,7 +604,7 @@ const projectsData = {
 <div class="stats-grid">
   <div class="stat-card"><span class="stat-number">7 043</span><span class="stat-label">Clients analysés</span></div>
   <div class="stat-card"><span class="stat-number">21</span><span class="stat-label">Variables</span></div>
-  <div class="stat-card"><span class="stat-number">85%</span><span class="stat-label">Accuracy (Random Forest)</span></div>
+  <div class="stat-card"><span class="stat-number">85%</span><span class="stat-label">Exactitude (Random Forest)</span></div>
   <div class="stat-card"><span class="stat-number">3</span><span class="stat-label">Clusters K-Means</span></div>
 </div>`,
     desc_en: `<h3>1. Overview</h3>
@@ -628,7 +628,7 @@ const projectsData = {
 <h3>3. Results and Algorithms</h3>
 <ul>
   <li><strong>Decision Tree</strong>: Supervised classification with visual tree rendering (branches, nodes, leaves)</li>
-  <li><strong>Random Forest</strong>: Best accuracy — outperforms Decision Tree on the ROC curve</li>
+  <li><strong>Random Forest</strong>: Best accuracy (85%, AUC 0.86) — outperforms Decision Tree on the ROC curve</li>
   <li><strong>K-Means (k=3)</strong>: Segmentation into 3 risk profiles (loyal customers, medium risk, potential churners)</li>
   <li><strong>Evaluation</strong>: Confusion Matrix, ROC Curve, Silhouette Coefficient</li>
 </ul>

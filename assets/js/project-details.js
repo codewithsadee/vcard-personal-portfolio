@@ -87,14 +87,17 @@
       if (prev && /^H[34]$/.test(prev.tagName) && STATS_RE.test(prev.textContent)) prev.remove();
       stats.setAttribute("aria-label", t.figures);
       stats.querySelectorAll(".stat-number").forEach((el) => {
-        const m = el.textContent.trim().match(/^(\d[\d\s  ]*)([.,]\d+)?\s*(%?)$/);
+        const m = el.textContent.trim().match(/^(\d[\d\s\u00a0\u202f.,]*?)\s*(%?)$/);
         if (!m) return;
-        const intPart = m[1].replace(/[\s  ]/g, "");
-        const dec = m[2] ? m[2].slice(1) : "";
-        el.dataset.count = intPart + (dec ? "." + dec : "");
+        // « 7 043 » ou « 7,043 » : séparateur de milliers ; « 12.4 » ou « 10,85 » : décimales
+        const grouped = /^\d{1,3}([\s\u00a0\u202f,]\d{3})+$/.test(m[1]);
+        const num = grouped ? m[1].replace(/[^\d]/g, "") : m[1].replace(",", ".");
+        if (!/^\d+(\.\d+)?$/.test(num)) return;
+        const dec = num.includes(".") ? num.split(".")[1] : "";
+        el.dataset.count = num;
         el.dataset.decimals = dec.length;
-        el.dataset.grouping = /[\s  ]/.test(m[1]) ? "1" : "";
-        el.dataset.suffix = m[3] ? " %" : "";
+        el.dataset.grouping = grouped ? "1" : "";
+        el.dataset.suffix = m[2] ? "%" : "";
       });
       (caseEl || prose).insertAdjacentElement(caseEl ? "afterend" : "beforebegin", stats);
     }

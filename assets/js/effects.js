@@ -90,7 +90,9 @@
     const dec = +(el.dataset.decimals || 0);
     const lang = document.documentElement.lang === "en" ? "en-US" : "fr-FR";
     let txt = n.toLocaleString(lang, { minimumFractionDigits: dec, maximumFractionDigits: dec, useGrouping: !!el.dataset.grouping || n >= 10000 });
-    el.innerHTML = txt + (el.dataset.suffix || "");
+    // « 85 % » en français, « 85% » en anglais
+    const suf = el.dataset.suffix || "";
+    el.innerHTML = txt + (suf.trim() === "%" ? (lang === "en-US" ? "%" : "\u00a0%") : suf);
   };
   const counterObserver = !reduceMotion && "IntersectionObserver" in window
     ? new IntersectionObserver((entries) => {
@@ -102,17 +104,21 @@
           const tick = (now) => {
             const p = Math.min((now - t0) / dur, 1);
             fmtNumber(el, Math.round(target * (1 - Math.pow(1 - p, 3)) * f) / f);
-            if (p < 1) requestAnimationFrame(tick);
+            if (p < 1) requestAnimationFrame(tick); else el.dataset.countDone = "1";
           };
           requestAnimationFrame(tick);
         });
       }, { threshold: 0.6 })
     : null;
+  // Changement de langue : les compteurs déjà affichés reprennent le format de la langue
+  document.addEventListener("languagechange", () => {
+    document.querySelectorAll("[data-count-done]").forEach((el) => fmtNumber(el, +el.dataset.count));
+  });
   function setupCounters(root = document) {
     root.querySelectorAll("[data-count]").forEach((el) => {
       if (el.dataset.countReady) return;
       el.dataset.countReady = "1";
-      if (!counterObserver) return;
+      if (!counterObserver) { fmtNumber(el, +el.dataset.count); el.dataset.countDone = "1"; return; }
       fmtNumber(el, 0);
       counterObserver.observe(el);
     });
