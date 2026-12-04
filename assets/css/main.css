@@ -35,10 +35,12 @@
   --fs-base: 1.0625rem;
   --fs-md: 1.25rem;
   --fs-lg: 1.6rem;
-  --fs-xl: 2.25rem;
-  --fs-hero: clamp(2.3rem, 5.2vw, 4.1rem);
+  --fs-xl: clamp(2.25rem, 2.4vw, 3rem);
+  --fs-hero: clamp(2.3rem, 4.6vw, 5.2rem);
 
-  --wrap: 1120px;
+  /* largeur : le contenu occupe l'écran, avec une marge qui s'adapte */
+  --wrap: 1760px;
+  --gutter: clamp(20px, 4.5vw, 96px);
   --radius-lg: 18px;
   --radius-sm: 8px;
   --header-h: 68px;
@@ -65,7 +67,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.15; margin: 0;
 p { margin: 0; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
 
-.wrap { width: min(100% - 40px, var(--wrap)); margin-inline: auto; }
+.wrap { width: min(100% - 2 * var(--gutter), var(--wrap)); margin-inline: auto; }
 .muted { color: var(--muted); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -126,7 +128,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* ── Accueil ─────────────────────────────────────────────── */
 .hero { padding: clamp(48px, 9vh, 110px) 0 clamp(64px, 10vh, 120px); }
-.hero-grid { display: grid; grid-template-columns: 1fr minmax(260px, 360px); gap: clamp(32px, 6vw, 88px); align-items: center; }
+.hero-grid { display: grid; grid-template-columns: 1fr minmax(260px, clamp(360px, 26vw, 460px)); gap: clamp(32px, 6vw, 88px); align-items: center; }
 
 .hero-role { color: var(--gold-ink); font-weight: 500; margin-bottom: 20px; }
 .hero-title {
@@ -203,7 +205,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .feature-links a.link-strong { color: var(--gold-ink); border-color: var(--gold-ink); }
 
 /* ── Autres projets ─────────────────────────────────────── */
-.project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+.project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 20px; }
 .card a { display: flex; flex-direction: column; height: 100%; padding: 14px 14px 20px; border-radius: var(--radius-lg); background: var(--panel); border: 1px solid var(--line); text-decoration: none; transition: border-color .2s; }
 .card a:hover { border-color: var(--line-strong); }
 .card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 10px; margin-bottom: 18px; }
@@ -561,8 +563,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 
 /* ── « Le projet en détail » : sommaire, cartes, étapes, technologies ── */
-.detail-body { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: clamp(32px, 5vw, 72px); align-items: start; }
-.detail-body .prose { max-width: 760px; }
+.detail-body { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: clamp(32px, 5vw, 72px); align-items: start; }
+/* Le texte garde une ligne lisible ; cartes, étapes et tableaux prennent toute la largeur */
+.detail-body .prose { max-width: none; }
+.detail-body .prose > :is(p, h3, ul:not(.info-grid):not(.tags), ol:not(.flow), blockquote) { max-width: 72ch; }
 .prose h3 { scroll-margin-top: calc(var(--header-h) + 24px); }
 
 .toc { position: sticky; top: calc(var(--header-h) + 28px); border-left: 1px solid var(--line); padding-left: 20px; }
@@ -586,7 +590,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .stat-number { font-variant-numeric: tabular-nums; }
 
 /* Cartes d'information */
-.prose .info-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin: 16px 0 28px; }
+.prose .info-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(240px, calc((100% - 28px) / 3)), 1fr)); gap: 14px; margin: 16px 0 28px; }
 .prose .info-grid > li.info-card { padding: 18px 20px; }
 .prose .info-grid > li::before { display: none; }
 .info-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; transition: border-color .2s; }

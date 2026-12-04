@@ -309,7 +309,7 @@
         ${priv ? `<p class="proprietary">${priv[lang()]}</p>` : ""}
       </header>
       ${caseHtml}
-      <figure class="detail-cover"><img ${imgAttrs(project.image, "(max-width: 1160px) calc(100vw - 40px), 1120px")} alt="" fetchpriority="high"></figure>
+      <figure class="detail-cover"><img ${imgAttrs(project.image, "92vw")} alt="" fetchpriority="high"></figure>
       ${cs ? `<h2 class="details-title">${t.details}</h2>` : ""}
       <div class="detail-body">
         <div class="prose">${lang() === "en" ? project.desc_en : project.desc_fr}</div>
