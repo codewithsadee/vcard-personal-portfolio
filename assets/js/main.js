@@ -54,7 +54,8 @@
   if (form && btn) {
     const emailRe = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
     const isGibberish = (str) => {
-      const letters = str.replace(/[^a-zA-Z]/g, "");
+      // accents retirés (« ô » → « o ») pour que les noms accentués ne soient pas refusés
+      const letters = str.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-zA-Z]/g, "");
       return letters.length > 4 && /^[^aeiouy]+$/i.test(letters);
     };
     const check = () => {

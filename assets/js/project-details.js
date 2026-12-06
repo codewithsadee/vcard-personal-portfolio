@@ -2,7 +2,9 @@
 (() => {
   const root = document.querySelector("[data-project]");
   const id = new URLSearchParams(location.search).get("id");
-  const project = typeof projectsData !== "undefined" ? projectsData[id] : null;
+  // hasOwnProperty : « ?id=constructor » ou « ?id=toString » ne doivent pas trouver un faux projet
+  const project = typeof projectsData !== "undefined" && id && Object.prototype.hasOwnProperty.call(projectsData, id)
+    ? projectsData[id] : null;
 
   const ui = {
     fr: { back: "Tous les projets", code: "Code source", site: "Site de présentation", presentation: "Présentation sur GitHub", demo: "Démo en ligne", video: "Vidéo", report: "Rapport complet (PDF)",
@@ -362,6 +364,13 @@
     if (e.key === "Escape") closeLb();
     if (e.key === "ArrowLeft") show(current - 1);
     if (e.key === "ArrowRight") show(current + 1);
+    // Tab : le focus reste dans la visionneuse (fermer, précédent, suivant)
+    if (e.key === "Tab") {
+      const btns = [...lb.querySelectorAll("button")];
+      const i = btns.indexOf(document.activeElement);
+      e.preventDefault();
+      btns[(i + (e.shiftKey ? -1 : 1) + btns.length) % btns.length].focus();
+    }
   });
 
   // Rendu initial (après le choix de langue) puis à chaque changement de langue
