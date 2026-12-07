@@ -1,7 +1,21 @@
 // Page de détail d'un projet : lit ?id=... et affiche les données de projectsData.js
 (() => {
+  // Avec <base href="/">, un lien « #section » viserait l'accueil : on fait défiler la page
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
+    const target = document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1)));
+    if (!target) return;
+    e.preventDefault();
+    target.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    history.replaceState(null, "", location.pathname + location.search + "#" + target.id);
+    if (a.classList.contains("skip-link")) { target.setAttribute("tabindex", "-1"); target.focus(); }
+  });
+
   const root = document.querySelector("[data-project]");
-  const id = new URLSearchParams(location.search).get("id");
+  // Adresse propre /projets/<id>, ou ancienne forme project-details.html?id=<id>
+  const id = (location.pathname.match(/\/projets\/([a-z0-9-]+)\/?$/) || [])[1]
+    || new URLSearchParams(location.search).get("id");
   // hasOwnProperty : « ?id=constructor » ou « ?id=toString » ne doivent pas trouver un faux projet
   const project = typeof projectsData !== "undefined" && id && Object.prototype.hasOwnProperty.call(projectsData, id)
     ? projectsData[id] : null;
@@ -209,7 +223,7 @@
   }
   function applySeo(p) {
     const l = lang();
-    const base = `${SITE}/project-details.html?id=${id}`;
+    const base = `${SITE}/projets/${id}`;
     const desc = summaryOf(l === "en" ? p.desc_en : p.desc_fr);
     const title = `${p.title} — Shanny RAHAJARASONY`;
     document.title = title;
@@ -220,11 +234,11 @@
     const canonical = document.head.querySelector('link[rel="canonical"]');
     if (canonical) {
       canonical.dataset.base = base;
-      canonical.href = l === "en" ? `${base}&lang=en` : base;
+      canonical.href = l === "en" ? `${base}?lang=en` : base;
       setMeta('meta[property="og:url"]', "content", canonical.href);
     }
     if (!document.head.querySelector('link[hreflang]')) {
-      [["fr", base], ["en", `${base}&lang=en`], ["x-default", base]].forEach(([hl, href]) => {
+      [["fr", base], ["en", `${base}?lang=en`], ["x-default", base]].forEach(([hl, href]) => {
         const link = document.createElement("link");
         link.rel = "alternate"; link.hreflang = hl; link.href = href;
         document.head.appendChild(link);
@@ -303,7 +317,7 @@
       const nextId = ORDER[(pos + 1) % ORDER.length];
       const link = (pid, label, cls) => {
         const p = projectsData[pid];
-        return `<a class="pn-link ${cls}" href="project-details.html?id=${pid}" rel="${cls === "pn-prev" ? "prev" : "next"}">
+        return `<a class="pn-link ${cls}" href="projets/${pid}" rel="${cls === "pn-prev" ? "prev" : "next"}">
             <img ${imgAttrs(p.image, "132px")} alt="" loading="lazy">
             <span class="pn-text"><span class="pn-label">${label}</span><span class="pn-title">${p.title}</span></span>
           </a>`;

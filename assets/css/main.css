@@ -170,6 +170,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 
 .hero-photo { margin: 0; position: relative; }
+
+/* Sur téléphone, la présentation s'arrête à l'essentiel : la pile technique est dans « Compétences » */
+@media (max-width: 600px) { .lead-stack { display: none; } }
 .hero-photo img {
   width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 20%;
   border-radius: var(--radius-lg);
@@ -839,4 +842,17 @@ html.theme-switching::view-transition-new(root) { animation-duration: .18s; anim
   .booking-options { grid-template-columns: 1fr 1fr; }
   .booking-card { align-items: flex-start; }
   .booking-card > svg { display: none; }
+}
+
+/* ── Cibles tactiles : au moins 44 px sous le doigt ──────────── */
+@media (pointer: coarse), (max-width: 700px) {
+  .hero-links a, .feature-links a, .contact-list a, .inline-link, .back-link,
+  .site-footer a, .brand, .feature h3 a, .card a h4 { position: relative; }
+  .hero-links a::after, .feature-links a::after, .contact-list a::after, .inline-link::after,
+  .back-link::after, .site-footer a::after, .brand::after {
+    content: ""; position: absolute; inset: -12px -6px;
+  }
+  .hero-links { gap: 12px 24px; }
+  .feature-links { gap: 16px 24px; }
+  .lang-btn { padding: 10px 12px; }
 }

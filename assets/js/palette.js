@@ -72,7 +72,7 @@
       { group: t.nav, icon: "nav", label: t.github, keys: "github code depots repositories", run: go(home("#github")) },
       { group: t.nav, icon: "nav", label: t.contact, keys: "contact formulaire message", run: go(home("#contact")) },
       ...PROJECTS.map(([id, title, keys]) => ({
-        group: t.projects, icon: "project", label: title, keys, run: go(`project-details.html?id=${id}`)
+        group: t.projects, icon: "project", label: title, keys, run: go(`projets/${id}`)
       })),
       { group: t.actions, icon: "cv", label: t.cvFr, keys: "cv resume pdf telecharger download francais french", run: () => downloadCv("fr") },
       { group: t.actions, icon: "cv", label: t.cvEn, keys: "cv resume pdf telecharger download anglais english", run: () => downloadCv("en") },

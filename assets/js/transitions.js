@@ -3,11 +3,12 @@
 // de détail pendant que la page glisse ; au retour, il reprend sa place.
 // Navigateurs sans prise en charge : navigation normale, rien ne casse.
 (() => {
-  const isDetail = (url) => url && new URL(url, location.href).pathname.endsWith("project-details.html");
-  const idOf = (url) => new URL(url, location.href).searchParams.get("id");
+  const pathOf = (url) => new URL(url, location.href).pathname;
+  const isDetail = (url) => url && (/\/projets\/[a-z0-9-]+\/?$/.test(pathOf(url)) || pathOf(url).endsWith("project-details.html"));
+  const idOf = (url) => (pathOf(url).match(/\/projets\/([a-z0-9-]+)/) || [])[1] || new URL(url, location.href).searchParams.get("id");
 
   // Éléments d'un projet dans la page d'accueil ou dans « précédent / suivant »
-  const linkSel = (id) => `a[href="project-details.html?id=${id}"]`;
+  const linkSel = (id) => `a[href="projets/${id}"]`;
   const titleFor = (id) => {
     const link = [...document.querySelectorAll(linkSel(id))];
     for (const a of link) {
