@@ -222,11 +222,41 @@
       btn.classList.add("is-loading");
       label.textContent = t("form_sending");
       try {
-        const res = await fetch(form.action, {
-          method: "POST",
-          body: new FormData(form),
-          headers: { Accept: "application/json" }
-        });
+        // 1) Fonction du site : vérifie, transmet et envoie l'accusé de réception
+        // 2) Si elle est indisponible, envoi direct à Formspree (sans accusé)
+        let res = null;
+        if (location.protocol.startsWith("http")) {
+          const payload = Object.fromEntries(new FormData(form));
+          payload.lang = document.documentElement.lang === "en" ? "en" : "fr";
+          res = await fetch("/api/contact", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify(payload)
+          }).catch(() => null);
+          if (res && res.status === 422) {
+            // refus du serveur sur un champ : on l'indique sous le champ concerné
+            const info = await res.json().catch(() => ({}));
+            const field = form.elements[info.field];
+            const hint = form.querySelector(`[data-hint="${info.field}"]`);
+            if (field && hint && info.error) {
+              if (info.error === "form_hint_domain") domainState[emailDomain()] = "bad";
+              hint.textContent = t(info.error).replace("{domain}", emailDomain());
+              hint.hidden = false;
+              field.setAttribute("aria-invalid", "true");
+              field.focus();
+            }
+            btn.disabled = false;
+            return;
+          }
+          if (res && (res.status === 404 || res.status === 405)) res = null; // fonction absente
+        }
+        if (!res) {
+          res = await fetch(form.action, {
+            method: "POST",
+            body: new FormData(form),
+            headers: { Accept: "application/json" }
+          });
+        }
         if (!res.ok) {
           // le serveur a répondu mais refusé le message (configuration, anti-spam…)
           const err = new Error(`HTTP ${res.status}`);

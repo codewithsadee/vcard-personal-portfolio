@@ -3,7 +3,7 @@
 // Exécuté par Cloudflare (Pages Functions) : la requête DNS part du réseau
 // de Cloudflare, donc elle est rapide quelle que soit la connexion du visiteur.
 
-const DOMAIN_RE = /^(?=.{3,253}$)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/;
+export const DOMAIN_RE = /^(?=.{3,253}$)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/;
 
 async function ask(name, type) {
   const res = await fetch(`https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(name)}&type=${type}`, {
@@ -13,7 +13,7 @@ async function ask(name, type) {
   return res.json();
 }
 
-async function check(domain) {
+export async function check(domain) {
   const mx = await ask(domain, "MX");
   if (mx.Status === 3) return "bad";                                   // le domaine n'existe pas
   if (mx.Status !== 0) return "unknown";                               // erreur DNS : on ne conclut pas
