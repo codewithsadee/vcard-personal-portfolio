@@ -513,15 +513,18 @@
           <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <label>
             <span data-i18n="form_name_label">Nom complet</span>
-            <input type="text" name="fullname" required autocomplete="name" data-form-input>
+            <input type="text" name="fullname" aria-describedby="hint-fullname" required autocomplete="name" data-form-input>
+            <small class="form-hint" id="hint-fullname" data-hint="fullname" aria-live="polite" hidden></small>
           </label>
           <label>
             <span data-i18n="form_email_label">Adresse email</span>
-            <input type="email" name="email" required autocomplete="email" data-form-input>
+            <input type="email" name="email" aria-describedby="hint-email" required autocomplete="email" data-form-input>
+            <small class="form-hint" id="hint-email" data-hint="email" aria-live="polite" hidden></small>
           </label>
           <label>
             <span data-i18n="form_message_label">Votre message</span>
-            <textarea name="message" rows="5" required data-form-input></textarea>
+            <textarea name="message" rows="5" aria-describedby="hint-message" required data-form-input></textarea>
+            <small class="form-hint" id="hint-message" data-hint="message" aria-live="polite" hidden></small>
           </label>
           <p class="form-error" data-form-error role="alert" hidden></p>
           <button class="btn btn-primary" type="submit" disabled data-magnetic data-form-btn>

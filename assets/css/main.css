@@ -273,6 +273,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .form input:focus, .form textarea:focus { outline: none; border-color: var(--gold-ink); box-shadow: 0 0 0 3px var(--gold-soft); }
 .form .btn { justify-self: start; }
 .hp { position: absolute; left: -9999px; }
+.form-hint { color: var(--error); font-size: 0.8125rem; font-weight: 400; line-height: 1.4; }
+.form-hint[hidden] { display: none; }
+.form [aria-invalid="true"] { border-color: var(--error); }
+.hint-fix { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: var(--gold-ink); text-decoration: underline; cursor: pointer; }
 
 /* ── Pied de page ───────────────────────────────────────── */
 .site-footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: var(--fs-sm); }

@@ -52,38 +52,110 @@
   const form = document.querySelector("[data-form]");
   const btn = document.querySelector("[data-form-btn]");
   if (form && btn) {
+    const t = (key) => {
+      const lang = document.documentElement.lang === "en" ? "en" : "fr";
+      return (typeof translations !== "undefined" && translations[lang][key]) || "";
+    };
     const emailRe = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    const strip = (str) => str.normalize("NFD").replace(/[̀-ͯ]/g, "");
     const isGibberish = (str) => {
       // accents retirés (« ô » → « o ») pour que les noms accentués ne soient pas refusés
-      const letters = str.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-zA-Z]/g, "");
+      const letters = strip(str).replace(/[^a-zA-Z]/g, "");
       return letters.length > 4 && /^[^aeiouy]+$/i.test(letters);
     };
-    const check = () => {
-      const { fullname, email, message } = form.elements;
-      email.setCustomValidity(email.value && (!emailRe.test(email.value) || isGibberish(email.value.split("@")[0])) ? "invalid" : "");
-      fullname.setCustomValidity(fullname.value && isGibberish(fullname.value) ? "invalid" : "");
-      message.setCustomValidity(message.value && isGibberish(message.value) ? "invalid" : "");
-      btn.disabled = !form.checkValidity();
+    // Mots de remplissage typiques d'un essai : « test », « demo », « asdf »…
+    const PLACEHOLDER = /^(test|tests|testing|tester|teste|essai|essais|demo|fake|faux|sample|example|exemple|asdf|qwerty|azerty|abc|abcd|aaa+|xxx+|zzz+|foo|bar|foobar|toto|tata|titi|null|none|nobody|anonymous|anonyme|user|email|mail|noreply|no-reply|name|nom|hello|hi|salut|bonjour)\d*$/i;
+    const allPlaceholder = (str) => {
+      const words = strip(str).toLowerCase().split(/[^a-z0-9-]+/).filter(Boolean);
+      return words.length > 0 && words.every((w) => PLACEHOLDER.test(w) || /^(.)\1*$/.test(w));
     };
-    form.querySelectorAll("[data-form-input]").forEach((el) => el.addEventListener("input", check));
+    // Domaines d'essai et adresses jetables
+    const BLOCKED_DOMAINS = new Set(["example.com", "example.org", "example.net", "exemple.com", "exemple.fr", "test.com", "test.fr", "test.org", "domain.com", "domaine.com",
+      "mailinator.com", "yopmail.com", "yopmail.fr", "yopmail.net", "guerrillamail.com", "guerrillamail.info", "sharklasers.com", "10minutemail.com", "temp-mail.org",
+      "tempmail.com", "tempmail.net", "trashmail.com", "getnada.com", "maildrop.cc", "dispostable.com", "fakeinbox.com", "throwawaymail.com", "mohmal.com",
+      "emailondeck.com", "mailnesia.com", "mintemail.com", "tempr.email", "discard.email", "mailpoof.com", "moakt.com", "emailfake.com", "burnermail.io",
+      "inboxkitten.com", "mytemp.email", "tempinbox.com", "spamgourmet.com"]);
+    // Fautes de frappe fréquentes → domaine proposé
+    const TYPOS = { "gmial.com": "gmail.com", "gmai.com": "gmail.com", "gamil.com": "gmail.com", "gnail.com": "gmail.com", "gmal.com": "gmail.com",
+      "gmaill.com": "gmail.com", "gmail.co": "gmail.com", "gmail.cm": "gmail.com", "gmail.con": "gmail.com", "gmail.fr": "gmail.com",
+      "hotmial.com": "hotmail.com", "hotmal.com": "hotmail.com", "hotmail.co": "hotmail.com", "hotmail.con": "hotmail.com",
+      "yaho.com": "yahoo.com", "yahooo.com": "yahoo.com", "yahoo.con": "yahoo.com", "outlok.com": "outlook.com", "outllok.com": "outlook.com", "outlook.con": "outlook.com" };
+
+    // Renvoie la clé de traduction de l'erreur, ou "" si le champ est valide
+    const rules = {
+      fullname: (v) => {
+        v = v.trim();
+        if (!v) return "form_hint_required";
+        if (strip(v).replace(/[^a-zA-Z]/g, "").length < 2 || isGibberish(v) || allPlaceholder(v)) return "form_hint_name";
+        return "";
+      },
+      email: (v) => {
+        v = v.trim().toLowerCase();
+        if (!v) return "form_hint_required";
+        if (!emailRe.test(v)) return "form_hint_email";
+        const [local, domain] = v.split("@");
+        if (TYPOS[domain]) return "form_hint_typo";
+        if (BLOCKED_DOMAINS.has(domain) || /\.(test|example|invalid|localhost)$/.test(domain)) return "form_hint_email_test";
+        if (allPlaceholder(local.replace(/[._+]/g, " ")) || isGibberish(local)) return "form_hint_email_test";
+        // Gmail n'accepte pas d'identifiant de moins de 6 caractères (hors points)
+        if ((domain === "gmail.com" || domain === "googlemail.com") && local.split("+")[0].replace(/\./g, "").length < 6) return "form_hint_gmail";
+        return "";
+      },
+      message: (v) => {
+        v = v.trim();
+        if (!v) return "form_hint_required";
+        if (v.length < 15 || v.split(/\s+/).length < 3 || allPlaceholder(v) || isGibberish(v)) return "form_hint_message";
+        return "";
+      }
+    };
+    const touched = new Set();
+    const check = (showAll = false) => {
+      let ok = true;
+      for (const name of Object.keys(rules)) {
+        const field = form.elements[name];
+        const key = rules[name](field.value);
+        if (key) ok = false;
+        field.setCustomValidity(key ? "invalid" : "");
+        const hint = form.querySelector(`[data-hint="${name}"]`);
+        const show = key && (showAll || touched.has(name));
+        field.setAttribute("aria-invalid", show ? "true" : "false");
+        if (!hint) continue;
+        if (!show) { hint.hidden = true; hint.textContent = ""; continue; }
+        if (key === "form_hint_typo") {
+          const [local, domain] = field.value.trim().toLowerCase().split("@");
+          const fixed = `${local}@${TYPOS[domain]}`;
+          hint.innerHTML = `${t("form_hint_typo")} <button type="button" class="hint-fix">${fixed}</button>`;
+          hint.querySelector("button").addEventListener("click", () => { field.value = fixed; check(); field.focus(); });
+        } else {
+          hint.textContent = t(key);
+        }
+        hint.hidden = false;
+      }
+      btn.disabled = !ok;
+      return ok;
+    };
+    form.querySelectorAll("[data-form-input]").forEach((el) => {
+      el.addEventListener("input", () => check());
+      el.addEventListener("blur", () => { if (el.value.trim()) touched.add(el.name); check(); });
+    });
+    document.addEventListener("languagechange", () => check());
 
     // Envoi sans quitter la page
     const errorBox = form.querySelector("[data-form-error]");
     const label = form.querySelector("[data-form-label]");
     const success = document.querySelector("[data-form-success]");
-    const t = (key) => {
-      const lang = document.documentElement.lang === "en" ? "en" : "fr";
-      return (typeof translations !== "undefined" && translations[lang][key]) || "";
-    };
-    const showError = () => {
-      errorBox.innerHTML = `${t("form_error")} <a href="mailto:contact@devwithshanny.com">contact@devwithshanny.com</a>`;
+    const showError = (kind = "network") => {
+      errorBox.innerHTML = `${t(kind === "refused" ? "form_error_refused" : "form_error")} <a href="mailto:contact@devwithshanny.com">contact@devwithshanny.com</a>`;
       errorBox.hidden = false;
     };
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      check();
-      if (!form.checkValidity()) return;
+      Object.keys(rules).forEach((n) => touched.add(n));
+      if (!check(true)) {
+        form.querySelector('[aria-invalid="true"]')?.focus();
+        return;
+      }
       errorBox.hidden = true;
       btn.disabled = true;
       btn.classList.add("is-loading");
@@ -94,13 +166,18 @@
           body: new FormData(form),
           headers: { Accept: "application/json" }
         });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        if (!res.ok) {
+          // le serveur a répondu mais refusé le message (configuration, anti-spam…)
+          const err = new Error(`HTTP ${res.status}`);
+          err.refused = true;
+          throw err;
+        }
         form.reset();
         form.hidden = true;
         success.hidden = false;
         success.focus();
       } catch (err) {
-        showError();
+        showError(err.refused ? "refused" : "network");
         btn.disabled = false;
       } finally {
         btn.classList.remove("is-loading");
@@ -112,6 +189,8 @@
       success.hidden = true;
       form.hidden = false;
       btn.disabled = true;
+      touched.clear();
+      check();
       form.elements.fullname.focus();
     });
   }
