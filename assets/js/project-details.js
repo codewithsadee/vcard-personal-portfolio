@@ -29,6 +29,16 @@
   };
 
   // Projets dont le code appartient à un client : pas de bouton « Code source »
+  // État réel de chaque projet (signature du site)
+  const STATUS = {
+    ketsanova: "delivered", "e-collecte": "delivered", "bg-remover": "live",
+    autoplan: "done", "gke-mern": "done", "gestion-produits": "done", "multi-agent": "done",
+    "hotel-bpm": "done", churn: "done", irrigation: "done"
+  };
+  const STATUS_LABEL = {
+    fr: { live: "En ligne", delivered: "Livré", done: "Terminé" },
+    en: { live: "Live", delivered: "Delivered", done: "Completed" }
+  };
   const PROPRIETARY = {
     "e-collecte": { fr: "Code source propriétaire de l'ISERP, non publié.", en: "Proprietary source code owned by ISERP, not published." }
   };
@@ -308,7 +318,7 @@
     root.innerHTML = `
       <a href="index.html#projets" class="back-link">${t.back}</a>
       <header class="detail-head">
-        <p class="feature-context">${project.category}</p>
+        <p class="feature-context">${STATUS[id] ? `<span class="status status-${STATUS[id]}">${STATUS_LABEL[lang()][STATUS[id]]}</span>` : ""}<span>${project.category}</span></p>
         <h1 class="detail-title">${project.title}</h1>
         <div class="detail-links">${links.join("")}</div>
         ${priv ? `<p class="proprietary">${priv[lang()]}</p>` : ""}
