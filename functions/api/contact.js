@@ -81,6 +81,7 @@ async function sendAck(env, to, lang) {
       tags: ["accuse-portfolio"]
     })
   });
+  if (!res.ok) console.log("Brevo a refusé l'accusé :", res.status, (await res.text()).slice(0, 300));
   return res.ok ? "sent" : `error ${res.status}`;
 }
 
@@ -111,7 +112,10 @@ export async function onRequestPost({ request, env, waitUntil }) {
       fullname: f.fullname, email: f.email, message: f.message, langue: f.lang
     })
   });
-  if (!fs.ok) return json({ ok: false, error: "refused" }, 502);
+  if (!fs.ok) {
+    console.log("Formspree a refusé le message :", fs.status, (await fs.text()).slice(0, 300));
+    return json({ ok: false, error: "refused" }, 502);
+  }
 
   // L'accusé de réception part après la réponse, sans faire attendre le visiteur
   waitUntil(sendAck(env, f.email, f.lang).catch(() => "error"));
