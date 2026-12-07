@@ -81,6 +81,39 @@
       "hotmial.com": "hotmail.com", "hotmal.com": "hotmail.com", "hotmail.co": "hotmail.com", "hotmail.con": "hotmail.com",
       "yaho.com": "yahoo.com", "yahooo.com": "yahoo.com", "yahoo.con": "yahoo.com", "outlok.com": "outlook.com", "outllok.com": "outlook.com", "outlook.con": "outlook.com" };
 
+    // Vérification du domaine : a-t-il un serveur de messagerie (enregistrement MX) ?
+    // Interroge le DNS public de Cloudflare. En cas de panne, on laisse passer.
+    const domainState = {}; // domaine → "ok" | "bad" | "pending"
+    const verifyDomain = async (domain) => {
+      if (domainState[domain] && domainState[domain] !== "pending") return domainState[domain];
+      domainState[domain] = "pending";
+      const ask = async (type) => {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 4000);
+        try {
+          const r = await fetch(`https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(domain)}&type=${type}`,
+            { headers: { Accept: "application/dns-json" }, signal: ctrl.signal });
+          return r.ok ? await r.json() : null;
+        } finally { clearTimeout(timer); }
+      };
+      let state = "ok";
+      try {
+        const mx = await ask("MX");
+        if (mx && mx.Status === 3) state = "bad";                       // le domaine n'existe pas
+        else if (mx && mx.Status === 0) {
+          const hosts = (mx.Answer || []).filter((a) => a.type === 15).map((a) => a.data.trim());
+          if (hosts.length && hosts.every((h) => h.split(/\s+/).pop() === ".")) state = "bad"; // « MX nul » : refuse le courrier
+          else if (!hosts.length) {
+            const a = await ask("A");                                    // sans MX, le courrier peut aller à l'adresse du domaine
+            if (a && a.Status === 0 && !(a.Answer || []).some((x) => x.type === 1)) state = "bad";
+          }
+        }
+      } catch (_) { state = "ok"; }                                      // service injoignable : on ne bloque pas
+      domainState[domain] = state;
+      return state;
+    };
+    const emailDomain = () => (form.elements.email.value.trim().toLowerCase().split("@")[1] || "");
+
     // Renvoie la clé de traduction de l'erreur, ou "" si le champ est valide
     const rules = {
       fullname: (v) => {
@@ -98,6 +131,7 @@
         if (BLOCKED_DOMAINS.has(domain) || /\.(test|example|invalid|localhost)$/.test(domain)) return "form_hint_email_test";
         if (allPlaceholder(local.replace(/[._+]/g, " ")) || isGibberish(local)) return "form_hint_email_test";
         // Gmail n'accepte pas d'identifiant de moins de 6 caractères (hors points)
+        if (domainState[domain] === "bad") return "form_hint_domain";
         if ((domain === "gmail.com" || domain === "googlemail.com") && local.split("+")[0].replace(/\./g, "").length < 6) return "form_hint_gmail";
         return "";
       },
@@ -127,13 +161,27 @@
           hint.innerHTML = `${t("form_hint_typo")} <button type="button" class="hint-fix">${fixed}</button>`;
           hint.querySelector("button").addEventListener("click", () => { field.value = fixed; check(); field.focus(); });
         } else {
-          hint.textContent = t(key);
+          hint.textContent = t(key).replace("{domain}", emailDomain());
         }
         hint.hidden = false;
       }
       btn.disabled = !ok;
       return ok;
     };
+    let domainTimer;
+    const checkDomainSoon = (delay) => {
+      clearTimeout(domainTimer);
+      domainTimer = setTimeout(async () => {
+        const v = form.elements.email.value.trim().toLowerCase();
+        if (!emailRe.test(v)) return;
+        const d = v.split("@")[1];
+        if (TYPOS[d] || BLOCKED_DOMAINS.has(d)) return;
+        await verifyDomain(d);
+        if (emailDomain() === d) check();
+      }, delay);
+    };
+    form.elements.email.addEventListener("input", () => checkDomainSoon(700));
+    form.elements.email.addEventListener("blur", () => checkDomainSoon(0));
     form.querySelectorAll("[data-form-input]").forEach((el) => {
       el.addEventListener("input", () => check());
       el.addEventListener("blur", () => { if (el.value.trim()) touched.add(el.name); check(); });
@@ -152,6 +200,10 @@
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       Object.keys(rules).forEach((n) => touched.add(n));
+      if (emailRe.test(form.elements.email.value.trim())) {
+        btn.disabled = true;
+        await verifyDomain(emailDomain());
+      }
       if (!check(true)) {
         form.querySelector('[aria-invalid="true"]')?.focus();
         return;
