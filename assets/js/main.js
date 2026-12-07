@@ -248,7 +248,7 @@
             btn.disabled = false;
             return;
           }
-          if (res && (res.status === 404 || res.status === 405)) res = null; // fonction absente
+          if (res && [404, 405, 503].includes(res.status)) res = null; // fonction absente ou Brevo indisponible : envoi direct
         }
         if (!res) {
           res = await fetch(form.action, {

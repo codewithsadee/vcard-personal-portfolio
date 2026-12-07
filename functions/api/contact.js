@@ -1,7 +1,9 @@
 // POST /api/contact : reçoit le formulaire du portfolio.
 // 1. Refait les vérifications côté serveur (impossible à contourner depuis le navigateur)
-// 2. Transmet le message à Formspree, qui l'envoie à contact@devwithshanny.com
-// 3. Envoie un accusé de réception au visiteur avec Brevo (si BREVO_API_KEY est configurée)
+// 2. Envoie le message à contact@devwithshanny.com avec Brevo (répondre = écrire au visiteur)
+// 3. Envoie un accusé de réception au visiteur avec Brevo
+// Sans clé Brevo, ou si Brevo échoue, le navigateur envoie directement à Formspree
+// (Formspree classe en spam les messages transmis par un serveur).
 //
 // Variables à définir dans Cloudflare Pages (Settings > Variables and Secrets) :
 //   BREVO_API_KEY  (secret)  clé API Brevo
@@ -9,7 +11,6 @@
 
 import { check as checkDomain } from "./mx.js";
 
-const FORMSPREE = "https://formspree.io/f/xpqeeygb";
 const EMAIL_RE = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 const PLACEHOLDER = /^(test|tests|testing|tester|teste|essai|essais|demo|fake|faux|sample|example|exemple|asdf|qwerty|azerty|abc|abcd|aaa+|xxx+|zzz+|foo|bar|foobar|toto|tata|titi|null|none|nobody|anonymous|anonyme|user|email|mail|noreply|no-reply|name|nom|hello|hi|salut|bonjour)\d*$/i;
 const BLOCKED_DOMAINS = new Set(["example.com", "example.org", "example.net", "exemple.com", "exemple.fr", "test.com", "test.fr", "test.org", "domain.com", "domaine.com",
@@ -85,6 +86,37 @@ async function sendAck(env, to, lang) {
   return res.ok ? "sent" : `error ${res.status}`;
 }
 
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+async function notifyOwner(env, f) {
+  const owner = env.SENDER_EMAIL || "contact@devwithshanny.com";
+  const text = `Nouveau message depuis le formulaire de devwithshanny.com\n\nNom : ${f.fullname}\nEmail : ${f.email}\nLangue du site : ${f.lang}\n\n${f.message}\n\nRépondre à cet e-mail écrit directement à ${f.email}. Un accusé de réception lui a été envoyé.`;
+  const html = `<div style="font-family:Segoe UI,Arial,sans-serif;font-size:15px;line-height:1.55;color:#1A2438;max-width:600px">
+<p style="margin:0 0 14px;color:#6B768C">Nouveau message depuis le formulaire de devwithshanny.com</p>
+<table style="border-collapse:collapse;margin-bottom:16px">
+<tr><td style="padding:4px 16px 4px 0;color:#6B768C">Nom</td><td style="padding:4px 0"><strong>${esc(f.fullname)}</strong></td></tr>
+<tr><td style="padding:4px 16px 4px 0;color:#6B768C">Email</td><td style="padding:4px 0"><a href="mailto:${esc(f.email)}">${esc(f.email)}</a></td></tr>
+<tr><td style="padding:4px 16px 4px 0;color:#6B768C">Langue</td><td style="padding:4px 0">${f.lang === "en" ? "anglais" : "français"}</td></tr>
+</table>
+<div style="white-space:pre-wrap;background:#F4F5F8;border-left:4px solid #F4B942;padding:14px 16px;border-radius:6px">${esc(f.message)}</div>
+<p style="margin:16px 0 0;color:#6B768C;font-size:13px">Répondre à cet e-mail écrit directement à ${esc(f.email)}. Un accusé de réception lui a été envoyé.</p></div>`;
+  const res = await fetch("https://api.brevo.com/v3/smtp/email", {
+    method: "POST",
+    headers: { "api-key": env.BREVO_API_KEY, "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({
+      sender: { name: "Portfolio devwithshanny.com", email: owner },
+      to: [{ email: owner, name: "Shanny Rahajarasony" }],
+      replyTo: { email: f.email, name: f.fullname.slice(0, 70) },
+      subject: `Nouveau message de ${f.fullname.slice(0, 60)} (devwithshanny.com)`,
+      textContent: text,
+      htmlContent: html,
+      tags: ["message-portfolio"]
+    })
+  });
+  if (!res.ok) console.log("Brevo a refusé le message :", res.status, (await res.text()).slice(0, 300));
+  return res.ok;
+}
+
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
   status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }
 });
@@ -104,18 +136,11 @@ export async function onRequestPost({ request, env, waitUntil }) {
   const invalid = await validate(f);
   if (invalid) return json({ ok: false, ...invalid }, 422);
 
-  const fs = await fetch(FORMSPREE, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Accept: "application/json", Referer: "https://devwithshanny.com/", Origin: "https://devwithshanny.com" },
-    body: JSON.stringify({
-      _subject: "Nouveau message depuis devwithshanny.com",
-      fullname: f.fullname, email: f.email, message: f.message, langue: f.lang
-    })
-  });
-  if (!fs.ok) {
-    console.log("Formspree a refusé le message :", fs.status, (await fs.text()).slice(0, 300));
-    return json({ ok: false, error: "refused" }, 502);
-  }
+  // Sans Brevo, ou si Brevo refuse : le navigateur enverra directement à Formspree
+  if (!env.BREVO_API_KEY) return json({ ok: false, fallback: true }, 503);
+  let delivered = false;
+  try { delivered = await notifyOwner(env, f); } catch (_) { delivered = false; }
+  if (!delivered) return json({ ok: false, fallback: true }, 503);
 
   // L'accusé de réception part après la réponse, sans faire attendre le visiteur
   waitUntil(sendAck(env, f.email, f.lang).catch(() => "error"));
