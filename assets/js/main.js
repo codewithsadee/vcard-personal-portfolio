@@ -87,25 +87,32 @@
     const verifyDomain = async (domain) => {
       if (domainState[domain] && domainState[domain] !== "pending") return domainState[domain];
       domainState[domain] = "pending";
-      const ask = async (type) => {
+      // 1) Fonction du site, exécutée chez Cloudflare : rapide quelle que soit la connexion
+      // 2) En secours, le DNS public de Cloudflare interrogé depuis le navigateur
+      const getJson = async (url, headers = {}) => {
         const ctrl = new AbortController();
-        const timer = setTimeout(() => ctrl.abort(), 4000);
+        const timer = setTimeout(() => ctrl.abort(), 8000);
         try {
-          const r = await fetch(`https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(domain)}&type=${type}`,
-            { headers: { Accept: "application/dns-json" }, signal: ctrl.signal });
+          const r = await fetch(url, { headers, signal: ctrl.signal });
           return r.ok ? await r.json() : null;
         } finally { clearTimeout(timer); }
       };
       let state = "ok";
       try {
-        const mx = await ask("MX");
-        if (mx && mx.Status === 3) state = "bad";                       // le domaine n'existe pas
-        else if (mx && mx.Status === 0) {
-          const hosts = (mx.Answer || []).filter((a) => a.type === 15).map((a) => a.data.trim());
-          if (hosts.length && hosts.every((h) => h.split(/\s+/).pop() === ".")) state = "bad"; // « MX nul » : refuse le courrier
-          else if (!hosts.length) {
-            const a = await ask("A");                                    // sans MX, le courrier peut aller à l'adresse du domaine
-            if (a && a.Status === 0 && !(a.Answer || []).some((x) => x.type === 1)) state = "bad";
+        const api = location.protocol.startsWith("http") ? await getJson(`/api/mx?domain=${encodeURIComponent(domain)}`).catch(() => null) : null;
+        if (api && (api.state === "ok" || api.state === "bad")) {
+          state = api.state;
+        } else if (!api || api.state !== "unknown") {
+          const ask = (type) => getJson(`https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(domain)}&type=${type}`, { Accept: "application/dns-json" });
+          const mx = await ask("MX");
+          if (mx && mx.Status === 3) state = "bad";                       // le domaine n'existe pas
+          else if (mx && mx.Status === 0) {
+            const hosts = (mx.Answer || []).filter((a) => a.type === 15).map((a) => a.data.trim());
+            if (hosts.length && hosts.every((h) => h.split(/\s+/).pop() === ".")) state = "bad"; // « MX nul » : refuse le courrier
+            else if (!hosts.length) {
+              const a = await ask("A");                                    // sans MX, le courrier peut aller à l'adresse du domaine
+              if (a && a.Status === 0 && !(a.Answer || []).some((x) => x.type === 1)) state = "bad";
+            }
           }
         }
       } catch (_) { state = "ok"; }                                      // service injoignable : on ne bloque pas
@@ -202,7 +209,9 @@
       Object.keys(rules).forEach((n) => touched.add(n));
       if (emailRe.test(form.elements.email.value.trim())) {
         btn.disabled = true;
+        label.textContent = t("form_checking");
         await verifyDomain(emailDomain());
+        label.textContent = t("form_submit");
       }
       if (!check(true)) {
         form.querySelector('[aria-invalid="true"]')?.focus();
