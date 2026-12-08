@@ -215,7 +215,7 @@
     const l = lang();
     const base = `${SITE}/projets/${id}`;
     const desc = summaryOf(l === "en" ? p.desc_en : p.desc_fr);
-    const title = `${p.title} — Shanny RAHAJARASONY`;
+    const title = `${p.title} · Shanny Rahajarasony`;
     document.title = title;
     setMeta('meta[name="description"]', "content", desc);
     setMeta('meta[property="og:title"]', "content", title);
@@ -259,7 +259,7 @@
         <a href="index.html#projets" class="back-link">${t.back}</a>
         <h1 class="detail-title">${t.notFound}</h1>
         <p class="detail-lead">${t.notFoundText}</p>`;
-      document.title = `${t.notFound} — Shanny RAHAJARASONY`;
+      document.title = `${t.notFound} · Shanny Rahajarasony`;
       if (!document.head.querySelector('meta[name="robots"]')) {
         const m = document.createElement("meta"); m.name = "robots"; m.content = "noindex"; document.head.appendChild(m);
       }

@@ -1,186 +1,325 @@
-// Animations et effets : apparition au défilement, accroche qui s'écrit,
-// compteurs, cartes 3D, boutons magnétiques, barre de progression.
+// Animations et effets de la refonte 2026 :
+// défilement fluide (Lenis), titres révélés mot par mot, apparitions au défilement,
+// parallaxe, ligne du parcours, compteurs, boutons magnétiques, horloge.
 // Tout est désactivé si l'utilisateur a demandé à réduire les animations.
 
 (() => {
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  document.documentElement.classList.add("fx");
-  if (reduceMotion) document.documentElement.classList.add("fx-reduced");
+  const root = document.documentElement;
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const lang = () => (root.lang === "en" ? "en" : "fr");
+  const t = (key) => (typeof translations !== "undefined" && translations[lang()][key]) || "";
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+
+  root.classList.add("fx");
+  if (reduceMotion) root.classList.add("fx-reduced");
+
+  // ── Défilement fluide ─────────────────────────────────────
+  let lenis = null;
+  if (!reduceMotion && typeof Lenis === "function") {
+    lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 1, smoothWheel: true });
+    const raf = (time) => { lenis.raf(time); requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
+
+    // Liens internes (#projets…) : défilement fluide, en tenant compte de l'en-tête
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
+      const id = a.getAttribute("href");
+      const target = id === "#top" || id === "#" ? 0 : document.querySelector(id);
+      if (target === null) return;
+      e.preventDefault();
+      lenis.scrollTo(target, { offset: target === 0 ? 0 : -(parseInt(getComputedStyle(root).getPropertyValue("--header-h")) || 72) - 8, duration: 1.4, force: true });
+      if (target !== 0) history.replaceState(history.state, "", id);
+      if (target && target.focus) { target.setAttribute("tabindex", "-1"); target.focus({ preventScroll: true }); }
+    });
+
+    // Fenêtres ouvertes (recherche, visionneuse, menu mobile) : on fige la page
+    const lb = document.querySelector("[data-lightbox]");
+    const syncStop = () => {
+      const blocked = root.classList.contains("cmdk-open") || root.classList.contains("menu-open") || (lb && !lb.hidden);
+      blocked ? lenis.stop() : lenis.start();
+    };
+    new MutationObserver(syncStop).observe(root, { attributes: true, attributeFilter: ["class"] });
+    if (lb) new MutationObserver(syncStop).observe(lb, { attributes: true, attributeFilter: ["hidden"] });
+  }
+  window.portfolioLenis = lenis;
+
+  // ── Menu mobile : verrouille le défilement pendant qu'il est ouvert ──
+  const nav = document.querySelector("[data-nav]");
+  if (nav) {
+    new MutationObserver(() => root.classList.toggle("menu-open", nav.classList.contains("open")))
+      .observe(nav, { attributes: true, attributeFilter: ["class"] });
+  }
+
+  // ── Titres découpés en mots ───────────────────────────────
+  // data-rich="clé" : le texte vient des traductions, *…* devient <em>…</em>
+  const escapeHtml = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  function renderRich(el) {
+    const key = el.dataset.rich;
+    const txt = t(key);
+    if (!txt) return;
+    el.innerHTML = escapeHtml(txt).replace(/\*(.+?)\*/g, "<em>$1</em>");
+    el.setAttribute("aria-label", txt.replace(/\*/g, ""));
+  }
+
+  function split(el) {
+    if (!el.hasAttribute("aria-label")) el.setAttribute("aria-label", el.textContent.trim());
+    let i = 0;
+    const walk = (node) => {
+      [...node.childNodes].forEach((child) => {
+        if (child.nodeType === 3) {
+          // espaces ordinaires seulement : l'espace insécable de « développeur ? » reste collé,
+          // et la ponctuation isolée rejoint le mot précédent
+          const parts = [];
+          child.textContent.split(/([ \t\n\r]+)/).forEach((p) => {
+            const prev = parts.length - 2;
+            if (/^[?!:;»]+$/.test(p) && prev >= 0) { parts[prev] += " " + p; parts.pop(); return; }
+            parts.push(p);
+          });
+          const frag = document.createDocumentFragment();
+          parts.forEach((p) => {
+            if (!p) return;
+            if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(" ")); return; }
+            const w = document.createElement("span");
+            w.className = "w";
+            w.setAttribute("aria-hidden", "true");
+            const inner = document.createElement("span");
+            inner.textContent = p;
+            inner.style.setProperty("--i", i++);
+            w.appendChild(inner);
+            frag.appendChild(w);
+          });
+          child.replaceWith(frag);
+        } else if (child.nodeType === 1 && !child.classList.contains("w")) {
+          walk(child);
+        }
+      });
+    };
+    walk(el);
+  }
+
+  function setupSplit() {
+    document.querySelectorAll("[data-split]").forEach((el) => {
+      if (el.dataset.rich) renderRich(el);
+      else el.removeAttribute("aria-label");
+      split(el);
+      if (!el.dataset.splitReady) {
+        el.dataset.splitReady = "1";
+        if (el.closest(".hero")) return;               // l'accueil a sa propre entrée
+        if (observer) observer.observe(el); else el.classList.add("is-in");
+      }
+    });
+  }
+  // les traductions remplacent le texte : on redécoupe après chaque changement de langue
+  document.addEventListener("languagechange", () => setupSplit());
 
   // ── Apparition au défilement ─────────────────────────────
   const REVEAL = [
-    ".section-head", ".feature", ".subhead", ".project-grid > li", ".timeline > li",
-    ".two-col > div", ".skills > div", ".contact-grid > *", ".counters > li",
-    ".detail-head", ".case-cell", ".details-title", ".stats-grid", ".info-card", ".tech-row", ".flow", ".prose > :not(.info-grid):not(.tech-table)", ".shots h2", ".shots-grid > li", ".detail-cta-inner", ".pn-link", ".gh-grid > div"
+    ".section-head > p", ".feature", ".project-grid > li", ".timeline > li",
+    ".two-col > div", ".skills > div", ".contact-grid > *", ".gh-grid > div", ".gh-head > .btn",
+    ".detail-head", ".case-cell", ".details-title", ".stats-grid", ".info-card", ".tech-row", ".flow",
+    ".prose > :not(.info-grid):not(.tech-table)", ".shots h2", ".shots-grid > li", ".detail-cta-inner", ".pn-link",
+    ".footer-top"
   ].join(",");
+  const STAGGER = ".project-grid > li, .shots-grid > li, .skills > div, .two-col > div, .case-cell, .info-card, .gh-grid > div, .contact-grid > *";
 
-  const revealObserver = !reduceMotion && "IntersectionObserver" in window
+  const observer = !reduceMotion && "IntersectionObserver" in window
     ? new IntersectionObserver((entries) => {
         entries.forEach((e) => {
           if (!e.isIntersecting) return;
           e.target.classList.add("is-in");
-          revealObserver.unobserve(e.target);
+          observer.unobserve(e.target);
         });
-      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 })
+      }, { rootMargin: "0px 0px -10% 0px", threshold: 0.12 })
     : null;
 
-  function setupReveal(root = document) {
-    root.querySelectorAll(REVEAL).forEach((el) => {
+  function setupReveal(scope = document) {
+    scope.querySelectorAll(REVEAL).forEach((el) => {
       if (el.hasAttribute("data-reveal")) return;
       el.setAttribute("data-reveal", "");
-      // léger décalage entre éléments voisins d'une même liste
-      const siblings = el.parentElement ? [...el.parentElement.children] : [];
-      const i = Math.min(siblings.indexOf(el), 5);
-      if (el.matches(".project-grid > li, .counters > li, .shots-grid > li, .skills > div, .two-col > div, .case-cell, .info-card, .gh-grid > div"))
-        el.style.setProperty("--reveal-delay", `${i * 70}ms`);
-      if (revealObserver) revealObserver.observe(el);
-      else el.classList.add("is-in");
+      if (el.matches(STAGGER)) {
+        const siblings = el.parentElement ? [...el.parentElement.children] : [];
+        const i = siblings.indexOf(el);
+        const cols = el.matches(".skills > div") ? 4 : 3;
+        el.style.setProperty("--reveal-delay", `${(i % cols) * 90}ms`);
+      }
+      if (observer) observer.observe(el); else el.classList.add("is-in");
     });
-  }
-
-  // ── Barre de progression ─────────────────────────────────
-  const bar = document.querySelector("[data-progress]");
-  if (bar) {
-    let ticking = false;
-    const update = () => {
-      const max = document.documentElement.scrollHeight - innerHeight;
-      bar.style.transform = `scaleX(${max > 0 ? Math.min(scrollY / max, 1) : 0})`;
-      ticking = false;
-    };
-    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-    addEventListener("resize", update);
-    update();
-  }
-
-  // ── Accroche qui s'écrit ─────────────────────────────────
-  const typed = document.querySelector("[data-typed]");
-  if (typed && typeof translations !== "undefined") {
-    let timer = null;
-    const words = () => translations[document.documentElement.lang === "en" ? "en" : "fr"].typed_words;
-
-    const start = () => {
-      clearTimeout(timer);
-      const list = words();
-      if (reduceMotion) { typed.textContent = list[0]; return; }
-      let w = 0, c = list[0].length, deleting = true;
-      typed.textContent = list[0];
-      const step = () => {
-        const word = list[w];
-        if (deleting) {
-          c--;
-          typed.textContent = word.slice(0, c);
-          if (c === 0) { deleting = false; w = (w + 1) % list.length; timer = setTimeout(step, 300); return; }
-          timer = setTimeout(step, 35);
-        } else {
-          c++;
-          typed.textContent = list[w].slice(0, c);
-          if (c === list[w].length) { deleting = true; timer = setTimeout(step, 2200); return; }
-          timer = setTimeout(step, 70);
-        }
-      };
-      timer = setTimeout(step, 2600);
-    };
-    document.addEventListener("languagechange", start);
-    start();
   }
 
   // ── Compteurs ────────────────────────────────────────────
   const fmtNumber = (el, n) => {
-    const dec = +(el.dataset.decimals || 0);
-    const lang = document.documentElement.lang === "en" ? "en-US" : "fr-FR";
-    let txt = n.toLocaleString(lang, { minimumFractionDigits: dec, maximumFractionDigits: dec, useGrouping: !!el.dataset.grouping || n >= 10000 });
-    // « 85 % » en français, « 85% » en anglais
+    const locale = lang() === "en" ? "en-US" : "fr-FR";
     const suf = el.dataset.suffix || "";
-    el.innerHTML = txt + (suf.trim() === "%" ? (lang === "en-US" ? "%" : "\u00a0%") : suf);
+    el.innerHTML = n.toLocaleString(locale) + (suf.trim() === "%" ? (locale === "en-US" ? "%" : " %") : suf);
   };
-  const counterObserver = !reduceMotion && "IntersectionObserver" in window
-    ? new IntersectionObserver((entries) => {
-        entries.forEach((e) => {
-          if (!e.isIntersecting) return;
-          counterObserver.unobserve(e.target);
-          const el = e.target, target = +el.dataset.count, t0 = performance.now(), dur = 1400;
-          const dec = +(el.dataset.decimals || 0), f = Math.pow(10, dec);
-          const tick = (now) => {
-            const p = Math.min((now - t0) / dur, 1);
-            fmtNumber(el, Math.round(target * (1 - Math.pow(1 - p, 3)) * f) / f);
-            if (p < 1) requestAnimationFrame(tick); else el.dataset.countDone = "1";
-          };
-          requestAnimationFrame(tick);
-        });
-      }, { threshold: 0.6 })
-    : null;
-  // Changement de langue : les compteurs déjà affichés reprennent le format de la langue
+  const runCounter = (el) => {
+    const target = +el.dataset.count, t0 = performance.now(), dur = 1800;
+    const tick = (now) => {
+      const p = Math.min((now - t0) / dur, 1);
+      fmtNumber(el, Math.round(target * (1 - Math.pow(1 - p, 4))));
+      if (p < 1) requestAnimationFrame(tick); else el.dataset.countDone = "1";
+    };
+    requestAnimationFrame(tick);
+  };
   document.addEventListener("languagechange", () => {
     document.querySelectorAll("[data-count-done]").forEach((el) => fmtNumber(el, +el.dataset.count));
   });
-  function setupCounters(root = document) {
-    root.querySelectorAll("[data-count]").forEach((el) => {
+  function setupCounters(scope = document) {
+    scope.querySelectorAll("[data-count]").forEach((el) => {
       if (el.dataset.countReady) return;
       el.dataset.countReady = "1";
-      if (!counterObserver) { fmtNumber(el, +el.dataset.count); el.dataset.countDone = "1"; return; }
+      if (reduceMotion) { fmtNumber(el, +el.dataset.count); el.dataset.countDone = "1"; return; }
       fmtNumber(el, 0);
-      counterObserver.observe(el);
+      // ceux de l'accueil partent avec l'entrée de page
+      if (el.closest(".hero")) return;
+      const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); runCounter(el); } }, { threshold: 0.6 });
+      io.observe(el);
     });
   }
 
-  // ── Cartes 3D au survol ──────────────────────────────────
-  function setupTilt(root = document) {
-    if (reduceMotion || !finePointer) return;
-    root.querySelectorAll(".feature-media, .card > a, .detail-cover, .pn-link").forEach((el) => {
-      if (el.dataset.tilt !== undefined) return;
-      el.dataset.tilt = "";
-      el.classList.add("tilt");
-      const max = el.matches(".card > a") ? 6 : 5;
+  // ── Horloge locale (Fianarantsoa, UTC+3) ─────────────────
+  const clock = document.querySelector("[data-clock]");
+  if (clock) {
+    const fmt = new Intl.DateTimeFormat("fr-FR", { hour: "2-digit", minute: "2-digit", timeZone: "Indian/Antananarivo" });
+    const tickClock = () => { clock.textContent = fmt.format(new Date()); };
+    tickClock();
+    setInterval(tickClock, 15000);
+  }
+
+  // ── Effets liés au défilement (une seule boucle) ─────────
+  const header = document.querySelector("[data-header]");
+  const bar = document.querySelector("[data-progress]");
+  const heroInner = document.querySelector(".hero-inner");
+  const hero = document.querySelector("[data-hero]");
+  const timeline = document.querySelector("[data-timeline]");
+  let parallax = [], parallaxImgs = [];
+  let lastY = scrollY, ticking = false;
+
+  function collectParallax() {
+    parallax = reduceMotion ? [] : [...document.querySelectorAll("[data-parallax]")];
+    parallaxImgs = reduceMotion ? [] : [...document.querySelectorAll("[data-parallax-img] img")];
+  }
+
+  function onScroll() {
+    ticking = false;
+    const y = scrollY, vh = innerHeight;
+
+    if (bar) {
+      const max = root.scrollHeight - vh;
+      bar.style.transform = `scaleX(${max > 0 ? clamp(y / max) : 0})`;
+    }
+
+    // l'en-tête se cache quand on descend, revient quand on remonte
+    if (header) {
+      const down = y > lastY + 4, up = y < lastY - 4;
+      if (down && y > vh * 0.6 && !root.classList.contains("menu-open")) header.classList.add("is-hidden");
+      else if (up || y < vh * 0.6) header.classList.remove("is-hidden");
+    }
+    lastY = y;
+
+    if (reduceMotion) return;
+
+    // le contenu de l'accueil s'éloigne doucement
+    // (seulement quand l'accueil tient dans l'écran : sinon son bas serait rogné)
+    if (heroInner && hero && y < hero.offsetHeight && hero.offsetHeight <= vh * 1.05) {
+      const p = y / hero.offsetHeight;
+      heroInner.style.transform = `translate3d(0, ${y * 0.22}px, 0)`;
+      heroInner.style.opacity = String(1 - p * 1.1);
+    }
+
+    parallax.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      const off = (r.top + r.height / 2 - vh / 2) * parseFloat(el.dataset.parallax || 0.1);
+      el.style.transform = `translate3d(0, ${off.toFixed(1)}px, 0)`;
+    });
+
+    parallaxImgs.forEach((img) => {
+      const box = img.parentElement.getBoundingClientRect();
+      if (box.bottom < -100 || box.top > vh + 100) return;
+      const p = clamp((vh - box.top) / (vh + box.height));
+      img.style.setProperty("--py", `${(-4 + p * 8).toFixed(2)}%`);
+    });
+
+    if (timeline) {
+      const r = timeline.getBoundingClientRect();
+      const mark = vh * 0.62;
+      timeline.style.setProperty("--progress", clamp((mark - r.top) / r.height).toFixed(4));
+      timeline.querySelectorAll(":scope > li").forEach((li) => {
+        li.classList.toggle("is-active", li.getBoundingClientRect().top + 30 < mark);
+      });
+    }
+  }
+  const requestScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } };
+  addEventListener("scroll", requestScroll, { passive: true });
+  addEventListener("resize", requestScroll);
+
+  // ── Projecteur qui suit la souris sur les cartes de compétences ──
+  function setupSpotlight(scope = document) {
+    if (!finePointer) return;
+    scope.querySelectorAll(".skill-card, .gh-grid > div").forEach((el) => {
+      if (el.dataset.spot) return;
+      el.dataset.spot = "1";
       el.addEventListener("pointermove", (e) => {
         const r = el.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-        el.style.setProperty("--rx", `${(0.5 - y) * max}deg`);
-        el.style.setProperty("--ry", `${(x - 0.5) * max}deg`);
-        el.style.setProperty("--gx", `${x * 100}%`);
-        el.style.setProperty("--gy", `${y * 100}%`);
-        el.classList.add("tilting");
-      });
-      el.addEventListener("pointerleave", () => {
-        el.classList.remove("tilting");
-        el.style.setProperty("--rx", "0deg");
-        el.style.setProperty("--ry", "0deg");
+        el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+        el.style.setProperty("--my", `${e.clientY - r.top}px`);
       });
     });
   }
 
   // ── Boutons magnétiques ──────────────────────────────────
-  function setupMagnetic(root = document) {
+  function setupMagnetic(scope = document) {
     if (reduceMotion || !finePointer) return;
-    root.querySelectorAll("[data-magnetic]").forEach((el) => {
+    scope.querySelectorAll("[data-magnetic]").forEach((el) => {
       if (el.dataset.magneticReady) return;
       el.dataset.magneticReady = "1";
       el.addEventListener("pointermove", (e) => {
         if (el.disabled) return;
         const r = el.getBoundingClientRect();
         const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
-        el.style.transform = `translate(${dx * 0.18}px, ${dy * 0.28}px)`;
+        el.classList.add("is-magnet");
+        el.style.transform = `translate(${(dx * 0.25).toFixed(1)}px, ${(dy * 0.35).toFixed(1)}px)`;
       });
-      el.addEventListener("pointerleave", () => { el.style.transform = ""; });
+      el.addEventListener("pointerleave", () => {
+        el.classList.remove("is-magnet");
+        el.style.transition = "transform .8s cubic-bezier(.16,1,.3,1), background-color .2s, color .2s, border-color .2s, box-shadow .45s";
+        el.style.transform = "";
+        setTimeout(() => { el.style.transition = ""; }, 800);
+      });
     });
   }
 
-  // ── Bande de technologies : duplique la liste pour une boucle continue ──
-  document.querySelectorAll(".marquee-track").forEach((track) => {
-    [...track.children].forEach((li) => {
-      const copy = li.cloneNode(true);
-      copy.setAttribute("aria-hidden", "true");
-      track.appendChild(copy);
+  // ── Entrée de l'accueil ──────────────────────────────────
+  function start() {
+    root.classList.add("is-loaded");
+    const title = document.querySelector(".hero [data-split]");
+    if (title) title.classList.add("is-in");
+    document.querySelectorAll(".hero [data-count]").forEach((el) => {
+      if (!reduceMotion) setTimeout(() => runCounter(el), 1200);
     });
-  });
+  }
 
-  function refresh(root = document) {
-    setupReveal(root);
-    setupCounters(root);
-    setupTilt(root);
-    setupMagnetic(root);
+  function refresh(scope = document) {
+    setupReveal(scope);
+    setupCounters(scope);
+    setupSpotlight(scope);
+    setupMagnetic(scope);
+    collectParallax();
+    requestScroll();
   }
 
   window.portfolioFX = { refresh };
+  setupSplit();
   refresh();
+
+  // on attend les polices (au plus 900 ms) pour que les titres ne sautent pas
+  // (après DOMContentLoaded : la langue est appliquée et les titres redécoupés)
+  const go = (() => { let done = false; return () => { if (!done) { done = true; requestAnimationFrame(() => requestAnimationFrame(start)); } }; })();
+  const boot = () => {
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
+    setTimeout(go, 900);
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();

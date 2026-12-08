@@ -16,7 +16,8 @@
       cvFr: "Télécharger mon CV en français", cvEn: "Télécharger mon CV en anglais", copy: "Copier mon adresse email", mail: "Écrire un email",
       call: "Appeler", book15: "Réserver un appel de 15 min", book30: "Réserver un entretien de 30 min", book45: "Réserver un échange technique de 45 min", book60: "Réserver un entretien d'une heure", toLight: "Passer en mode clair", toDark: "Passer en mode sombre", lang: "Switch to English", demo: "Essayer la démo BG Remover",
       copied: "Adresse email copiée", copyFail: "Copie impossible, l'email est contact@devwithshanny.com",
-      hintNav: "naviguer", hintOpen: "ouvrir", hintClose: "fermer", label: "Palette de commandes", open: "Ouvrir la palette de commandes"
+      hintNav: "naviguer", hintOpen: "ouvrir", hintClose: "fermer", label: "Palette de commandes", open: "Ouvrir la palette de commandes",
+      suggest: "Suggestions", search: "Rechercher", results: (n) => `${n} résultat${n > 1 ? "s" : ""}`
     },
     en: {
       placeholder: "Search a page, a project, an action…",
@@ -27,7 +28,8 @@
       cvFr: "Download my resume in French", cvEn: "Download my resume in English", copy: "Copy my email address", mail: "Send an email",
       call: "Call", book15: "Book a 15-min call", book30: "Book a 30-min interview", book45: "Book a 45-min technical discussion", book60: "Book a 1-hour interview", toLight: "Switch to light mode", toDark: "Switch to dark mode", lang: "Passer en français", demo: "Try the BG Remover demo",
       copied: "Email address copied", copyFail: "Couldn't copy, the email is contact@devwithshanny.com",
-      hintNav: "navigate", hintOpen: "open", hintClose: "close", label: "Command palette", open: "Open the command palette"
+      hintNav: "navigate", hintOpen: "open", hintClose: "close", label: "Command palette", open: "Open the command palette",
+      suggest: "Suggestions", search: "Search", results: (n) => `${n} result${n > 1 ? "s" : ""}`
     }
   };
 
@@ -95,6 +97,15 @@
     ];
   }
 
+  // Les actions les plus utiles à un recruteur, affichées en premier quand rien n'est tapé
+  const SUGGESTED = ["projectsSec", "cvFr", "book15", "copy"];
+  function suggestions() {
+    const t = T[lang()];
+    const all = commands();
+    return SUGGESTED.map((k) => all.find((c) => c.label === t[k])).filter(Boolean)
+      .map((c) => ({ ...c, group: t.suggest, star: true }));
+  }
+
   const waLink = () => "https://wa.me/261336174483?text=" + encodeURIComponent(lang() === "en"
     ? "Hello Shanny, I'm reaching out from your portfolio."
     : "Bonjour Shanny, je vous contacte depuis votre portfolio.");
@@ -128,6 +139,7 @@
       <div class="cmdk-search">
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
         <input type="text" role="combobox" aria-expanded="true" aria-controls="cmdk-list" aria-autocomplete="list" autocomplete="off" spellcheck="false">
+        <span class="cmdk-count" aria-live="polite"></span>
         <kbd>Esc</kbd>
       </div>
       <ul class="cmdk-list" id="cmdk-list" role="listbox"></ul>
@@ -139,6 +151,7 @@
   const input = el.querySelector("input");
   const list = el.querySelector(".cmdk-list");
   const foot = el.querySelector(".cmdk-foot");
+  const count = el.querySelector(".cmdk-count");
   let items = [], active = 0, lastFocus = null;
 
   const norm = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
@@ -151,11 +164,24 @@
     return label.startsWith(q) ? 3 : label.includes(q) ? 2 : 1;
   }
 
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  // met en évidence le passage du libellé qui correspond à la recherche
+  function highlight(label, q) {
+    if (!q) return esc(label);
+    const n = norm(label);
+    const word = q.split(/\s+/).filter(Boolean).sort((a, b) => b.length - a.length)[0];
+    const i = word ? n.indexOf(word) : -1;
+    if (i < 0) return esc(label);
+    return esc(label.slice(0, i)) + "<mark>" + esc(label.slice(i, i + word.length)) + "</mark>" + esc(label.slice(i + word.length));
+  }
+
   function render() {
     const t = T[lang()];
     const q = norm(input.value.trim());
     items = commands().map((c) => ({ ...c, s: score(c, q) })).filter((c) => c.s > 0);
     if (q) items.sort((a, b) => b.s - a.s);
+    else items = [...suggestions(), ...items];
+    count.textContent = q ? t.results(items.length) : "";
     active = Math.min(active, Math.max(items.length - 1, 0));
 
     if (!items.length) {
@@ -168,8 +194,9 @@
       if (!q && c.group !== group) { group = c.group; html += `<li class="cmdk-group" role="presentation">${group}</li>`; }
       html += `<li id="cmdk-${i}" role="option" class="cmdk-item${i === active ? " active" : ""}" aria-selected="${i === active}" data-i="${i}">
         <span class="cmdk-icon">${svg(c.icon)}</span>
-        <span class="cmdk-label">${c.label}</span>
+        <span class="cmdk-label">${highlight(c.label, q)}</span>
         ${c.hint ? `<span class="cmdk-hint">${c.hint}</span>` : ""}
+        <span class="cmdk-enter" aria-hidden="true">↵</span>
       </li>`;
     });
     list.innerHTML = html;
@@ -199,7 +226,7 @@
     lastFocus = document.activeElement;
     panel.setAttribute("aria-label", t.label);
     input.placeholder = t.placeholder; input.setAttribute("aria-label", t.placeholder);
-    foot.innerHTML = `<span><kbd>↑</kbd><kbd>↓</kbd> ${t.hintNav}</span><span><kbd>Entrée</kbd> ${t.hintOpen}</span><span><kbd>Esc</kbd> ${t.hintClose}</span>`
+    foot.innerHTML = `<span><kbd>↑</kbd><kbd>↓</kbd> ${t.hintNav}</span><span><kbd>Entrée</kbd> ${t.hintOpen}</span><span><kbd>Esc</kbd> ${t.hintClose}</span><span class="cmdk-sign">Shanny<em>.</em></span>`
       .replace("Entrée", lang() === "en" ? "Enter" : "Entrée");
     input.value = ""; active = 0; render();
     el.hidden = false; document.documentElement.classList.add("cmdk-open");
@@ -235,9 +262,19 @@
   // Boutons d'ouverture dans l'en-tête
   document.querySelectorAll("[data-cmdk-open]").forEach((b) => {
     b.addEventListener("click", open);
-    const k = b.querySelector("kbd"); if (k) k.textContent = isMac ? "⌘K" : "Ctrl K";
+    if (!b.classList.contains("cmdk-trigger")) {             // ex. le raccourci cité dans la page 404
+      const k = b.querySelector("kbd"); if (k) k.textContent = isMac ? "⌘K" : "Ctrl K";
+      return;
+    }
+    b.querySelectorAll("kbd").forEach((k) => k.remove());
+    if (!b.querySelector(".cmdk-keys")) {
+      b.insertAdjacentHTML("beforeend", `<span class="cmdk-trigger-label"></span><span class="cmdk-keys" aria-hidden="true"><kbd>${isMac ? "⌘" : "Ctrl"}</kbd><kbd>K</kbd></span>`);
+    }
   });
-  const labelTrigger = () => document.querySelectorAll("[data-cmdk-open]").forEach((b) => b.setAttribute("aria-label", T[lang()].open));
+  const labelTrigger = () => document.querySelectorAll("[data-cmdk-open]").forEach((b) => {
+    b.setAttribute("aria-label", T[lang()].open);
+    const l = b.querySelector(".cmdk-trigger-label"); if (l) l.textContent = T[lang()].search;
+  });
   labelTrigger();
   document.addEventListener("languagechange", labelTrigger);
 })();

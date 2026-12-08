@@ -10,22 +10,23 @@ const translations = {
     nav_contact: "Contact",
     cta_cv_short: "CV",
 
-    hero_role: "Shanny Rahajarasony, ingénieur informatique Full-Stack & IA",
-    hero_role_prefix: "Shanny Rahajarasony, ingénieur",
-    typed_words: ["Full\u2011Stack", "mobile Flutter", "IA", "cloud & DevOps"],
     stat_projects: "projets présentés",
     stat_screens: "écrans Flutter livrés pour l'ISERP",
     stat_accuracy: "d'exactitude sur la prédiction du churn",
     stat_internships: "stages en entreprise",
-    hero_title: "Je construis des applications web et mobiles de bout en bout, et j'y intègre l'IA quand elle sert le produit.",
-    hero_lead: "Ingénieur informatique diplômé de l'ENI de Fianarantsoa en 2026. Je conçois l'API, l'interface et le déploiement avec Flutter, React, TypeScript, Node.js, Python, PostgreSQL, Docker, Kubernetes et Google Cloud, et j'intègre l'IA (GPT-4, Gemini, Claude) et l'IoT (ESP32, Arduino) quand le projet le demande.",
-    hero_available: "Disponible pour un poste de développeur ou en freelance, à Fianarantsoa, Madagascar ou en full remote.",
-    hero_location: "Fianarantsoa, Madagascar",
     cta_cv: "Télécharger mon CV",
     cta_contact: "Me contacter",
+    hero_eyebrow: "Ingénieur Full-Stack & IA",
+    hero_display: "Je conçois des applications web et mobiles, *de l'API jusqu'à l'IA.*",
+    hero_sub: "Flutter, React et Node.js côté produit, Python et Kubernetes côté infrastructure. J'intègre aussi l'IA (GPT-4, Gemini, Claude), PostgreSQL, Docker, Google Cloud et l'IoT avec ESP32.",
+    hero_status: "Disponible à Fianarantsoa, full remote ou freelance",
+    hero_scroll: "Défiler",
+    footer_cta: "Un projet en tête ?",
+    footer_cta_link: "Discutons-en",
+    footer_rights: "Conçu et développé à Fianarantsoa, Madagascar.",
 
-    projects_title: "Projets phares",
-    projects_intro: "Cinq projets qui montrent comment je travaille, du besoin jusqu'à la mise en production.",
+    projects_title: "Projets *phares*",
+    projects_intro: "Cinq projets menés de la conception à la mise en production.",
     see_case: "Voir le projet",
     try_demo: "Essayer la démo",
     video: "Vidéo",
@@ -55,7 +56,7 @@ const translations = {
     p_gke_f1: "Autoscaling HPA validé par un test de charge",
     p_gke_f2: "Script de déploiement et vérification de santé de l'API",
 
-    more_projects: "Autres projets",
+    more_projects: "Autres *projets*",
     p_hotel_sum: "Cinq processus BPMN orchestrés dans Bonita, services REST Node.js et réponses Messenger automatisées avec n8n.",
     p_churn_title: "Prédiction du churn télécom",
     p_churn_sum: "7\u00a0043 clients analysés. Random Forest à 85\u00a0% d'exactitude (AUC 0,86) et segmentation K-Means en trois profils de risque.",
@@ -67,7 +68,7 @@ const translations = {
     p_stock_title: "Gestion de produits",
     p_stock_sum: "Application mobile de gestion de stock avec statistiques, et son API Node.js/Express.",
 
-    exp_title: "Expérience professionnelle",
+    exp_title: "Expérience *professionnelle*",
     exp0_date: "Juin – oct. 2026",
     exp0_role: "Développeur Full-Stack, stage de fin d'études",
     exp0_desc: "Projet Ketsanova, en partenariat avec la VFTM, fédération paysanne de la Haute-Matsiatra : application mobile Flutter, API Node.js/TypeScript, administration et site vitrine React. Réalisé seul en Scrum, en mode hybride.",
@@ -90,7 +91,7 @@ const translations = {
     cert3: "Hack ta 1ère carte électronique",
     see_cert: "Voir l'attestation",
 
-    skills_title: "Compétences",
+    skills_title: "Compétences *techniques*",
     sk_web: "Web et mobile",
     sk_back: "Back-end et bases de données",
     sk_lang: "Langages",
@@ -106,11 +107,11 @@ const translations = {
 
     gh_presentation: "Présentation sur GitHub",
     p_ecollecte_private: "Code source propriétaire de l'ISERP, non publié.",
-    gh_title: "Sur GitHub",
+    gh_title: "Sur *GitHub*",
     gh_intro: "Le code de mes projets personnels et académiques. Ketsanova et E-Collecte appartiennent à leurs clients et ne sont pas publiés.",
     gh_live: "Ces informations sont lues en direct depuis mon profil.",
     gh_cta: "Voir mon profil GitHub",
-    contact_title: "Vous recrutez un développeur ? Écrivez-moi.",
+    contact_title: "Vous recrutez un développeur ? *Écrivez-moi.*",
     contact_lead: "Je réponds sous 24 heures. Vous pouvez aussi m'appeler, m'écrire ou réserver un créneau.",
     book_title: "Ou réservez directement un appel",
     book_15: "Premier échange",
@@ -163,22 +164,23 @@ const translations = {
     nav_contact: "Contact",
     cta_cv_short: "Resume",
 
-    hero_role: "Shanny Rahajarasony, Full-Stack & AI software engineer",
-    hero_role_prefix: "Shanny Rahajarasony,",
-    typed_words: ["Full\u2011Stack engineer", "Flutter mobile engineer", "AI engineer", "cloud & DevOps engineer"],
     stat_projects: "projects showcased",
     stat_screens: "Flutter screens delivered for ISERP",
     stat_accuracy: "accuracy on churn prediction",
     stat_internships: "company internships",
-    hero_title: "I build web and mobile apps end to end, and add AI where it actually serves the product.",
-    hero_lead: "Software engineer, graduated from ENI Fianarantsoa in 2026. I build the API, the interface and the deployment with Flutter, React, TypeScript, Node.js, Python, PostgreSQL, Docker, Kubernetes and Google Cloud, and I add AI (GPT-4, Gemini, Claude) and IoT (ESP32, Arduino) when the project calls for it.",
-    hero_available: "Available for a developer role or freelance work, on-site in Fianarantsoa, Madagascar or fully remote.",
-    hero_location: "Fianarantsoa, Madagascar",
     cta_cv: "Download my resume",
     cta_contact: "Get in touch",
+    hero_eyebrow: "Full-Stack & AI engineer",
+    hero_display: "I design web and mobile apps, *from the API to the AI.*",
+    hero_sub: "Flutter, React and Node.js on the product side, Python and Kubernetes on the infrastructure side. I also work with AI (GPT-4, Gemini, Claude), PostgreSQL, Docker, Google Cloud and IoT with ESP32.",
+    hero_status: "Available in Fianarantsoa, full remote or freelance",
+    hero_scroll: "Scroll",
+    footer_cta: "Got a project in mind?",
+    footer_cta_link: "Let's talk",
+    footer_rights: "Designed and built in Fianarantsoa, Madagascar.",
 
-    projects_title: "Featured projects",
-    projects_intro: "Five projects that show how I work, from the initial need to production.",
+    projects_title: "Featured *projects*",
+    projects_intro: "Five projects taken from design to production.",
     see_case: "View project",
     try_demo: "Try the demo",
     video: "Video",
@@ -208,7 +210,7 @@ const translations = {
     p_gke_f1: "HPA autoscaling validated with a load test",
     p_gke_f2: "Deployment script and API health checks",
 
-    more_projects: "More projects",
+    more_projects: "More *projects*",
     p_hotel_sum: "Five BPMN processes orchestrated in Bonita, Node.js REST services and automated Messenger replies with n8n.",
     p_churn_title: "Telecom churn prediction",
     p_churn_sum: "7,043 customers analysed. Random Forest at 85% accuracy (AUC 0.86) and K-Means segmentation into three risk profiles.",
@@ -220,7 +222,7 @@ const translations = {
     p_stock_title: "Product management",
     p_stock_sum: "Mobile stock management app with statistics, and its Node.js/Express API.",
 
-    exp_title: "Work experience",
+    exp_title: "Work *experience*",
     exp0_date: "Jun. – Oct. 2026",
     exp0_role: "Full-Stack Developer, final-year internship",
     exp0_desc: "Ketsanova project, in partnership with VFTM, a farmers' federation in Haute-Matsiatra: Flutter mobile app, Node.js/TypeScript API, React admin platform and showcase website. Built solo with Scrum, in a hybrid setup.",
@@ -243,7 +245,7 @@ const translations = {
     cert3: "Build your first electronic board",
     see_cert: "View certificate",
 
-    skills_title: "Skills",
+    skills_title: "Technical *skills*",
     sk_web: "Web and mobile",
     sk_back: "Back-end and databases",
     sk_lang: "Languages",
@@ -259,11 +261,11 @@ const translations = {
 
     gh_presentation: "Overview on GitHub",
     p_ecollecte_private: "Proprietary source code owned by ISERP, not published.",
-    gh_title: "On GitHub",
+    gh_title: "On *GitHub*",
     gh_intro: "The code of my personal and academic projects. Ketsanova and E-Collecte belong to their clients and aren't published.",
     gh_live: "This section is read live from my profile.",
     gh_cta: "View my GitHub profile",
-    contact_title: "Hiring a developer? Let's talk.",
+    contact_title: "Hiring a developer? *Let's talk.*",
     contact_lead: "I reply within 24 hours. You can also call, email me or book a slot.",
     book_title: "Or book a call directly",
     book_15: "Intro call",
@@ -309,8 +311,8 @@ const translations = {
 };
 
 const pageMeta = {
-  fr: { title: "Shanny RAHAJARASONY — Ingénieur informatique, Full-Stack & IA" },
-  en: { title: "Shanny RAHAJARASONY — Software Engineer, Full-Stack & AI" }
+  fr: { title: "Shanny Rahajarasony · Ingénieur Full-Stack & IA" },
+  en: { title: "Shanny Rahajarasony · Full-Stack & AI Engineer" }
 };
 
 // Langue demandée dans l'adresse (?lang=en) : prioritaire, et indexable par Google

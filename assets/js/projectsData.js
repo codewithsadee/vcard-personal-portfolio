@@ -174,22 +174,22 @@ const projectsData = {
       { src: "./assets/images/capture-adomc/planing.webp", caption: "Résultat (Planning)", caption_en: "Result (timetable)", class: "desktop" }
     ],
     desc_fr: `<h3>1. Vue d'ensemble</h3>
-<p><strong>AutoPlan ENI</strong> est une solution complète de génération et de gestion automatique d'emplois du temps conçue spécifiquement pour l'École Nationale d'Informatique (ENI). Le système repose sur un puissant moteur de contraintes (CSP) couplé à une API moderne et une application multiplateforme.</p>
+<p><strong>AutoPlan ENI</strong> est une solution complète de génération et de gestion automatique d'emplois du temps conçue spécifiquement pour l'École Nationale d'Informatique (ENI). Le système repose sur un solveur de contraintes (CSP), une API Node.js et une application Flutter multiplateforme.</p>
 
-<h4>Fonctionnalités Principales</h4>
+<h4>Fonctionnalités principales</h4>
 <ul>
-  <li><strong>Génération Automatique</strong> : Algorithme CSP avancé avec propagation AC-3, heuristiques MRV + Degré, et Min-Conflicts pour trouver des horaires optimaux.</li>
-  <li><strong>Gestion Complète</strong> : Interface intuitive pour gérer les enseignants, les groupes, les matières et les salles.</li>
-  <li><strong>Tableau de Bord</strong> : Vue d'ensemble des statistiques et de l'état du système.</li>
-  <li><strong>Visualisation Interactive</strong> : Affichage clair et détaillé des plannings générés.</li>
+  <li><strong>Génération automatique</strong> : Algorithme CSP avancé avec propagation AC-3, heuristiques MRV + Degré, et Min-Conflicts pour trouver des horaires optimaux.</li>
+  <li><strong>Gestion complète</strong> : Interface pour gérer les enseignants, les groupes, les matières et les salles.</li>
+  <li><strong>Tableau de bord</strong> : Vue d'ensemble des statistiques et de l'état du système.</li>
+  <li><strong>Visualisation interactive</strong> : Affichage clair et détaillé des plannings générés.</li>
 </ul>
 
-<h3>2. Architecture du Projet</h3>
+<h3>2. Architecture du projet</h3>
 <p>Le projet est divisé en trois composants majeurs :</p>
 <ul>
   <li><strong>autoplan_app (Frontend)</strong> : Application cliente développée avec <strong>Flutter (Dart)</strong> offrant l'interface utilisateur pour les administrateurs et les utilisateurs.</li>
-  <li><strong>autoplan-api (Backend Principal)</strong> : API REST en <strong>Node.js (Express, Prisma, PostgreSQL/MySQL)</strong> servant d'intermédiaire entre l'application, la base de données et le solveur. Elle gère l'authentification et le CRUD des entités.</li>
-  <li><strong>autoplan-solver (Moteur de Contraintes)</strong> : Microservice en <strong>Python (FastAPI)</strong> qui reçoit les données, applique l'algorithme CSP et renvoie un emploi du temps valide.</li>
+  <li><strong>autoplan-api (backend principal)</strong> : API REST en <strong>Node.js (Express, Prisma, PostgreSQL/MySQL)</strong> servant d'intermédiaire entre l'application, la base de données et le solveur. Elle gère l'authentification et le CRUD des entités.</li>
+  <li><strong>autoplan-solver (moteur de contraintes)</strong> : Microservice en <strong>Python (FastAPI)</strong> qui reçoit les données, applique l'algorithme CSP et renvoie un emploi du temps valide.</li>
 </ul>
 
 <h3>Récapitulatif chiffré</h3>
@@ -200,9 +200,9 @@ const projectsData = {
   <div class="stat-card"><span class="stat-number">CSP</span><span class="stat-label">Algorithme</span></div>
 </div>`,
     desc_en: `<h3>1. Overview</h3>
-<p><strong>AutoPlan ENI</strong> is a complete automated schedule generation and management solution designed specifically for the National School of Computer Science (ENI). The system relies on a powerful Constraint Satisfaction Problem (CSP) engine coupled with a modern API and a cross-platform application.</p>
+<p><strong>AutoPlan ENI</strong> is a complete automated schedule generation and management solution designed specifically for the National School of Computer Science (ENI). The system relies on a constraint satisfaction (CSP) solver, a Node.js API and a cross-platform Flutter app.</p>
 
-<h4>Key Features</h4>
+<h4>Features</h4>
 <ul>
   <li><strong>Automated Generation</strong>: Advanced CSP algorithm with AC-3 propagation, MRV + Degree heuristics, and Min-Conflicts to find optimal schedules.</li>
   <li><strong>Comprehensive Management</strong>: Intuitive interface to manage teachers, groups, subjects, and rooms.</li>
@@ -237,23 +237,23 @@ const projectsData = {
       { src: "./assets/images/capture-react-native/tableau-de-bord.webp", caption: "Tableau de Bord", caption_en: "Dashboard" },
       { src: "./assets/images/capture-react-native/les-actions-editer-et-supprimer.webp", caption: "Actions (Éditer / Supprimer)", caption_en: "Actions (edit / delete)" },
       { src: "./assets/images/capture-react-native/editer-un-produit.webp", caption: "Formulaire d'édition", caption_en: "Edit form" },
-      { src: "./assets/images/capture-react-native/statistiques-1.webp", caption: "Statistiques — Histogramme", caption_en: "Statistics — bar chart" },
-      { src: "./assets/images/capture-react-native/statistiques-2.webp", caption: "Statistiques — Camembert", caption_en: "Statistics — pie chart" }
+      { src: "./assets/images/capture-react-native/statistiques-1.webp", caption: "Statistiques : histogramme", caption_en: "Statistics: bar chart" },
+      { src: "./assets/images/capture-react-native/statistiques-2.webp", caption: "Statistiques : camembert", caption_en: "Statistics: pie chart" }
     ],
     desc_fr: `<h3>1. Vue d'ensemble</h3>
-<p><strong>Gestion de Produits</strong> est une application mobile full-stack de gestion d'inventaire développée avec <strong>React Native (Expo)</strong>. Elle permet de gérer un catalogue de produits avec les fonctionnalités CRUD complètes, des statistiques agrégées en temps réel et une visualisation graphique via histogramme et camembert.</p>
+<p><strong>Gestion des produits</strong> est une application mobile full-stack de gestion d'inventaire développée avec <strong>React Native (Expo)</strong>. Elle gère un catalogue de produits (création, lecture, modification, suppression), des statistiques agrégées en temps réel et une visualisation graphique via histogramme et camembert.</p>
 
 <h4>Fonctionnalités</h4>
 <ul>
   <li><strong>Ajouter un produit</strong> : Formulaire avec <code>numProduit</code>, <code>design</code>, <code>prix</code>, <code>quantité</code>.</li>
   <li><strong>Afficher la liste</strong> : FlatList scrollable avec <code>montant = prix × quantité</code> calculé automatiquement.</li>
-  <li><strong>Modifier / Supprimer</strong> : Édition via modal pré-rempli, suppression avec confirmation.</li>
+  <li><strong>Modifier et supprimer</strong> : Édition via modal pré-rempli, suppression avec confirmation.</li>
   <li><strong>Statistiques globales</strong> : Barre fixe affichant montant Min / Max / Total.</li>
   <li><strong>Graphiques</strong> : Visualisation en histogramme (bar chart) et camembert (pie chart).</li>
   <li><strong>Synchronisation</strong> : Pull-to-refresh pour recharger les données depuis le serveur.</li>
 </ul>
 
-<h3>2. Architecture du Projet</h3>
+<h3>2. Architecture du projet</h3>
 <ul>
   <li><strong>mobile/</strong> (Frontend) : Application <strong>React Native + Expo</strong> avec React Navigation, Axios et react-native-chart-kit.</li>
   <li><strong>server/</strong> (Backend) : API REST <strong>Node.js + Express</strong> connectée à une base de données <strong>PostgreSQL</strong>.</li>
@@ -267,7 +267,7 @@ const projectsData = {
   <div class="stat-card"><span class="stat-number">CRUD</span><span class="stat-label">+ Graphiques</span></div>
 </div>`,
     desc_en: `<h3>1. Overview</h3>
-<p><strong>Product Management</strong> is a full-stack mobile inventory management application built with <strong>React Native (Expo)</strong>. It allows managing a product catalog with full CRUD features, real-time aggregated statistics, and graphical visualization via bar chart and pie chart.</p>
+<p><strong>Product Management</strong> is a full-stack mobile inventory management application built with <strong>React Native (Expo)</strong>. It manages a product catalog with full CRUD features, real-time aggregated statistics, and graphical visualization via bar chart and pie chart.</p>
 
 <h4>Features</h4>
 <ul>
@@ -312,27 +312,27 @@ const projectsData = {
       { src: "./assets/images/capture-background-remover/image-fond-transparent.webp", caption: "Export PNG", caption_en: "PNG export", class: "desktop" }
     ],
     desc_fr: `<h3>1. Aperçu de l'Application</h3>
-<p>Une application web full-stack qui supprime automatiquement l'arrière-plan des images grâce au modèle IA <strong>ISNet</strong> (via <code>rembg</code>). L'interface glassmorphism moderne permet également de retoucher le résultat, changer le fond en temps réel et télécharger l'image dans plusieurs formats.</p>
+<p>Une application web full-stack qui supprime automatiquement l'arrière-plan des images grâce au modèle IA <strong>ISNet</strong> (via <code>rembg</code>). L'interface permet aussi de retoucher le résultat, changer le fond en temps réel et télécharger l'image dans plusieurs formats.</p>
 
-<h4>Fonctionnalités Clés</h4>
+<h4>Fonctionnalités</h4>
 <ul>
-  <li><strong>IA haute qualité</strong> : Modèle <code>isnet-general-use</code> avec alpha matting agressif</li>
+  <li><strong>Modèle</strong> : <code>isnet-general-use</code> avec alpha matting agressif</li>
   <li><strong>Multi-formats</strong> : Export en PNG (fond transparent), JPEG (fond blanc) ou SVG (vectoriel)</li>
   <li><strong>Changement de fond</strong> : Fond transparent, couleur unie, couleur personnalisée ou image importée</li>
   <li><strong>Retouche à la gomme</strong> : Outil gomme interactif sur canvas avec taille de pinceau réglable</li>
-  <li><strong>Drag & Drop</strong> : Glisser-déposer ou clic pour uploader (PNG, JPG, WEBP — max 20 Mo)</li>
+  <li><strong>Drag & Drop</strong> : Glisser-déposer ou clic pour uploader (PNG, JPG, WEBP, 20 Mo max)</li>
   <li><strong>Aperçu en temps réel</strong> : Comparaison Avant/Après instantanée après traitement</li>
 </ul>
 
-<h3>2. Architecture Clean / Hexagonale</h3>
-<p>Le projet suit une architecture <strong>Clean Architecture / Hexagonale</strong> côté backend, séparant clairement l'infrastructure de la logique métier.</p>
+<h3>2. Architecture propre et hexagonale</h3>
+<p>Le projet suit une architecture <strong>Architecture propre et hexagonale</strong> côté backend, séparant clairement l'infrastructure de la logique métier.</p>
 <ul>
   <li><strong>Core</strong> : <code>ImageProcessorInterface</code> abstrait et Cas d'usage (<code>RemoveBackgroundUseCase</code>)</li>
   <li><strong>Infrastructure</strong> : Implémentation concrète via <code>RembgProcessor</code> et post-processing NumPy</li>
   <li><strong>Web</strong> : Routes API avec Flask</li>
 </ul>
 
-<h3>3. Technologies & Déploiement</h3>
+<h3>3. Technologies et déploiement</h3>
 <ul>
   <li><strong>Backend</strong> : Flask 3.0, flask-cors, rembg 2.0 (ISNet), Pillow 10, NumPy, Gunicorn 21</li>
   <li><strong>Frontend</strong> : HTML5, Vanilla CSS (Glassmorphism), JavaScript (Canvas API), sans framework externe</li>
@@ -347,15 +347,15 @@ const projectsData = {
   <div class="stat-card"><span class="stat-number">Docker</span><span class="stat-label">Conteneurisation</span></div>
 </div>`,
     desc_en: `<h3>1. Application Overview</h3>
-<p>A full-stack web application that automatically removes image backgrounds using the <strong>ISNet</strong> AI model (via <code>rembg</code>). The modern glassmorphism interface also allows users to retouch the result, change the background in real-time, and download the image in multiple formats.</p>
+<p>A full-stack web application that automatically removes image backgrounds using the <strong>ISNet</strong> AI model (via <code>rembg</code>). The interface also lets users retouch the result, change the background in real-time, and download the image in multiple formats.</p>
 
 <h4>Key Features</h4>
 <ul>
-  <li><strong>High-quality AI</strong>: <code>isnet-general-use</code> model with aggressive alpha matting</li>
+  <li><strong>Model</strong>: <code>isnet-general-use</code> with aggressive alpha matting</li>
   <li><strong>Multi-format</strong>: Export to PNG (transparent), JPEG (white), or SVG (vector)</li>
   <li><strong>Background Change</strong>: Transparent, solid colors, custom colors, or imported image</li>
   <li><strong>Eraser Retouch</strong>: Interactive eraser tool on canvas with adjustable brush size</li>
-  <li><strong>Drag & Drop</strong>: Drag and drop or click to upload (PNG, JPG, WEBP — max 20 MB)</li>
+  <li><strong>Drag & Drop</strong>: Drag and drop or click to upload (PNG, JPG, WEBP, 20 MB max)</li>
   <li><strong>Real-time Preview</strong>: Instant Before/After comparison post-processing</li>
 </ul>
 
@@ -394,18 +394,18 @@ const projectsData = {
 
 <h4>Workflow automatisé</h4>
 <ul>
-  <li><strong>Agent A (Scraper)</strong> : Récupération intelligente du contenu avec <code>newspaper3k</code> et <code>BeautifulSoup</code>.</li>
+  <li><strong>Agent A (Scraper)</strong> : Extraction du contenu avec <code>newspaper3k</code> et <code>BeautifulSoup</code>.</li>
   <li><strong>Agent B (Summarizer)</strong> : Génération de résumés concis via l'API <strong>OpenAI GPT-4</strong>.</li>
   <li><strong>Agent C (Translator)</strong> : Traduction multilingue (8 langues supportées) avec <strong>OpenAI GPT-4</strong>.</li>
   <li><strong>Agent D (Publisher)</strong> : Publication automatique sur <strong>Notion</strong> avec gestion des métadonnées et tags.</li>
 </ul>
 
-<h3>2. Architecture & Orchestration</h3>
+<h3>2. Architecture et orchestration</h3>
 <p>Le système est coordonné par un <strong>Superviseur (Orchestrator)</strong> qui gère le workflow séquentiel, assure un retry automatique en cas d'échec (robustesse) et génère un reporting détaillé du traitement.</p>
 
-<h3>3. Technologies & Déploiement</h3>
+<h3>3. Technologies et déploiement</h3>
 <ul>
-  <li><strong>Langage & Outils</strong> : Python 3.12, Pydantic (validation de configuration)</li>
+  <li><strong>Langage et outils</strong> : Python 3.12, Pydantic (validation de configuration)</li>
   <li><strong>APIs</strong> : OpenAI GPT-4 API, Notion API</li>
   <li><strong>Déploiement</strong> : Application entièrement <strong>Dockerisée</strong> (Dockerfile et docker-compose) pour un déploiement simplifié et prêt pour la production.</li>
 </ul>
@@ -422,7 +422,7 @@ const projectsData = {
 
 <h4>Automated Workflow</h4>
 <ul>
-  <li><strong>Agent A (Scraper)</strong>: Intelligent content retrieval using <code>newspaper3k</code> and <code>BeautifulSoup</code>.</li>
+  <li><strong>Agent A (Scraper)</strong>: Content extraction with <code>newspaper3k</code> and <code>BeautifulSoup</code>.</li>
   <li><strong>Agent B (Summarizer)</strong>: Generation of concise summaries via the <strong>OpenAI GPT-4</strong> API.</li>
   <li><strong>Agent C (Translator)</strong>: Multilingual translation (8 supported languages) with <strong>OpenAI GPT-4</strong>.</li>
   <li><strong>Agent D (Publisher)</strong>: Automatic publication on <strong>Notion</strong> with metadata and tag management.</li>
@@ -448,7 +448,7 @@ const projectsData = {
   },
 
   "hotel-bpm": {
-    title: "Hotel & Restaurant SOA — Life Smoothly",
+    title: "Hotel & Restaurant SOA (Life Smoothly)",
     category: "Full-Stack",
     image: "./assets/images/project-bpm.webp",
     github: "https://github.com/shanny-lala/hotel-soa",
@@ -491,12 +491,12 @@ const projectsData = {
   <li><strong>restaurant-service</strong> : Menus, commandes, intégration facture</li>
 </ul>
 
-<h3>3. Technologies & Déploiement</h3>
+<h3>3. Technologies et déploiement</h3>
 <ul>
   <li><strong>Backend</strong> : Node.js, Express.js, Prisma ORM</li>
   <li><strong>Frontend</strong> : React 18, Vite, Lucide React</li>
   <li><strong>Base de données</strong> : PostgreSQL 16 (×2 : hotel_db, restaurant_db)</li>
-  <li><strong>Automatisation & Stockage</strong> : n8n (workflows Facebook), MinIO (compatible S3)</li>
+  <li><strong>Automatisation et stockage</strong> : n8n (workflows Facebook), MinIO (compatible S3)</li>
   <li><strong>Déploiement</strong> : Conteneurisé avec Docker et Docker Compose</li>
   <li><strong>Modélisation</strong> : 5 diagrammes BPMN (.drawio)</li>
 </ul>
@@ -509,7 +509,7 @@ const projectsData = {
   <div class="stat-card"><span class="stat-number">5</span><span class="stat-label">Processus BPMN</span></div>
 </div>`,
     desc_en: `<h3>1. Overview</h3>
-<p><strong>Life Smoothly</strong> is a comprehensive hotel and restaurant management system based on a <strong>Service-Oriented Architecture (SOA)</strong> with BPMN modeling of business processes. It automatically orchestrates all processes: booking, billing, housekeeping, stock management, and real-time monitoring via a dashboard.</p>
+<p><strong>Life Smoothly</strong> is a hotel and restaurant management system based on a <strong>Service-Oriented Architecture (SOA)</strong> with BPMN modeling of business processes. It automatically orchestrates all processes: booking, billing, housekeeping, stock management, and real-time monitoring via a dashboard.</p>
 
 <h4>Automated Processes (Complete Chain)</h4>
 <ul>
@@ -565,11 +565,11 @@ const projectsData = {
       { src: "./assets/images/capture-datamining/workflow-complet-tous-les-noeuds-connectes-et-en-vert.webp", caption: "Workflow ML complet", caption_en: "Full ML workflow", class: "desktop" },
       { src: "./assets/images/capture-datamining/csv-reader-table-de-donnees-7-043-lignes-x-21-colonnes.webp", caption: "Dataset : 7 043 lignes × 21 colonnes", caption_en: "Dataset: 7,043 rows × 21 columns", class: "desktop" },
       { src: "./assets/images/capture-datamining/statistics-tableau-des-statistiques-descriptives-de-toutes-les-colonnes.webp", caption: "Statistiques descriptives", caption_en: "Descriptive statistics", class: "desktop" },
-      { src: "./assets/images/capture-datamining/rule-engine-regle-creant-la-colonne-churn-num-0-ou-1.webp", caption: "Feature Engineering — Churn_Num", caption_en: "Feature engineering — Churn_Num", class: "desktop" },
+      { src: "./assets/images/capture-datamining/rule-engine-regle-creant-la-colonne-churn-num-0-ou-1.webp", caption: "Feature engineering : Churn_Num", caption_en: "Feature engineering: Churn_Num", class: "desktop" },
       { src: "./assets/images/capture-datamining/arbre-de-decision-visualise-decision-tree-view-avec-branches-et-noeuds.webp", caption: "Arbre de Décision visualisé", caption_en: "Decision tree view", class: "desktop" },
-      { src: "./assets/images/capture-datamining/scorer-decision-tree-matrice-de-confusion-et-metriques-de-performance.webp", caption: "Scorer — Decision Tree", caption_en: "Scorer — Decision Tree", class: "desktop" },
-      { src: "./assets/images/capture-datamining/scorer-random-forest-matrice-de-confusion-et-metriques-de-performance.webp", caption: "Scorer — Random Forest", caption_en: "Scorer — Random Forest", class: "desktop" },
-      { src: "./assets/images/capture-datamining/courbe-roc-comparaison-decision-tree-vs-random-forest.webp", caption: "Courbe ROC — Comparaison des modèles", caption_en: "ROC curve — model comparison", class: "desktop" },
+      { src: "./assets/images/capture-datamining/scorer-decision-tree-matrice-de-confusion-et-metriques-de-performance.webp", caption: "Scorer : Decision Tree", caption_en: "Scorer: Decision Tree", class: "desktop" },
+      { src: "./assets/images/capture-datamining/scorer-random-forest-matrice-de-confusion-et-metriques-de-performance.webp", caption: "Scorer : Random Forest", caption_en: "Scorer: Random Forest", class: "desktop" },
+      { src: "./assets/images/capture-datamining/courbe-roc-comparaison-decision-tree-vs-random-forest.webp", caption: "Courbe ROC : comparaison des modèles", caption_en: "ROC curve: model comparison", class: "desktop" },
       { src: "./assets/images/capture-datamining/k-means-centres-des-3-clusters-et-repartition-des-clients.webp", caption: "K-Means : 3 clusters de clients", caption_en: "K-Means: 3 customer clusters", class: "desktop" },
       { src: "./assets/images/capture-datamining/silhouette-coefficient-evaluation-de-la-qualite-des-clusters.webp", caption: "Coefficient de Silhouette", caption_en: "Silhouette coefficient", class: "desktop" },
       { src: "./assets/images/capture-datamining/excel-writer-fichier-resultats-churn-xlsx-genere.webp", caption: "Export Excel des prédictions", caption_en: "Excel export of predictions", class: "desktop" }
@@ -581,7 +581,7 @@ const projectsData = {
 <ul>
   <li><strong>Source</strong> : IBM Sample Data (disponible sur Kaggle)</li>
   <li><strong>Taille</strong> : 7 043 lignes × 21 variables</li>
-  <li><strong>Variable cible</strong> : <code>Churn</code> (Yes / No) — taux de churn ~26.5%</li>
+  <li><strong>Variable cible</strong> : <code>Churn</code> (Yes / No), taux de churn d'environ 26,5 %</li>
   <li><strong>Variables clés</strong> : <code>tenure</code>, <code>Contract</code>, <code>MonthlyCharges</code>, <code>InternetService</code></li>
 </ul>
 
@@ -592,10 +592,10 @@ const projectsData = {
   <li><strong>Pipeline ML</strong> : Decision Tree, Random Forest, K-Means, Scoring, Export Excel</li>
 </ul>
 
-<h3>3. Résultats et Algorithmes</h3>
+<h3>3. Résultats et algorithmes</h3>
 <ul>
   <li><strong>Decision Tree</strong> : Classification supervisée avec visualisation de l'arbre (branches, noeuds, feuilles)</li>
-  <li><strong>Random Forest</strong> : Meilleure exactitude (85 %, AUC 0,86) — surpasse le Decision Tree sur la courbe ROC</li>
+  <li><strong>Random Forest</strong> : Meilleure exactitude (85 %, AUC 0,86), devant le Decision Tree sur la courbe ROC</li>
   <li><strong>K-Means (k=3)</strong> : Segmentation en 3 profils de risque (clients fidèles, risque moyen, churners potentiels)</li>
   <li><strong>Évaluation</strong> : Matrice de confusion, Courbe ROC, Coefficient de Silhouette</li>
 </ul>
@@ -614,7 +614,7 @@ const projectsData = {
 <ul>
   <li><strong>Source</strong>: IBM Sample Data (available on Kaggle)</li>
   <li><strong>Size</strong>: 7,043 rows × 21 variables</li>
-  <li><strong>Target variable</strong>: <code>Churn</code> (Yes / No) — churn rate ~26.5%</li>
+  <li><strong>Target variable</strong>: <code>Churn</code> (Yes / No), churn rate around 26.5%</li>
   <li><strong>Key variables</strong>: <code>tenure</code>, <code>Contract</code>, <code>MonthlyCharges</code>, <code>InternetService</code></li>
 </ul>
 
@@ -628,7 +628,7 @@ const projectsData = {
 <h3>3. Results and Algorithms</h3>
 <ul>
   <li><strong>Decision Tree</strong>: Supervised classification with visual tree rendering (branches, nodes, leaves)</li>
-  <li><strong>Random Forest</strong>: Best accuracy (85%, AUC 0.86) — outperforms Decision Tree on the ROC curve</li>
+  <li><strong>Random Forest</strong>: Best accuracy (85%, AUC 0.86), ahead of Decision Tree on the ROC curve</li>
   <li><strong>K-Means (k=3)</strong>: Segmentation into 3 risk profiles (loyal customers, medium risk, potential churners)</li>
   <li><strong>Evaluation</strong>: Confusion Matrix, ROC Curve, Silhouette Coefficient</li>
 </ul>
@@ -662,7 +662,7 @@ const projectsData = {
   <li><strong>Moteur de Décision (<code>Observer</code>)</strong> : Logique à hystérésis pour éviter les oscillations (seuils à 30% et 70%).</li>
 </ul>
 
-<h3>2. Résultats et Performances</h3>
+<h3>2. Résultats et performances</h3>
 <p>La simulation, exécutée sur 67 jours (1617 ticks), a permis de valider les KPIs suivants :</p>
 <ul>
   <li><strong>WUE (Water Use Efficiency)</strong> : 10.85 (Objectif > 1.5 dépassé).</li>
@@ -732,7 +732,7 @@ const projectsData = {
 
 <h4>Architecture technique</h4>
 <ul>
-  <li><strong>Application mobile</strong> : Flutter (Dart) — Android & iOS</li>
+  <li><strong>Application mobile</strong> : Flutter (Dart), Android et iOS</li>
   <li><strong>Backend API</strong> : Node.js + Express.js + TypeScript</li>
   <li><strong>Base de données serveur</strong> : PostgreSQL avec Prisma ORM</li>
   <li><strong>Base de données locale</strong> : SQLite (sqflite)</li>
@@ -746,7 +746,7 @@ const projectsData = {
 <ul>
   <li><strong>Écran de connexion</strong> : Validation en temps réel, visibilité du mot de passe, token JWT.</li>
   <li><strong>Écran d'inscription</strong> : Nom, prénom, email, téléphone et mot de passe. Attente de validation.</li>
-  <li><strong>Mot de passe oublié / Réinitialisation</strong> : Envoi de code par email.</li>
+  <li><strong>Mot de passe oublié et réinitialisation</strong> : Envoi de code par email.</li>
 </ul>
 
 <h3>3. Espace Agent (Utilisateur)</h3>
@@ -755,7 +755,7 @@ const projectsData = {
   <li><strong>Profil Agent</strong> : Modification des informations, upload de photo depuis galerie/caméra.</li>
 </ul>
 
-<h3>4. Gestion des Clients</h3>
+<h3>4. Gestion des clients</h3>
 <ul>
   <li><strong>Liste et carte géographique</strong> : Recherche, pull-to-refresh, mode hors-ligne, géolocalisation GPS.</li>
   <li><strong>Historique et détail</strong> : Chronologie des interactions avec chaque client.</li>
@@ -771,8 +771,8 @@ const projectsData = {
 <h3>6. Module ISERP (Statistiques et Recherche)</h3>
 <ul>
   <li><strong>Échantillonnage</strong> : Création d'échantillons basés sur 2 à 10 critères croisés.</li>
-  <li><strong>Questionnaires Quantitatifs</strong> : Une variable, deux variables, échelle de Likert. Statistiques générées automatiquement.</li>
-  <li><strong>Questionnaires Qualitatifs</strong> : Analyse thématique, attribution de codes, génération de thèmes via IA/API.</li>
+  <li><strong>Questionnaires quantitatifs</strong> : Une variable, deux variables, échelle de Likert. Statistiques générées automatiquement.</li>
+  <li><strong>Questionnaires qualitatifs</strong> : Analyse thématique, attribution de codes, génération de thèmes via IA/API.</li>
 </ul>
 
 <h3>7. Synchronisation et mode hors-ligne</h3>
@@ -780,7 +780,7 @@ const projectsData = {
 
 <h3>8. Panel d'Administration</h3>
 <ul>
-  <li><strong>Tableau de bord & Stats</strong> : Statistiques globales, graphiques de tendance, analyse des réponses et export CSV.</li>
+  <li><strong>Tableau de bord et statistiques</strong> : Statistiques globales, graphiques de tendance, analyse des réponses et export CSV.</li>
   <li><strong>Gestion</strong> : Validation des utilisateurs, gestion des types de formulaires et questions, journal d'activités, traçabilité.</li>
 </ul>
 
@@ -801,7 +801,7 @@ const projectsData = {
 
 <h4>Technical Architecture</h4>
 <ul>
-  <li><strong>Mobile App</strong>: Flutter (Dart) — Android & iOS</li>
+  <li><strong>Mobile App</strong>: Flutter (Dart), Android and iOS</li>
   <li><strong>Backend API</strong>: Node.js + Express.js + TypeScript</li>
   <li><strong>Server Database</strong>: PostgreSQL with Prisma ORM</li>
   <li><strong>Local Database</strong>: SQLite (sqflite)</li>
@@ -811,7 +811,7 @@ const projectsData = {
 <h4>Operational Modes</h4>
 <p>The application works in an <strong>offline-first mode</strong>: data is stored locally (SQLite) and syncs automatically with the server when network connectivity is restored. This ensures uninterrupted use in the field.</p>
 
-<h3>2. Key Features</h3>
+<h3>2. Features</h3>
 <ul>
   <li><strong>Authentication & Account Management</strong>: Login, Registration with admin approval, JWT token management, and Password Reset.</li>
   <li><strong>Agent Workspace</strong>: Personalized dashboard with real-time stats, connectivity indicators, notifications, and profile management (with camera/gallery upload).</li>
@@ -864,15 +864,15 @@ const projectsData = {
 
 <h3>2. Fonctionnalités et Endpoints API</h3>
 <ul>
-  <li><strong>Gestion des Tâches</strong> : Liste (paginée avec filtrage), Création, Modification, Suppression et Statistiques agrégées.</li>
+  <li><strong>Gestion des tâches</strong> : Liste (paginée avec filtrage), Création, Modification, Suppression et Statistiques agrégées.</li>
   <li><strong>Monitoring</strong> : Probes Kubernetes (Liveness via <code>/health</code>, Readiness via <code>/ready</code>).</li>
 </ul>
 
-<h3>3. Déploiement et Autoscaling</h3>
+<h3>3. Déploiement et autoscaling</h3>
 <ul>
-  <li><strong>Déploiement Local (Minikube)</strong> : Script d'automatisation complet avec configuration du metrics-server.</li>
+  <li><strong>Déploiement local (Minikube)</strong> : Script d'automatisation complet avec configuration du metrics-server.</li>
   <li><strong>Déploiement Cloud (GCP/GKE)</strong> : Cluster GKE provisionné, images hébergées sur GCR (Google Container Registry).</li>
-  <li><strong>Test de Charge</strong> : Scripts avec Apache Benchmark (ab) pour déclencher l'autoscaling CPU/Mémoire en simulant jusqu'à 10 000 requêtes.</li>
+  <li><strong>Test de charge</strong> : Scripts avec Apache Benchmark (ab) pour déclencher l'autoscaling CPU/Mémoire en simulant jusqu'à 10 000 requêtes.</li>
 </ul>
 
 <h3>Récapitulatif chiffré</h3>
