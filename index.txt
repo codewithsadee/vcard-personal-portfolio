@@ -2,54 +2,48 @@ vCard - Personal Portfolio
 
 # sidebar
 
-alt = Richard hanrick
-Richard hanrick
-Web developer
+alt = Anastasia Stakich Headshot
+Anastasia Stakich
+Science & healthcare communicator
 
 Show Contacts
 
-Email
-richard@example.com
+Personal Email
+anastasia_n_hall@outlook.com
 
-Phone
-+1 (213) 352-2795
-
-Birthday
-June 23, 1982
+Work Email
+ahall@polybio.org
 
 Location
-Sacramento, California, USA
+Greater Toronto Area, Ontario, Canada
 
 # navbar
 
 About
 Resume
-Portfolio
-Blog
+Projects
+Publications
 Contact
 
 # about
 
 About me
 
-I'm Creative Director and UI/UX Designer from Sydney, Australia, working in web development and print media. I enjoy turning complex problems into simple, beautiful and intuitive designs.
-
-My job is to build your website so that it is functional and user-friendly but at the same time attractive. Moreover, I add personal touch to your product and make sure that is eye-catching and easy to use. My aim is to bring across your message and identity in the most creative way. I created web design for many famous brand companies.
-
+I'm a science and healthcare communicator well-versed in the research universes of infectious diseases, immunology, microbiology and genetics. My professional interests are infection-associated chronic illnesses, translational medicine, and scientific collaboration to maximize real-world progress for patients.
 
 ## service
 
-What i'm doing
+What I do
 
-alt = design icon
+alt = 
 Web design
 The most modern and high-quality design made at a professional level.
 
-alt = Web development icon
+alt = 
 Web development
 High-quality development of sites at the professional level.
 
-alt = mobile app icon
+alt = 
 Mobile apps
 Professional development of applications for iOS and Android.
 
