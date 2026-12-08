@@ -385,7 +385,7 @@ const projectsData = {
   "multi-agent": {
     title: "Plateforme Multi-Agents IA",
     category: "IA & Data",
-    image: "./assets/images/project-multi-agent-flow.webp",
+    image: "./assets/images/project-multi-agent.webp",
     github: "https://github.com/shanny-lala/ai-multi-agent-orchestrator",
     demo: "",
     youtube: "",

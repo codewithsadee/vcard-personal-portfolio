@@ -29,12 +29,18 @@
     });
   }
 
-  // Bascule : un fondu court entre les deux thèmes
-  function toggle() {
+  // Bascule, avec un cercle qui s'étend depuis le point d'origine (x, y)
+  function toggle(x, y) {
     const next = current() === "light" ? "dark" : "light";
     const save = () => { apply(next); try { localStorage.setItem(KEY, next); } catch (e) { /* ignore */ } label(); };
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!document.startViewTransition || reduce) return save();
+
+    x = x ?? innerWidth - 40; y = y ?? 30;
+    const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    root.style.setProperty("--tx", `${x}px`);
+    root.style.setProperty("--ty", `${y}px`);
+    root.style.setProperty("--tr", `${r}px`);
     root.classList.add("theme-switching");
     const vt = document.startViewTransition(save);
     vt.finished.finally(() => root.classList.remove("theme-switching"));

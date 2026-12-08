@@ -75,6 +75,7 @@
 
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Aller au contenu</a>
+  <div class="scroll-progress" aria-hidden="true" data-progress></div>
 
   <!-- ═══ EN-TÊTE ═══ -->
   <header class="site-header" data-header>
@@ -117,11 +118,19 @@
 
     <!-- ═══ ACCUEIL ═══ -->
     <section class="hero" id="top">
+      <div class="hero-bg" aria-hidden="true">
+        <span class="glow glow-gold"></span>
+        <span class="glow glow-blue"></span>
+        <span class="grid-lines"></span>
+      </div>
       <div class="wrap hero-grid">
         <div class="hero-text">
-          <p class="hero-role" data-i18n="hero_role">Shanny Rahajarasony, ingénieur informatique Full-Stack &amp; IA</p>
-          <h1 class="hero-title" data-i18n="hero_title">Je conçois et livre des applications mobiles et web complètes, de l'API au déploiement</h1>
-          <p class="hero-lead"><span data-i18n="hero_lead">Diplômé ingénieur de l'ENI de Fianarantsoa en 2026. J'ai livré seul Ketsanova pour la VFTM : application Flutter hors connexion, API, administration et capteurs IoT.</span> <span class="lead-stack" data-i18n="hero_lead_stack">Je travaille avec Flutter, React, TypeScript, Node.js, Python, PostgreSQL, Docker, Kubernetes et Google Cloud, et j'ajoute l'IA (GPT-4, Gemini, Claude) et l'IoT (ESP32, Arduino) quand le projet le demande.</span></p>
+          <p class="hero-role" data-i18n-aria="hero_role" aria-label="Shanny Rahajarasony, ingénieur informatique Full-Stack & IA">
+            <span aria-hidden="true" data-i18n="hero_role_prefix">Shanny Rahajarasony, ingénieur</span>
+            <span class="typed" aria-hidden="true" data-typed>Full&#8209;Stack</span><span class="caret" aria-hidden="true"></span>
+          </p>
+          <h1 class="hero-title" data-i18n="hero_title">Je construis des applications web et mobiles de bout en bout, et j'y intègre l'IA quand elle sert le produit.</h1>
+          <p class="hero-lead" data-i18n="hero_lead">Ingénieur informatique diplômé de l'ENI de Fianarantsoa en 2026. Je conçois l'API, l'interface et le déploiement avec Flutter, React, TypeScript, Node.js, Python, PostgreSQL, Docker, Kubernetes et Google Cloud, et j'intègre l'IA (GPT-4, Gemini, Claude) et l'IoT (ESP32, Arduino) quand le projet le demande.</p>
 
           <p class="availability">
             <span class="dot" aria-hidden="true"></span>
@@ -129,11 +138,11 @@
           </p>
 
           <div class="hero-cta">
-            <a class="btn btn-primary" href="./assets/cv/CV_Shanny_Rahajarasony.pdf" download data-cv aria-haspopup="menu" aria-expanded="false">
+            <a class="btn btn-primary" href="./assets/cv/CV_Shanny_Rahajarasony.pdf" download data-cv aria-haspopup="menu" aria-expanded="false" data-magnetic>
               <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               <span data-i18n="cta_cv">Télécharger mon CV</span>
             </a>
-            <a class="btn btn-ghost" href="#contact" data-i18n="cta_contact">Me contacter</a>
+            <a class="btn btn-ghost" href="#contact" data-magnetic data-i18n="cta_contact">Me contacter</a>
           </div>
 
           <ul class="hero-links">
@@ -155,13 +164,20 @@
     <section class="stats-band" aria-label="Chiffres clés">
       <div class="wrap">
         <ul class="counters">
-          <li><strong>10</strong><span data-i18n="stat_projects">projets présentés</span></li>
-          <li><strong>47</strong><span data-i18n="stat_screens">écrans Flutter livrés pour l'ISERP</span></li>
-          <li><strong>85&nbsp;%</strong><span data-i18n="stat_accuracy">d'exactitude sur la prédiction du churn</span></li>
-          <li><strong>3</strong><span data-i18n="stat_internships">stages en entreprise</span></li>
+          <li><strong data-count="10">10</strong><span data-i18n="stat_projects">projets présentés</span></li>
+          <li><strong data-count="47">47</strong><span data-i18n="stat_screens">écrans Flutter livrés pour l'ISERP</span></li>
+          <li><strong data-count="85" data-suffix="&nbsp;%">85&nbsp;%</strong><span data-i18n="stat_accuracy">d'exactitude sur la prédiction du churn</span></li>
+          <li><strong data-count="3">3</strong><span data-i18n="stat_internships">stages en entreprise</span></li>
         </ul>
       </div>
 
+      <div class="marquee" aria-label="Technologies utilisées">
+        <ul class="marquee-track">
+          <li>Flutter</li><li>React</li><li>React Native</li><li>Node.js</li><li>TypeScript</li><li>Python</li>
+          <li>FastAPI</li><li>Flask</li><li>Prisma</li><li>PostgreSQL</li><li>MongoDB</li><li>Docker</li>
+          <li>Kubernetes</li><li>Google Cloud</li><li>OpenAI GPT-4</li><li>scikit-learn</li><li>Bonita BPM</li><li>n8n</li>
+        </ul>
+      </div>
     </section>
 
     <!-- ═══ PROJETS PHARES ═══ -->
@@ -178,7 +194,7 @@
             <img src="./assets/images/capture-ketsanova/miniature.webp" srcset="./assets/images/capture-ketsanova/miniature-480.webp 480w, ./assets/images/capture-ketsanova/miniature-800.webp 800w, ./assets/images/capture-ketsanova/miniature.webp 1600w" sizes="(max-width: 900px) 92vw, 50vw" alt="" loading="lazy" width="1600" height="1000">
           </a>
           <div class="feature-body">
-            <p class="feature-context"><span class="status status-delivered" data-i18n="status_delivered">Livré</span><span data-i18n="p_ketsa_ctx">Stage de fin d'études et mémoire, VFTM, 2026</span></p>
+            <p class="feature-context" data-i18n="p_ketsa_ctx">Stage de fin d'études et mémoire, VFTM, 2026</p>
             <h3><a href="projets/ketsanova">Ketsanova</a></h3>
             <p data-i18n="p_ketsa_sum">Plateforme agricole pour les paysans de la Haute-Matsiatra : suivi des cultures, aide au diagnostic des maladies par photo, météo, marketplace et entraide, même avec une connexion intermittente.</p>
             <ul class="facts">
@@ -199,7 +215,7 @@
             <img src="./assets/images/capture-e-collecte/miniature-e-collecte.webp" srcset="./assets/images/capture-e-collecte/miniature-e-collecte-480.webp 480w, ./assets/images/capture-e-collecte/miniature-e-collecte-800.webp 800w, ./assets/images/capture-e-collecte/miniature-e-collecte.webp 1366w" sizes="(max-width: 900px) 92vw, 50vw" alt="" loading="lazy" width="1366" height="768">
           </a>
           <div class="feature-body">
-            <p class="feature-context"><span class="status status-delivered" data-i18n="status_delivered">Livré</span><span data-i18n="p_ecollecte_ctx">Stage en entreprise, ISERP, 2024</span></p>
+            <p class="feature-context" data-i18n="p_ecollecte_ctx">Stage en entreprise, ISERP, 2024</p>
             <h3><a href="projets/e-collecte">E-Collecte</a></h3>
             <p data-i18n="p_ecollecte_sum">Application mobile de collecte de données sur le terrain, avec son back-end, conçue et livrée seul pour l'ISERP.</p>
             <ul class="facts">
@@ -222,7 +238,7 @@
             <img src="./assets/images/capture-background-remover/miniature.webp" srcset="./assets/images/capture-background-remover/miniature-480.webp 480w, ./assets/images/capture-background-remover/miniature.webp 672w" sizes="(max-width: 900px) 92vw, 50vw" alt="" loading="lazy" width="672" height="373">
           </a>
           <div class="feature-body">
-            <p class="feature-context"><span class="status status-live" data-i18n="status_live">En ligne</span><span data-i18n="p_bg_ctx">Projet personnel, 2026</span></p>
+            <p class="feature-context" data-i18n="p_bg_ctx">Projet personnel en production, 2026</p>
             <h3><a href="projets/bg-remover">BG Remover Pro</a></h3>
             <p data-i18n="p_bg_sum">Suppression d'arrière-plan par IA, utilisable en ligne. Modèle ISNet avec alpha matting, API Flask en architecture hexagonale.</p>
             <ul class="facts">
@@ -244,7 +260,7 @@
             <img src="./assets/images/capture-adomc/miniature.webp" srcset="./assets/images/capture-adomc/miniature-480.webp 480w, ./assets/images/capture-adomc/miniature-800.webp 800w, ./assets/images/capture-adomc/miniature.webp 1366w" sizes="(max-width: 900px) 92vw, 50vw" alt="" loading="lazy" width="1366" height="768">
           </a>
           <div class="feature-body">
-            <p class="feature-context"><span class="status status-done" data-i18n="status_done">Terminé</span><span data-i18n="p_autoplan_ctx">Projet académique, ENI, 2026</span></p>
+            <p class="feature-context" data-i18n="p_autoplan_ctx">Projet académique, ENI, 2026</p>
             <h3><a href="projets/autoplan">AutoPlan ENI</a></h3>
             <p data-i18n="p_autoplan_sum">Génération automatique des emplois du temps de l'école à partir des contraintes de salles, d'enseignants et de groupes.</p>
             <ul class="facts">
@@ -266,7 +282,7 @@
             <img src="./assets/images/capture-gcp/miniature.webp" srcset="./assets/images/capture-gcp/miniature-480.webp 480w, ./assets/images/capture-gcp/miniature-800.webp 800w, ./assets/images/capture-gcp/miniature.webp 1366w" sizes="(max-width: 900px) 92vw, 50vw" alt="" loading="lazy" width="1366" height="768">
           </a>
           <div class="feature-body">
-            <p class="feature-context"><span class="status status-done" data-i18n="status_done">Terminé</span><span data-i18n="p_gke_ctx">Projet cloud, 2026</span></p>
+            <p class="feature-context" data-i18n="p_gke_ctx">Projet cloud, 2026</p>
             <h3><a href="projets/gke-mern">MERN sur Kubernetes (GKE)</a></h3>
             <p data-i18n="p_gke_sum">Une application MERN complète déployée sur Google Kubernetes Engine, avec un déploiement automatisé et une mise à l'échelle automatique.</p>
             <ul class="facts">
@@ -302,7 +318,7 @@
           </li>
           <li class="card">
             <a href="projets/multi-agent">
-              <img src="./assets/images/project-multi-agent-flow.webp" srcset="./assets/images/project-multi-agent-flow-480.webp 480w, ./assets/images/project-multi-agent-flow-800.webp 800w, ./assets/images/project-multi-agent-flow.webp 1600w" sizes="(max-width: 700px) 92vw, (max-width: 1400px) 30vw, 22vw" alt="" loading="lazy" width="1600" height="1000">
+              <img src="./assets/images/project-multi-agent.webp" srcset="./assets/images/project-multi-agent-480.webp 480w, ./assets/images/project-multi-agent-800.webp 800w, ./assets/images/project-multi-agent.webp 1024w" sizes="(max-width: 700px) 92vw, (max-width: 1400px) 30vw, 22vw" alt="" loading="lazy" width="1024" height="1024">
               <h4 data-i18n="p_multi_title">Plateforme multi-agents IA</h4>
               <p data-i18n="p_multi_sum">Quatre agents Python coordonnés par un superviseur : collecte web, résumé et traduction avec GPT-4, publication dans Notion.</p>
               <ul class="tags"><li>Python</li><li>GPT-4</li><li>Notion API</li></ul>
@@ -432,9 +448,9 @@
         <div class="section-head gh-head">
           <div>
             <h2 id="github-title" data-i18n="gh_title">Sur GitHub</h2>
-            <p><span data-i18n="gh_intro">Tout le code de mes projets est public.</span> <span class="gh-live" data-i18n="gh_live">Ces informations sont lues en direct depuis mon profil.</span></p>
+            <p><span data-i18n="gh_intro">Le code de mes projets personnels et académiques. Ketsanova et E-Collecte appartiennent à leurs clients et ne sont pas publiés.</span> <span class="gh-live" data-i18n="gh_live">Ces informations sont lues en direct depuis mon profil.</span></p>
           </div>
-          <a class="btn btn-ghost" href="https://github.com/shanny-lala" target="_blank" rel="noopener">
+          <a class="btn btn-ghost" href="https://github.com/shanny-lala" target="_blank" rel="noopener" data-magnetic>
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 00-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 015.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0012 .5z"/></svg>
             <span data-i18n="gh_cta">Voir mon profil GitHub</span>
           </a>
@@ -511,7 +527,7 @@
             <small class="form-hint" id="hint-message" data-hint="message" aria-live="polite" hidden></small>
           </label>
           <p class="form-error" data-form-error role="alert" hidden></p>
-          <button class="btn btn-primary" type="submit" disabled data-form-btn>
+          <button class="btn btn-primary" type="submit" disabled data-magnetic data-form-btn>
             <span class="spinner" aria-hidden="true"></span>
             <span data-form-label data-i18n="form_submit">Envoyer le message</span>
           </button>
