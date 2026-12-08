@@ -261,12 +261,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* icônes rondes des réseaux */
 .hero-socials { display: flex; gap: 10px; }
-.hero-socials a {
+.hero-socials a, .footer-links a.icon-link {
   display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
   color: var(--muted); background: var(--glass-hi); border: 1px solid var(--glass-border);
   transition: color var(--dur-fast), border-color var(--dur-fast), background-color var(--dur-fast), transform var(--dur) var(--ease-out);
 }
-.hero-socials a:hover { color: var(--on-gold); background: var(--gold); border-color: var(--gold); transform: translateY(-3px); }
+.hero-socials a:hover, .footer-links a.icon-link:hover { color: var(--on-gold); background: var(--gold); border-color: var(--gold); transform: translateY(-3px); }
 
 /* chiffres clés dans un encadré */
 .counters {
@@ -1503,3 +1503,96 @@ html[data-theme="light"] .timeline > li.is-active .when::before { color: var(--g
   .plain-list li { padding-right: 64px; }
   .plain-list p .muted { font-size: 1.4rem; }
 }
+
+/* pied de page : lien de réservation puis icônes rondes */
+.footer-links { align-items: center; gap: 10px; }
+.footer-links li:first-child { margin-right: 14px; }
+.footer-links a.icon-link { color: var(--muted); }
+
+/* ==========================================================
+   Section GitHub : même langage que l'accueil
+   chiffres en grand serif doré sans cadre, intitulés en italique doré,
+   listes à filets fins, flèche ronde qui passe à l'or
+   ========================================================== */
+.github .gh-grid {
+  display: grid; gap: 0 clamp(40px, 6vw, 96px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  grid-template-areas: "stats stats" "langs recent";
+}
+.github .gh-grid > div {
+  background: none !important; border: 0 !important; border-radius: 0; padding: 0; min-height: 0;
+}
+.github .gh-grid > .gh-stats {
+  grid-area: stats; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0;
+  padding-bottom: clamp(32px, 5vh, 56px) !important; margin-bottom: clamp(32px, 5vh, 56px);
+  border-bottom: 1px solid var(--glass-border) !important;
+}
+.github .gh-stats > div { display: grid; gap: 8px; align-content: start; padding: 0 28px; }
+.github .gh-stats > div:first-child { padding-left: 0; }
+.github .gh-stats > div + div { border-left: 1px solid var(--glass-border); }
+.github .gh-stats strong {
+  font: 400 clamp(3rem, 5vw, 4.6rem)/1 var(--font-display); color: var(--gold-ink); letter-spacing: -0.015em;
+}
+.github .gh-stats strong.gh-ago { font-size: clamp(1.8rem, 2.8vw, 2.6rem); font-style: italic; line-height: 1.1; padding-top: .3em; }
+.github .gh-stats span { color: var(--muted); font-size: var(--fs-sm); }
+.github .gh-langs { grid-area: langs; }
+.github .gh-grid > .gh-recent { grid-area: recent; padding-left: clamp(40px, 6vw, 96px) !important; border-left: 1px solid var(--glass-border) !important; }
+
+.github .gh-title { font: italic 400 1.6rem/1.1 var(--font-display); color: var(--gold-ink); margin-bottom: 22px; }
+
+/* langages : barre fine, puis liste à filets avec pourcentages en serif */
+.github .gh-bar { height: 6px; gap: 3px; background: none; }
+.github .gh-bar span { border-radius: 999px; }
+.github .gh-legend { display: grid; gap: 0; margin-top: 22px; font-size: .95rem; }
+.github .gh-legend li { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--glass-border); }
+.github .gh-legend li:last-child { border-bottom: 0; }
+.github .gh-lang-name { flex: 1; color: var(--text); }
+.github .gh-pct { font: 400 1.45rem/1 var(--font-display); color: var(--text); }
+.github .gh-pct small { font-size: .8rem; color: var(--muted); }
+
+/* derniers dépôts : lignes à filets, nom en serif, flèche ronde */
+.github .gh-repos { gap: 0; }
+.github .gh-repos li + li { border-top: 1px solid var(--glass-border); }
+.github .gh-repo {
+  display: flex; align-items: center; gap: 20px; margin: 0; padding: 18px 0; border-radius: 0; background: none !important;
+}
+.github .gh-repo-text { flex: 1; min-width: 0; display: grid; gap: 6px; }
+.github .gh-repo-name { font: 400 1.55rem/1.1 var(--font-display); color: var(--text); transition: color var(--dur-fast); }
+.github .gh-repo:hover .gh-repo-name { color: var(--gold-ink); }
+.github .gh-repo-desc { -webkit-line-clamp: 1; font-size: .92rem; }
+.github .gh-repo-meta { gap: 18px; font-size: .8rem; }
+.github .gh-arrow {
+  display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%;
+  color: var(--muted); background: var(--glass-hi); border: 1px solid var(--glass-border);
+  transition: background-color var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast), transform var(--dur) var(--ease-out);
+}
+.github .gh-repo:hover .gh-arrow { background: var(--gold); border-color: var(--gold); color: var(--on-gold); transform: rotate(45deg); }
+
+/* chargement : squelettes adaptés à la nouvelle mise en page */
+.github .gh-stats .sk { width: 90px; height: 56px; }
+.github .gh-stats .sk-line { width: 120px; height: 12px; }
+
+@media (max-width: 1000px) {
+  .github .gh-grid { grid-template-columns: 1fr; grid-template-areas: "stats" "langs" "recent"; }
+  .github .gh-grid > .gh-recent { padding-left: 0 !important; border-left: 0 !important; margin-top: 44px; }
+  .github .gh-stats { min-height: 0 !important; }
+}
+@media (max-width: 640px) {
+  .github .gh-stats > div { padding: 0 14px; }
+  .github .gh-stats > div:first-child { padding-left: 0; }
+  .github .gh-stats strong.gh-ago { font-size: 1.2rem; }
+  .github .gh-repo-name { font-size: 1.3rem; }
+}
+@media (max-width: 640px) {
+  .footer-links li:first-child { flex-basis: 100%; margin: 0 0 4px; }
+}
+
+/* pied de page : textes à la même taille que les liens de la barre de navigation */
+.site-footer-big { font-size: var(--fs-sm); }
+.site-footer-big .footer-links a:not(.icon-link),
+.site-footer-big .footer-inner p,
+.site-footer-big .footer-inner a { font-size: inherit; }
+.site-footer-big .footer-brand .brand-role { font-size: .72rem; }
+
+/* note sous les créneaux d'appel : même taille que les liens de la barre de navigation */
+.booking-note { font-size: var(--fs-sm); color: var(--muted); margin-top: 16px; line-height: 1.6; }

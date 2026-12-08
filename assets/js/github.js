@@ -10,8 +10,8 @@
 
   const COLORS = ["#F4B942", "#6C8CFF", "#4ADE80", "#F472B6", "#38BDF8", "#A78BFA", "#FB923C"];
   const text = {
-    fr: { repos: "dépôts publics", last: "dernière activité", langs: "Langages de mes dépôts", recent: "Derniers dépôts mis à jour", updated: "mis à jour", other: "Autres" },
-    en: { repos: "public repositories", last: "last activity", langs: "Languages across my repositories", recent: "Recently updated repositories", updated: "updated", other: "Other" }
+    fr: { repos: "dépôts publics", last: "dernière activité", langsN: "langages", langs: "Langages", recent: "Derniers dépôts", updated: "mis à jour", other: "Autres", open: "Ouvrir sur GitHub" },
+    en: { repos: "public repositories", last: "last activity", langsN: "languages", langs: "Languages", recent: "Latest repositories", updated: "updated", other: "Other", open: "Open on GitHub" }
   };
   const lang = () => (document.documentElement.lang === "en" ? "en" : "fr");
 
@@ -62,29 +62,36 @@
     const colorOf = (i) => COLORS[i % COLORS.length];
 
     const bar = langs.map(([l, n], i) => `<span style="flex:${n};background:${colorOf(i)}" title="${esc(l)}"></span>`).join("");
+    const pct = (n) => Math.round((n / total) * 100);
     const legend = langs.map(([l, n], i) =>
-      `<li><span class="gh-dot" style="background:${colorOf(i)}"></span>${esc(l)} <span class="muted">${Math.round((n / total) * 100)}&nbsp;%</span></li>`).join("");
+      `<li><span class="gh-dot" style="background:${colorOf(i)}"></span><span class="gh-lang-name">${esc(l)}</span><span class="gh-pct">${pct(n)}<small>&nbsp;%</small></span></li>`).join("");
 
     const langColor = Object.fromEntries(langs.map(([l], i) => [l, colorOf(i)]));
-    const recent = own.slice(0, 3).map((r) => `
+    const arrow = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>';
+    const recent = own.slice(0, 4).map((r) => `
       <li>
-        <a class="gh-repo" href="${esc(r.url)}" target="_blank" rel="noopener">
-          <span class="gh-repo-name">${esc(r.name)}</span>
-          ${r.desc ? `<span class="gh-repo-desc">${esc(r.desc)}</span>` : ""}
-          <span class="gh-repo-meta">
-            ${r.lang ? `<span><span class="gh-dot" style="background:${langColor[r.lang] || COLORS[6]}"></span>${esc(r.lang)}</span>` : ""}
+        <a class="gh-repo" href="${esc(r.url)}" target="_blank" rel="noopener" aria-label="${esc(r.name)}, ${t.open}">
+          <span class="gh-repo-text">
+            <span class="gh-repo-name">${esc(r.name)}</span>
+            ${r.desc ? `<span class="gh-repo-desc">${esc(r.desc)}</span>` : ""}
+            <span class="gh-repo-meta">
+              ${r.lang ? `<span><span class="gh-dot" style="background:${langColor[r.lang] || COLORS[6]}"></span>${esc(r.lang)}</span>` : ""}
+              <span>${t.updated} ${ago(r.pushed)}</span>
+            </span>
           </span>
+          <span class="gh-arrow">${arrow}</span>
         </a>
       </li>`).join("");
 
     root.querySelector("[data-gh-stats]").innerHTML = `
       <div><strong>${data.count}</strong><span>${t.repos}</span></div>
+      <div><strong>${Object.keys(counts).length}</strong><span>${t.langsN}</span></div>
       <div><strong class="gh-ago">${ago(data.lastPush)}</strong><span>${t.last}</span></div>`;
     root.querySelector("[data-gh-langs]").innerHTML = `
-      <h3>${t.langs}</h3>
+      <h3 class="gh-title">${t.langs}</h3>
       <div class="gh-bar" role="img" aria-label="${langs.map(([l, n]) => `${l} ${Math.round((n / total) * 100)} %`).join(", ")}">${bar}</div>
       <ul class="gh-legend">${legend}</ul>`;
-    root.querySelector("[data-gh-recent]").innerHTML = `<h3>${t.recent}</h3><ul class="gh-repos">${recent}</ul>`;
+    root.querySelector("[data-gh-recent]").innerHTML = `<h3 class="gh-title">${t.recent}</h3><ul class="gh-repos">${recent}</ul>`;
     root.classList.add("is-loaded");
     if (window.portfolioFX) window.portfolioFX.refresh(root);
   }
