@@ -17,7 +17,7 @@ const initPalette = (() => {
       cvFr: "Télécharger mon CV en français", cvEn: "Télécharger mon CV en anglais", copy: "Copier mon adresse email", mail: "Écrire un email",
       call: "Appeler", book15: "Réserver un appel de 15 min", book30: "Réserver un entretien de 30 min", book45: "Réserver un échange technique de 45 min", book60: "Réserver un entretien d'une heure", toLight: "Passer en mode clair", toDark: "Passer en mode sombre", lang: "Switch to English", demo: "Essayer la démo BG Remover",
       copied: "Adresse email copiée", copyFail: "Copie impossible, l'email est contact@devwithshanny.com",
-      hintNav: "naviguer", hintOpen: "ouvrir", hintClose: "fermer", label: "Palette de commandes", open: "Ouvrir la palette de commandes",
+      hintNav: "naviguer", hintOpen: "ouvrir", hintClose: "fermer", label: "Palette de commandes", open: "Rechercher dans le site",
       suggest: "Suggestions", search: "Rechercher", results: (n) => `${n} résultat${n > 1 ? "s" : ""}`
     },
     en: {
@@ -29,7 +29,7 @@ const initPalette = (() => {
       cvFr: "Download my resume in French", cvEn: "Download my resume in English", copy: "Copy my email address", mail: "Send an email",
       call: "Call", book15: "Book a 15-min call", book30: "Book a 30-min interview", book45: "Book a 45-min technical discussion", book60: "Book a 1-hour interview", toLight: "Switch to light mode", toDark: "Switch to dark mode", lang: "Passer en français", demo: "Try the BG Remover demo",
       copied: "Email address copied", copyFail: "Couldn't copy, the email is contact@devwithshanny.com",
-      hintNav: "navigate", hintOpen: "open", hintClose: "close", label: "Command palette", open: "Open the command palette",
+      hintNav: "navigate", hintOpen: "open", hintClose: "close", label: "Command palette", open: "Search the site",
       suggest: "Suggestions", search: "Search", results: (n) => `${n} result${n > 1 ? "s" : ""}`
     }
   };
