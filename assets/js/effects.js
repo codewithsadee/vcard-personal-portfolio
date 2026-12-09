@@ -194,6 +194,8 @@
   const heroInner = document.querySelector(".hero-inner");
   const hero = document.querySelector("[data-hero]");
   const timeline = document.querySelector("[data-timeline]");
+  const mobileCta = document.querySelector("[data-mobile-cta]");
+  const contactSection = document.getElementById("contact");
   let parallax = [], parallaxImgs = [];
   let lastY = scrollY, ticking = false;
 
@@ -218,6 +220,13 @@
       else if (up || y < vh * 0.6) header.classList.remove("is-hidden");
     }
     lastY = y;
+
+    // mobile : la barre « Me contacter » apparaît après l'accueil et s'efface près du contact
+    if (mobileCta) {
+      const pastHero = hero ? y > hero.offsetHeight * 0.75 : y > vh;
+      const nearEnd = contactSection && contactSection.getBoundingClientRect().top < vh * 0.9;
+      mobileCta.classList.toggle("is-visible", pastHero && !nearEnd && !root.classList.contains("menu-open"));
+    }
 
     if (reduceMotion) return;
 

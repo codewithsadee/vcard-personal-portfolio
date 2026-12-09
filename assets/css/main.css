@@ -1689,3 +1689,58 @@ html[data-theme="light"] .media-inner, html[data-theme="light"] .card-media {
     #E7EBF3;
 }
 html[data-theme="light"] .media-frame { box-shadow: 0 24px 40px -24px rgba(16,26,46,.35), 0 0 0 1px rgba(16,26,46,.08); }
+
+/* ==========================================================
+   Mobile : une mise en page pensée pour le téléphone
+   ========================================================== */
+@media (max-width: 640px) {
+  /* Autres projets : cartes qui défilent au doigt, la suivante dépasse pour inviter à glisser */
+  .project-grid {
+    display: flex; gap: 14px; overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter);
+    margin-inline: calc(-1 * var(--gutter)); padding: 4px var(--gutter) 18px;
+    scrollbar-width: none;
+  }
+  .project-grid::-webkit-scrollbar { display: none; }
+  .project-grid > li, .project-grid > li:nth-child(-n+2), .project-grid > li:last-child { flex: 0 0 84%; grid-column: auto; scroll-snap-align: start; }
+  .project-grid .card a { padding-bottom: 20px; }
+  .project-grid .card p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; flex-grow: 0; }
+  .project-grid .card .tags { margin-top: auto; }
+
+  /* Compétences : des lignes compactes plutôt que dix grandes cartes */
+  .skills { grid-template-columns: 1fr; gap: 0; }
+  .skill-card {
+    display: grid; grid-template-columns: 40px 1fr; column-gap: 16px; align-items: start;
+    padding: 20px 0 !important; background: none !important; border: 0 !important; border-radius: 0;
+    border-bottom: 1px solid var(--glass-border) !important;
+  }
+  .skill-card:first-child { border-top: 1px solid var(--glass-border) !important; }
+  .skill-card::before { display: none; }
+  .skill-card .skill-icon { width: 40px; height: 40px; margin: 0; grid-row: span 2; }
+  .skill-card .skill-icon svg { width: 18px; height: 18px; }
+  .skills .skill-card dt { margin: 8px 0 10px; font-size: 1.3rem; }
+  .skill-card dd { grid-column: 2; }
+  .skill-card .tags { gap: 6px; }
+  .skill-card .tags li { padding: 4px 10px; }
+}
+
+/* Barre « Me contacter » : téléphone seulement */
+.mobile-cta { display: none; }
+@media (max-width: 640px) {
+  .mobile-cta {
+    position: fixed; z-index: 60; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom));
+    display: flex; gap: 10px; padding: 8px; border-radius: 999px;
+    background: rgba(11, 17, 32, .82); border: 1px solid var(--glass-border);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 18px 40px -16px rgba(0,0,0,.7);
+    transform: translateY(140%); visibility: hidden;
+    transition: transform .5s var(--ease-out), visibility 0s .5s;
+  }
+  .mobile-cta.is-visible { transform: none; visibility: visible; transition: transform .5s var(--ease-out); }
+  .mobile-cta .btn { flex: 1; min-height: 48px; }
+  .mobile-cta-icon {
+    display: grid; place-items: center; flex-shrink: 0; width: 48px; height: 48px; border-radius: 50%;
+    color: var(--gold-ink); background: var(--glass-hi); border: 1px solid var(--glass-border);
+  }
+  html[data-theme="light"] .mobile-cta { background: rgba(255, 255, 255, .88); box-shadow: 0 18px 40px -16px rgba(16,26,46,.3); }
+}
