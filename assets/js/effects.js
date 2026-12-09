@@ -198,7 +198,7 @@
   const heroInner = document.querySelector(".hero-inner");
   const hero = document.querySelector("[data-hero]");
   const timeline = document.querySelector("[data-timeline]");
-  const mobileCta = document.querySelector("[data-mobile-cta]");
+  const mobileCta = document.querySelector("[data-mobile-reach]");
   const contactSection = document.getElementById("contact");
   let parallax = [], parallaxImgs = [];
   let lastY = scrollY, ticking = false;
