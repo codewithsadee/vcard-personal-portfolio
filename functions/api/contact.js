@@ -43,31 +43,58 @@ async function validate({ fullname, email, message }) {
   return null;
 }
 
+// Accusé de réception : écrit comme un vrai e-mail, sans gabarit ni mise en page
+const CAL = "https://cal.com/shanny-rahajarasony-dcefkg/15min";
 const ACK = {
   fr: {
-    subject: "J'ai bien reçu votre message",
-    text: "Bonjour,\n\nMerci pour votre message envoyé depuis mon portfolio. Je l'ai bien reçu et je vous réponds sous 24 heures à cette adresse.\n\nSi vous préférez en parler de vive voix, vous pouvez réserver un appel ici : https://devwithshanny.com/#contact\n\nShanny Rahajarasony\nIngénieur informatique, Full-Stack & IA\nhttps://devwithshanny.com\n\nVous recevez cet e-mail parce que cette adresse a été indiquée dans le formulaire de contact de devwithshanny.com. Si ce n'est pas vous, ignorez-le simplement.",
-    footer: "Vous recevez cet e-mail parce que cette adresse a été indiquée dans le formulaire de contact de devwithshanny.com. Si ce n'est pas vous, ignorez-le simplement."
+    subject: "Bien reçu, je reviens vers vous",
+    lines: (name) => [
+      `Bonjour${name ? " " + name : ""},`,
+      "Merci pour votre message, je l'ai bien reçu.",
+      "Je le lis et je vous réponds personnellement d'ici 24 heures, à cette adresse. Si vous préférez en parler de vive voix, vous pouvez réserver un court appel en visio :",
+      CAL,
+      "À très vite,\nShanny"
+    ],
+    signature: "Shanny Rahajarasony\nIngénieur Full-Stack & IA, Fianarantsoa\ndevwithshanny.com",
+    note: "Si vous n'avez rien envoyé depuis devwithshanny.com, ignorez simplement cet e-mail."
   },
   en: {
-    subject: "I've received your message",
-    text: "Hello,\n\nThank you for your message sent from my portfolio. I've received it and will reply to this address within 24 hours.\n\nIf you'd rather talk it over, you can book a call here: https://devwithshanny.com/?lang=en#contact\n\nShanny Rahajarasony\nSoftware Engineer, Full-Stack & AI\nhttps://devwithshanny.com\n\nYou're receiving this email because this address was entered in the contact form on devwithshanny.com. If that wasn't you, simply ignore it.",
-    footer: "You're receiving this email because this address was entered in the contact form on devwithshanny.com. If that wasn't you, simply ignore it."
+    subject: "Got your message, I'll be in touch",
+    lines: (name) => [
+      `Hi${name ? " " + name : ""},`,
+      "Thanks for your message, it came through fine.",
+      "I'll read it and reply personally within 24 hours, to this address. If you'd rather talk it through, you can book a short video call:",
+      CAL,
+      "Talk soon,\nShanny"
+    ],
+    signature: "Shanny Rahajarasony\nFull-Stack & AI Engineer, Madagascar\ndevwithshanny.com",
+    note: "If you didn't send anything from devwithshanny.com, just ignore this email."
   }
 };
 
-function ackHtml(lang) {
+// Nom tel que saisi, raccourci et nettoyé
+const cleanName = (s) => String(s || "").replace(/[\r\n<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, 60);
+
+function ackText(lang, name) {
   const a = ACK[lang];
-  const paras = a.text.split("\n\n").slice(0, -1); // le dernier paragraphe devient le pied de page
-  const body = paras.map((p) => `<p style="margin:0 0 16px">${p.replace(/\n/g, "<br>").replace(/(https:\/\/\S+)/g, '<a href="$1" style="color:#B7791F">$1</a>')}</p>`).join("");
-  return `<!doctype html><html><body style="margin:0;background:#F4F5F8;padding:24px;font-family:Segoe UI,Arial,sans-serif;color:#1A2438;font-size:15px;line-height:1.55">
-<div style="max-width:560px;margin:0 auto;background:#fff;border-radius:12px;padding:28px 28px 12px;border-top:4px solid #F4B942">${body}</div>
-<p style="max-width:560px;margin:14px auto 0;color:#6B768C;font-size:12px">${a.footer}</p></body></html>`;
+  return [...a.lines(name), "--\n" + a.signature, a.note].join("\n\n");
 }
 
-async function sendAck(env, to, lang) {
+function ackHtml(lang, name) {
+  const a = ACK[lang];
+  const p = (t, extra = "") => `<p style="margin:0 0 14px${extra}">${esc(t).replace(/\n/g, "<br>")}</p>`;
+  const body = a.lines(name).map((t) => t === CAL
+    ? `<p style="margin:0 0 14px"><a href="${CAL}">${CAL.replace("https://", "")}</a></p>`
+    : p(t)).join("");
+  const sig = `<p style="margin:22px 0 14px;color:#5f6368;font-size:13px">${esc(a.signature).replace(/\n/g, "<br>").replace("devwithshanny.com", '<a href="https://devwithshanny.com" style="color:#5f6368">devwithshanny.com</a>')}</p>`;
+  const note = p(a.note, ";color:#9aa0a6;font-size:12px");
+  return `<!doctype html><html><body style="margin:0;padding:0"><div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#222">${body}${sig}${note}</div></body></html>`;
+}
+
+async function sendAck(env, to, lang, fullname) {
   if (!env.BREVO_API_KEY) return "skipped";
   const a = ACK[lang];
+  const name = cleanName(fullname);
   const sender = env.SENDER_EMAIL || "contact@devwithshanny.com";
   const res = await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST",
@@ -77,8 +104,8 @@ async function sendAck(env, to, lang) {
       to: [{ email: to }],
       replyTo: { email: sender, name: "Shanny Rahajarasony" },
       subject: a.subject,
-      textContent: a.text,
-      htmlContent: ackHtml(lang),
+      textContent: ackText(lang, name),
+      htmlContent: ackHtml(lang, name),
       tags: ["accuse-portfolio"]
     })
   });
@@ -143,6 +170,6 @@ export async function onRequestPost({ request, env, waitUntil }) {
   if (!delivered) return json({ ok: false, fallback: true }, 503);
 
   // L'accusé de réception part après la réponse, sans faire attendre le visiteur
-  waitUntil(sendAck(env, f.email, f.lang).catch(() => "error"));
+  waitUntil(sendAck(env, f.email, f.lang, f.fullname).catch(() => "error"));
   return json({ ok: true });
 }
