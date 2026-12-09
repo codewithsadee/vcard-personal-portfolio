@@ -1,6 +1,7 @@
 // Palette de commandes (Ctrl + K / ⌘ + K) : aller à une section ou à un projet,
 // copier l'email, télécharger le CV, changer de langue…
-(() => {
+// Préparée quand le navigateur est libre : elle ne s'ouvre qu'à la demande
+const initPalette = (() => {
   const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
   const onHome = document.getElementById("projets") !== null;
   const home = (hash) => (onHome ? hash : `index.html${hash}`);
@@ -46,6 +47,9 @@
     ["gestion-produits", "Gestion de produits", "react native stock mobile"]
   ];
 
+  // Noms anglais des projets (les autres sont identiques dans les deux langues)
+  const PROJECTS_EN = {"gke-mern": "MERN on Kubernetes (GKE)", "churn": "Telecom churn prediction", "multi-agent": "AI multi-agent platform", "irrigation": "Smart irrigation multi-agent system", "gestion-produits": "Product management"};
+
   const icons = {
     nav: '<path d="M5 12h14M13 6l6 6-6 6"/>',
     project: '<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/>',
@@ -74,7 +78,8 @@
       { group: t.nav, icon: "nav", label: t.github, keys: "github code depots repositories", run: go(home("#github")) },
       { group: t.nav, icon: "nav", label: t.contact, keys: "contact formulaire message", run: go(home("#contact")) },
       ...PROJECTS.map(([id, title, keys]) => ({
-        group: t.projects, icon: "project", label: title, keys, run: go(`projets/${id}`)
+        group: t.projects, icon: "project", label: (lang() === "en" && PROJECTS_EN[id]) || title,
+        keys: `${keys} ${title} ${PROJECTS_EN[id] || ""}`, run: go(`projets/${id}`)
       })),
       { group: t.actions, icon: "cv", label: t.cvFr, keys: "cv resume pdf telecharger download francais french", run: () => downloadCv("fr") },
       { group: t.actions, icon: "cv", label: t.cvEn, keys: "cv resume pdf telecharger download anglais english", run: () => downloadCv("en") },
@@ -277,4 +282,6 @@
   });
   labelTrigger();
   document.addEventListener("languagechange", labelTrigger);
-})();
+});
+if ("requestIdleCallback" in window) requestIdleCallback(initPalette, { timeout: 2000 });
+else setTimeout(initPalette, 300);

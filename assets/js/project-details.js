@@ -49,6 +49,10 @@
     "e-collecte": { fr: "Code source propriétaire de l'ISERP, non publié.", en: "Proprietary source code owned by ISERP, not published." }
   };
 
+  // Nom et catégorie dans la langue affichée (anglais si disponible)
+  const titleOf = (p) => (lang() === "en" && p.title_en) || p.title;
+  const categoryOf = (p) => (lang() === "en" && p.category_en) || p.category;
+
   // Attributs srcset/sizes : le navigateur choisit la taille d'image adaptée à l'écran
   function imgAttrs(src, sizes) {
     const w = typeof IMAGE_WIDTHS !== "undefined" && IMAGE_WIDTHS[src];
@@ -217,7 +221,7 @@
     const l = lang();
     const base = `${SITE}/projets/${id}`;
     const desc = summaryOf(l === "en" ? p.desc_en : p.desc_fr);
-    const title = `${p.title} · Shanny Rahajarasony`;
+    const title = `${titleOf(p)} · Shanny Rahajarasony`;
     document.title = title;
     setMeta('meta[name="description"]', "content", desc);
     setMeta('meta[property="og:title"]', "content", title);
@@ -241,7 +245,7 @@
     ld.textContent = JSON.stringify({
       "@context": "https://schema.org",
       "@type": "CreativeWork",
-      "name": p.title,
+      "name": titleOf(p),
       "description": desc,
       "url": base,
       "image": SITE + p.image.replace(/^\./, ""),
@@ -311,7 +315,7 @@
         const p = projectsData[pid];
         return `<a class="pn-link ${cls}" href="projets/${pid}" rel="${cls === "pn-prev" ? "prev" : "next"}">
             <img ${imgAttrs(p.image, "132px")} alt="" loading="lazy">
-            <span class="pn-text"><span class="pn-label">${label}</span><span class="pn-title">${p.title}</span></span>
+            <span class="pn-text"><span class="pn-label">${label}</span><span class="pn-title">${titleOf(p)}</span></span>
           </a>`;
       };
       navHtml = `
@@ -324,8 +328,8 @@
     root.innerHTML = `
       <a href="index.html#projets" class="back-link">${t.back}</a>
       <header class="detail-head">
-        <p class="feature-context">${project.category}</p>
-        <h1 class="detail-title">${project.title}</h1>
+        <p class="feature-context">${categoryOf(project)}</p>
+        <h1 class="detail-title">${titleOf(project)}</h1>
         <div class="detail-links">${links.join("")}</div>
         ${priv ? `<p class="proprietary">${priv[lang()]}</p>` : ""}
       </header>

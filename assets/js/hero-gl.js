@@ -110,6 +110,13 @@
   gl.enableVertexAttribArray(loc);
   gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
 
+  // Sans carte graphique (rendu logiciel : SwiftShader, llvmpipe…), le processeur dessinerait
+  // chaque image du shader : on affiche alors une image fixe, comme pour « animations réduites »
+  const dbg = gl.getExtension("WEBGL_debug_renderer_info");
+  const renderer = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : "";
+  const software = /swiftshader|llvmpipe|softpipe|software|basic render/i.test(renderer);
+  const still = reduceMotion || software;
+
   const u = {};
   ["uRes", "uTime", "uMouse", "uLight", "uIntro"].forEach((n) => { u[n] = gl.getUniformLocation(prog, n); });
 
@@ -139,7 +146,7 @@
     if (!running) { light = lightTarget; draw(performance.now()); }
   }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
-  const t0 = performance.now();
+  let t0 = performance.now();
   let running = false, visible = true, raf = 0;
 
   function draw(now) {
@@ -147,15 +154,22 @@
     mouse.x += (target.x - mouse.x) * 0.04;
     mouse.y += (target.y - mouse.y) * 0.04;
     light += (lightTarget - light) * 0.08;
-    gl.uniform1f(u.uTime, reduceMotion ? 12.0 : time + 12.0);
+    gl.uniform1f(u.uTime, still ? 12.0 : time + 12.0);
     gl.uniform2f(u.uMouse, mouse.x, mouse.y);
     gl.uniform1f(u.uLight, light);
-    gl.uniform1f(u.uIntro, reduceMotion ? 1 : Math.min(1, time / 1.8));
+    gl.uniform1f(u.uIntro, still ? 1 : Math.min(1, time / 1.8));
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 
-  const loop = (now) => { draw(now); raf = requestAnimationFrame(loop); };
-  const play = () => { if (running || reduceMotion || !visible || document.hidden) return; running = true; raf = requestAnimationFrame(loop); };
+  // 30 images par seconde suffisent pour un voile qui ondule lentement : moitié moins de travail
+  let last = 0, ready = false;
+  const loop = (now) => {
+    raf = requestAnimationFrame(loop);
+    if (now - last < 32) return;
+    last = now;
+    draw(now);
+  };
+  const play = () => { if (!ready || running || still || !visible || document.hidden) return; running = true; raf = requestAnimationFrame(loop); };
   const pause = () => { running = false; cancelAnimationFrame(raf); };
 
   if ("IntersectionObserver" in window) {
@@ -167,5 +181,12 @@
   resize();
   draw(performance.now());
   canvas.classList.add("is-ready");
-  play();
+
+  // L'animation démarre une fois la page chargée et le navigateur disponible,
+  // pour ne pas ralentir l'affichage du contenu
+  const start = () => {
+    const go = () => { t0 = performance.now(); ready = true; play(); };
+    if ("requestIdleCallback" in window) requestIdleCallback(go, { timeout: 2500 }); else setTimeout(go, 600);
+  };
+  if (document.readyState === "complete") start(); else addEventListener("load", start, { once: true });
 })();

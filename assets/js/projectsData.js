@@ -1,7 +1,9 @@
 const projectsData = {
   "ketsanova": {
     title: "Ketsanova",
+    title_en: "Ketsanova",
     category: "Full-Stack & IA",
+    category_en: "Full-Stack & AI",
     image: "./assets/images/capture-ketsanova/miniature.webp",
     github: "",
     demo: "",
@@ -157,7 +159,9 @@ const projectsData = {
   },
   "autoplan": {
     title: "AutoPlan ENI",
+    title_en: "AutoPlan ENI",
     category: "Full-Stack",
+    category_en: "Full-Stack",
     image: "./assets/images/capture-adomc/miniature.webp",
     github: "https://github.com/shanny-lala/CDC_ADOMC_EmploiDuTemps_ENI",
     demo: "",
@@ -227,8 +231,10 @@ const projectsData = {
 </div>`
   },
   "gestion-produits": {
-    title: "Gestion de Produits",
-    category: "Applications",
+    title: "Gestion de produits",
+    title_en: "Product management",
+    category: "Applications mobiles",
+    category_en: "Mobile apps",
     image: "./assets/images/capture-react-native/miniature.webp",
     github: "https://github.com/shanny-lala/gestion-de-produits",
     demo: "",
@@ -295,7 +301,9 @@ const projectsData = {
   },
   "bg-remover": {
     title: "BG Remover Pro",
+    title_en: "BG Remover Pro",
     category: "IA & Data",
+    category_en: "AI & Data",
     image: "./assets/images/capture-background-remover/miniature.webp",
     github: "https://github.com/shanny-lala/bg-remover-pro",
     demo: "https://shanny01-bg-remover-api.hf.space",
@@ -383,8 +391,10 @@ const projectsData = {
 </div>`
   },
   "multi-agent": {
-    title: "Plateforme Multi-Agents IA",
+    title: "Plateforme multi-agents IA",
+    title_en: "AI multi-agent platform",
     category: "IA & Data",
+    category_en: "AI & Data",
     image: "./assets/images/project-multi-agent.webp",
     github: "https://github.com/shanny-lala/ai-multi-agent-orchestrator",
     demo: "",
@@ -449,7 +459,9 @@ const projectsData = {
 
   "hotel-bpm": {
     title: "Hotel & Restaurant SOA (Life Smoothly)",
+    title_en: "Hotel & Restaurant SOA (Life Smoothly)",
     category: "Full-Stack",
+    category_en: "Full-Stack",
     image: "./assets/images/project-bpm.webp",
     github: "https://github.com/shanny-lala/hotel-soa",
     demo: "",
@@ -553,8 +565,10 @@ const projectsData = {
 </div>`
   },
   "churn": {
-    title: "Prédiction du Churn Telecom",
+    title: "Prédiction du churn télécom",
+    title_en: "Telecom churn prediction",
     category: "IA & Data",
+    category_en: "AI & Data",
     image: "./assets/images/capture-datamining/miniature.webp",
     github: "https://github.com/shanny-lala/telco-churn-analysis-knime",
     demo: "",
@@ -642,8 +656,10 @@ const projectsData = {
 </div>`
   },
   "irrigation": {
-    title: "SMA Irrigation Intelligente",
+    title: "Irrigation intelligente multi-agents",
+    title_en: "Smart irrigation multi-agent system",
     category: "IA & Data",
+    category_en: "AI & Data",
     image: "./assets/images/capture-sma/miniature.webp",
     github: "https://github.com/shanny-lala/smart-irrigation-sma",
     demo: "",
@@ -707,8 +723,10 @@ const projectsData = {
 </div>`
   },
   "e-collecte": {
-    title: "Projet E-Collecte",
+    title: "E-Collecte",
+    title_en: "E-Collecte",
     category: "Full-Stack",
+    category_en: "Full-Stack",
     image: "./assets/images/capture-e-collecte/miniature-e-collecte.webp",
     github: "https://github.com/shanny-lala/e-collecte-showcase",
     demo: "",
@@ -834,8 +852,10 @@ const projectsData = {
 </div>`
   },
   "gke-mern": {
-    title: "MERN sur Kubernetes/GKE",
+    title: "MERN sur Kubernetes (GKE)",
+    title_en: "MERN on Kubernetes (GKE)",
     category: "Full-Stack",
+    category_en: "Full-Stack",
     image: "./assets/images/capture-gcp/miniature.webp",
     github: "https://github.com/shanny-lala/mern-k8s-gke",
     demo: "",

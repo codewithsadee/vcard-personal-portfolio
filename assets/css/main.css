@@ -941,12 +941,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .gh-repo-meta > span { display: inline-flex; align-items: center; gap: 6px; }
 
 /* squelettes pendant le chargement */
-.sk { display: block; background: linear-gradient(90deg, var(--panel-2) 0%, var(--sk-hi) 50%, var(--panel-2) 100%); background-size: 200% 100%; border-radius: 8px; animation: shimmer 1.4s linear infinite; }
+.sk { display: block; background: var(--sk-hi); border-radius: 8px; animation: sk-pulse 1.4s ease-in-out infinite; }
 .gh-stats strong.sk { width: 70px; height: 38px; }
 .sk-line { width: 110px; height: 12px; }
 .sk-bar { height: 12px; margin-top: 34px; }
 .sk-block { height: 120px; }
-@keyframes shimmer { to { background-position: -200% 0; } }
+/* pulsation d'opacité : animée par la carte graphique, sans repeindre la page */
+@keyframes sk-pulse { 50% { opacity: .45; } }
 .github.is-failed .gh-grid { display: none; }
 
 @media (max-width: 1000px) {
@@ -1834,4 +1835,25 @@ html[data-theme="light"] .detail-cover, html[data-theme="light"] .shot {
   .detail .case-cell, .detail .case-cell:nth-child(even) { padding: 22px 0; border-left: 0; }
   .detail .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 22px; }
   .detail .stat-card:nth-child(odd) { padding-left: 0; border-left: 0; }
+}
+
+/* ==========================================================
+   Performance : les sections sous l'accueil ne sont calculées
+   qu'à l'approche de l'écran. La hauteur estimée (mesurée) évite
+   que la barre de défilement saute.
+   ========================================================== */
+#projets, #parcours, #competences, #github, #contact, .site-footer-big { content-visibility: auto; }
+#projets { contain-intrinsic-size: auto 4224px; }
+#parcours { contain-intrinsic-size: auto 1529px; }
+#competences { contain-intrinsic-size: auto 1484px; }
+#github { contain-intrinsic-size: auto 781px; }
+#contact { contain-intrinsic-size: auto 1417px; }
+.site-footer-big { contain-intrinsic-size: auto 452px; }
+@media (max-width: 640px) {
+  #projets { contain-intrinsic-size: auto 5166px; }
+  #parcours { contain-intrinsic-size: auto 2431px; }
+  #competences { contain-intrinsic-size: auto 2094px; }
+  #github { contain-intrinsic-size: auto 976px; }
+  #contact { contain-intrinsic-size: auto 2164px; }
+  .site-footer-big { contain-intrinsic-size: auto 687px; }
 }

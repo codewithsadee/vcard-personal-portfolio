@@ -29,7 +29,11 @@
       const target = id === "#top" || id === "#" ? 0 : document.querySelector(id);
       if (target === null) return;
       e.preventDefault();
-      lenis.scrollTo(target, { offset: target === 0 ? 0 : -(parseInt(getComputedStyle(root).getPropertyValue("--header-h")) || 72) - 8, duration: 1.4, force: true });
+      const offset = target === 0 ? 0 : -(parseInt(getComputedStyle(root).getPropertyValue("--header-h")) || 72) - 8;
+      // les sections pas encore affichées ont une hauteur estimée : une fois arrivé,
+      // on recale la position exacte (sans animation)
+      lenis.scrollTo(target, { offset, duration: 1.4, force: true,
+        onComplete: () => { if (target !== 0) lenis.scrollTo(target, { offset, immediate: true, force: true }); } });
       if (target !== 0) history.replaceState(history.state, "", id);
       if (target && target.focus) { target.setAttribute("tabindex", "-1"); target.focus({ preventScroll: true }); }
     });
@@ -199,9 +203,22 @@
   let parallax = [], parallaxImgs = [];
   let lastY = scrollY, ticking = false;
 
+  // Mesurer un élément d'une section pas encore affichée (content-visibility) forcerait
+  // le navigateur à la calculer : on ne mesure que ce qui est proche de l'écran
+  const nearby = new Set();
+  const nearIO = "IntersectionObserver" in window
+    ? new IntersectionObserver((entries) => {
+        entries.forEach((e) => (e.isIntersecting ? nearby.add(e.target) : nearby.delete(e.target)));
+        requestScroll();
+      }, { rootMargin: "200px 0px" })
+    : null;
+  const isNear = (el) => !nearIO || nearby.has(el);
+  if (nearIO && timeline) nearIO.observe(timeline);
+
   function collectParallax() {
     parallax = reduceMotion ? [] : [...document.querySelectorAll("[data-parallax]")];
     parallaxImgs = reduceMotion ? [] : [...document.querySelectorAll("[data-parallax-img] img")];
+    if (nearIO) parallaxImgs.forEach((img) => nearIO.observe(img.closest("[data-parallax-img]")));
   }
 
   function onScroll() {
@@ -245,13 +262,14 @@
     });
 
     parallaxImgs.forEach((img) => {
+      if (!isNear(img.closest("[data-parallax-img]"))) return;
       const box = img.parentElement.getBoundingClientRect();
       if (box.bottom < -100 || box.top > vh + 100) return;
       const p = clamp((vh - box.top) / (vh + box.height));
       img.style.setProperty("--py", `${(-4 + p * 8).toFixed(2)}%`);
     });
 
-    if (timeline) {
+    if (timeline && isNear(timeline)) {
       timeline.classList.add("is-tracked");
       const r = timeline.getBoundingClientRect();
       const mark = vh * 0.62;
@@ -321,7 +339,9 @@
   }
 
   window.portfolioFX = { refresh };
-  setupSplit();
+  // Les titres sont découpés en mots une seule fois, après l'application de la langue
+  // (translations.js déclenche « languagechange » au chargement) ; sans traductions, tout de suite
+  if (typeof translations === "undefined") setupSplit();
   refresh();
 
   // on attend les polices (au plus 900 ms) pour que les titres ne sautent pas
