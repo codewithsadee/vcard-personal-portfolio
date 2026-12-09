@@ -26,13 +26,15 @@
           open: "Agrandir la capture",
           prev: "Projet précédent", next: "Projet suivant", moreProjects: "Autres projets",
           toc: "Sur cette page", figures: "Chiffres clés",
-          problem: "Le problème", solution: "Ce que j'ai fait", role: "Mon rôle", result: "Le résultat", summary: "Le projet en bref", details: "Le projet en détail" },
+          problem: "Le problème", solution: "Ce que j'ai fait", role: "Mon rôle", result: "Le résultat", summary: "Le projet en bref", details: "Le projet en détail",
+          detailsRich: "Le projet <em>en détail</em>", shotsRich: "Captures <em>d'écran</em>" },
     en: { back: "All projects", code: "Source code", site: "Showcase website", presentation: "Overview on GitHub", demo: "Live demo", video: "Video", report: "Full report (PDF)",
           shots: "Screenshots", notFound: "Project not found", notFoundText: "This project doesn't exist or the link is wrong. You can find every project on the home page.",
           open: "Enlarge screenshot",
           prev: "Previous project", next: "Next project", moreProjects: "More projects",
           toc: "On this page", figures: "Key figures",
-          problem: "The problem", solution: "What I built", role: "My role", result: "The outcome", summary: "Project at a glance", details: "Project details" }
+          problem: "The problem", solution: "What I built", role: "My role", result: "The outcome", summary: "Project at a glance", details: "Project details",
+          detailsRich: "Project <em>details</em>", shotsRich: "App <em>screenshots</em>" }
   };
 
   const icon = {
@@ -279,12 +281,12 @@
     const shots = project.screenshots || [];
     const gallery = shots.length ? `
       <section class="shots" aria-labelledby="shots-title">
-        <h2 id="shots-title">${t.shots}</h2>
+        <h2 id="shots-title">${t.shotsRich}</h2>
         <ul class="shots-grid">
           ${shots.map((s, i) => { const cap = capOf(s); return `
             <li>
               <button class="shot ${s.class || ""}" data-shot="${i}" aria-label="${t.open} : ${cap}">
-                <img ${imgAttrs(s.src, s.class === "mobile" ? "(max-width: 600px) 45vw, 200px" : "(max-width: 600px) calc(100vw - 40px), 300px")} alt="" loading="lazy">
+                <span class="media-frame"><img ${imgAttrs(s.src, s.class === "mobile" ? "(max-width: 600px) 45vw, 200px" : "(max-width: 600px) calc(100vw - 40px), 300px")} alt="" loading="lazy"></span>
               </button>
               <p>${cap}</p>
             </li>`; }).join("")}
@@ -328,8 +330,8 @@
         ${priv ? `<p class="proprietary">${priv[lang()]}</p>` : ""}
       </header>
       ${caseHtml}
-      <figure class="detail-cover"><img ${imgAttrs(project.image, "92vw")} alt="" fetchpriority="high"></figure>
-      ${cs ? `<h2 class="details-title">${t.details}</h2>` : ""}
+      <figure class="detail-cover"><span class="media-frame"><img ${imgAttrs(project.image, "92vw")} alt="" fetchpriority="high"></span></figure>
+      ${cs ? `<h2 class="details-title">${t.detailsRich}</h2>` : ""}
       <div class="detail-body">
         <div class="prose">${lang() === "en" ? project.desc_en : project.desc_fr}</div>
         <div class="toc-slot"></div>

@@ -1744,3 +1744,94 @@ html[data-theme="light"] .media-frame { box-shadow: 0 24px 40px -24px rgba(16,26
   }
   html[data-theme="light"] .mobile-cta { background: rgba(255, 255, 255, .88); box-shadow: 0 18px 40px -16px rgba(16,26,46,.3); }
 }
+
+/* ==========================================================
+   Pages projet : même langage que l'accueil
+   ========================================================== */
+
+/* lumière d'ambiance or et bleu, comme le fond de l'accueil */
+body.detail-page {
+  background:
+    radial-gradient(55% 35% at 100% 0%, rgba(244,185,66,.09), transparent 70%) no-repeat,
+    radial-gradient(45% 30% at 0% 22%, rgba(76,110,245,.08), transparent 70%) no-repeat,
+    var(--night);
+}
+html[data-theme="light"] body.detail-page {
+  background:
+    radial-gradient(55% 35% at 100% 0%, rgba(244,185,66,.16), transparent 70%) no-repeat,
+    radial-gradient(45% 30% at 0% 22%, rgba(76,110,245,.07), transparent 70%) no-repeat,
+    var(--night);
+}
+
+/* en-tête : catégorie en doré comme le rôle, titre en grand serif */
+.detail-head .feature-context { text-transform: uppercase; letter-spacing: .1em; font-size: .78rem; }
+.detail-title { font-size: clamp(3rem, 7vw, 6.4rem); }
+.details-title em, .shots h2 em { font-style: italic; color: var(--gold-ink); padding-right: .04em; }
+.details-title, .shots h2 { font-size: clamp(2.4rem, 4.6vw, 4.2rem); letter-spacing: -0.015em; }
+
+/* le projet en bref : quatre blocs sans cadre, séparés par des filets */
+.detail .case { background: none; border: 0; border-radius: 0; gap: 0; margin-top: clamp(44px, 7vh, 72px); }
+.detail .case-cell { background: none; padding: 28px 32px 28px 0; border-top: 1px solid var(--glass-border); }
+.detail .case-cell:nth-child(even) { padding: 28px 0 28px 32px; border-left: 1px solid var(--glass-border); }
+.detail .case-cell h2 { font: italic 400 1.6rem/1.1 var(--font-display); color: var(--gold-ink); margin-bottom: 12px; }
+.detail .case-cell p { color: var(--muted); }
+.detail .case-result { background: none; }
+.detail .case-result p { color: var(--text); }
+
+/* chiffres clés : grands chiffres en serif doré, comme sur l'accueil */
+.detail .stats-grid { background: none; border: 0; border-radius: 0; gap: 0; margin: 0; padding: 28px 0 0; border-top: 1px solid var(--glass-border); }
+.detail .case + .stats-grid { border-radius: 0; margin: 0; }
+.detail .case:has(+ .stats-grid) { border-radius: 0; }
+.detail .stat-card { background: none; padding: 0 24px; border-left: 1px solid var(--glass-border); }
+.detail .stat-card:first-child { padding-left: 0; border-left: 0; }
+.detail .stat-number { font-size: clamp(2.2rem, 3.4vw, 3.2rem); font-weight: 400; line-height: 1; }
+
+/* couverture et captures : le même écrin que les miniatures de l'accueil */
+.detail-cover, .shot {
+  border: 0; box-shadow: none;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(244,185,66,.16), transparent 60%),
+    radial-gradient(100% 90% at 0% 100%, rgba(76,110,245,.13), transparent 60%),
+    var(--night-deep);
+}
+.detail-cover { padding: clamp(14px, 3vw, 40px); border-radius: var(--radius-lg); }
+.detail-cover .media-frame { height: auto; }
+.detail-cover .media-frame img { max-height: 560px; }
+.shot { padding: 10px; border-radius: var(--radius-md); }
+.shot .media-frame { border-radius: 8px; }
+.shot.mobile .media-frame { border-radius: 14px; }
+.shot:hover { border-color: transparent; }
+.shot:hover .media-frame { box-shadow: 0 24px 40px -22px rgba(0,0,0,.75), 0 0 0 1px rgba(244,185,66,.55); }
+html[data-theme="light"] .detail-cover, html[data-theme="light"] .shot {
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(244,185,66,.22), transparent 60%),
+    radial-gradient(100% 90% at 0% 100%, rgba(76,110,245,.10), transparent 60%),
+    #E7EBF3;
+}
+
+/* texte détaillé : titres en serif, cartes et tableau dans le style de l'accueil */
+.detail .prose h3 { font-size: clamp(1.9rem, 2.8vw, 2.6rem); letter-spacing: -0.012em; }
+.detail .prose h4 { font-size: 1.35rem; }
+.detail .info-card { background: var(--glass-bg); border-color: var(--glass-border); border-radius: var(--radius-lg); padding: 22px 24px; }
+.detail .info-card:hover { border-color: rgba(244,185,66,.4); }
+.detail .prose .info-card h4 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 400; }
+.detail .tech-table { border: 0; border-radius: 0; }
+.detail .tech-row { background: none !important; padding: 16px 0; border-top: 1px solid var(--glass-border); }
+.detail .tech-row:last-child { border-bottom: 1px solid var(--glass-border); }
+.detail .tech-row dt { font-family: var(--font-display); font-weight: 400; font-size: 1.2rem; }
+
+/* projet précédent / suivant : sans cadre, titre en grand serif */
+.project-nav .pn-link { background: none; border: 0; border-top: 1px solid var(--glass-border); border-radius: 0; padding: 20px 0 0; }
+.project-nav .pn-link:hover { transform: none; }
+.project-nav .pn-link img { border-radius: 10px; box-shadow: 0 0 0 1px var(--glass-border); }
+.project-nav .pn-title { font-size: clamp(1.5rem, 2.2vw, 2rem); }
+.project-nav .pn-link:hover .pn-title { color: var(--gold-ink); }
+
+/* appel en fin de page */
+.detail-cta { background: radial-gradient(60% 80% at 50% 0%, rgba(244,185,66,.07), transparent 70%), var(--night); border-top: 1px solid var(--glass-border); }
+
+@media (max-width: 700px) {
+  .detail .case-cell, .detail .case-cell:nth-child(even) { padding: 22px 0; border-left: 0; }
+  .detail .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 22px; }
+  .detail .stat-card:nth-child(odd) { padding-left: 0; border-left: 0; }
+}
