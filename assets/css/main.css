@@ -1857,3 +1857,7 @@ html[data-theme="light"] .detail-cover, html[data-theme="light"] .shot {
   #contact { contain-intrinsic-size: auto 2164px; }
   .site-footer-big { contain-intrinsic-size: auto 687px; }
 }
+
+/* Pied de page : son contenu est toujours visible, quelle que soit l'animation d'apparition
+   (seul le soulignement de « Discutons-en » se dessine à l'arrivée) */
+.fx .footer-top[data-reveal] { opacity: 1; transform: none; }
