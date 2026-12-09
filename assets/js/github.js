@@ -8,7 +8,8 @@
   const root = document.querySelector("[data-github]");
   if (!root) return;
 
-  const COLORS = ["#F4B942", "#6C8CFF", "#4ADE80", "#F472B6", "#38BDF8", "#A78BFA", "#FB923C"];
+  // Une seule teinte, l'or du site, en nuances de la plus claire à la plus profonde
+  const COLORS = ["#F4B942", "#FFDFA0", "#C98A1E", "#E9CB8A", "#8C6320", "#B8A27A", "#5E4A2A"];
   const text = {
     fr: { repos: "dépôts publics", last: "dernière activité", langsN: "langages", langs: "Langages", recent: "Derniers dépôts", updated: "mis à jour", other: "Autres", open: "Ouvrir sur GitHub" },
     en: { repos: "public repositories", last: "last activity", langsN: "languages", langs: "Languages", recent: "Latest repositories", updated: "updated", other: "Other", open: "Open on GitHub" }

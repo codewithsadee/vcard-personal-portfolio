@@ -18,7 +18,7 @@
   --gold-hover: #FFCB5C;
   --tag-text: #C8D0DE;
   --prose: #C3CBD9;
-  --faint: #6B768C;
+  --faint: #808BA1;          /* gris le plus pâle : 4,6:1 minimum sur tous les fonds (WCAG AA) */
   --line-strong: #3A4866;
   --line-panel: #33405C;
   --sk-hi: #222D44;
@@ -1118,7 +1118,7 @@ html[data-theme="light"] {
   --gold-soft: rgba(244, 185, 66, 0.2);
   --tag-text: #2B3650;
   --prose: #2A3346;
-  --faint: #737D91;
+  --faint: #636D81;
   --line-strong: #B6C0D0;
   --line-panel: #CAD2DF;
   --sk-hi: #E3E9F2;
