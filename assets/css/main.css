@@ -1619,3 +1619,45 @@ html[data-theme="light"] .site-footer .footer-status .dot { background: #16A34A;
   .site-footer .footer-status .dot { margin-top: .5em; align-self: start; }
   .site-footer .footer-status .pill-time { grid-column: 2; justify-self: start; border-left: 0; padding-left: 0; }
 }
+
+/* ==========================================================
+   Animations : des entrées sur mesure plutôt qu'un fondu générique
+   ========================================================== */
+
+/* par défaut : un fondu discret, à peine une montée */
+.fx [data-reveal] { transform: translateY(14px); transition: opacity .9s var(--ease-out), transform 1s var(--ease-out); transition-delay: var(--reveal-delay, 0ms); }
+
+/* numéro de section : le chiffre apparaît, puis le trait doré se dessine */
+.fx .section-index[data-reveal] { transform: none; }
+.fx .section-index[data-reveal]::after { transform: scaleX(0); transform-origin: left; transition: transform 1.1s var(--ease-out) .25s; }
+.fx .section-index[data-reveal].is-in::after { transform: scaleX(1); }
+
+/* parcours : chaque expérience reste estompée jusqu'au passage de la ligne dorée */
+.fx:not(.fx-reduced) .timeline.is-tracked > li { opacity: .32; transition: opacity .7s var(--ease-out); }
+.fx:not(.fx-reduced) .timeline.is-tracked > li.is-active { opacity: 1; }
+
+/* autres projets : l'image s'ouvre comme un rideau, comme pour les projets phares */
+.fx .project-grid > li[data-reveal] { transform: none; }
+.fx .project-grid > li[data-reveal] .card-media { clip-path: inset(100% 0 0 0 round var(--radius-md)); transition: clip-path 1.2s var(--ease-out) calc(var(--reveal-delay, 0ms) + 100ms); }
+.fx .project-grid > li[data-reveal] .card-media img { transform: scale(1.15); transition: transform 1.6s var(--ease-out) calc(var(--reveal-delay, 0ms) + 100ms); }
+.fx .project-grid > li[data-reveal].is-in .card-media { clip-path: inset(0 0 0 0 round var(--radius-md)); }
+.fx .project-grid > li[data-reveal].is-in .card-media img { transform: none; }
+.fx .project-grid > li[data-reveal].is-in .card a:hover img { transform: scale(1.06); transition-delay: 0ms; }
+
+/* listes (formation, certifications, contact) : les lignes arrivent l'une après l'autre */
+.fx .plain-list[data-reveal], .fx .contact-list[data-reveal] { opacity: 1; transform: none; }
+.fx .plain-list[data-reveal] > li, .fx .contact-list[data-reveal] > li { opacity: 0; transform: translateX(-12px); transition: opacity .7s var(--ease-out), transform .9s var(--ease-out); }
+.fx .plain-list[data-reveal].is-in > li, .fx .contact-list[data-reveal].is-in > li { opacity: 1; transform: none; }
+.fx .plain-list.is-in > li:nth-child(2), .fx .contact-list.is-in > li:nth-child(2) { transition-delay: .08s; }
+.fx .plain-list.is-in > li:nth-child(3), .fx .contact-list.is-in > li:nth-child(3) { transition-delay: .16s; }
+.fx .contact-list.is-in > li:nth-child(4) { transition-delay: .24s; }
+.fx .contact-list.is-in > li:nth-child(5) { transition-delay: .32s; }
+
+/* compétences : un léger zoom qui se pose, sans montée */
+.fx .skills > div[data-reveal] { transform: scale(.97); }
+.fx .skills > div[data-reveal].is-in { transform: none; }
+
+/* pied de page : le soulignement doré de « Discutons-en » se dessine */
+.fx .footer-top[data-reveal] .footer-cta a { background-size: 0 2px; transition: background-size 1.2s var(--ease-out) .5s, color var(--dur-fast); }
+.fx .footer-top[data-reveal].is-in .footer-cta a { background-size: 100% 2px; }
+.fx .footer-top[data-reveal].is-in .footer-cta a:hover { background-size: 0 2px; background-position: 100% 100%; transition-delay: 0ms; }

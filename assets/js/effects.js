@@ -116,8 +116,8 @@
 
   // ── Apparition au défilement ─────────────────────────────
   const REVEAL = [
-    ".section-head > p", ".feature", ".project-grid > li", ".timeline > li",
-    ".two-col > div", ".skills > div", ".contact-grid > *", ".gh-grid > div", ".gh-head > .btn",
+    ".section-head > p", ".section-index", ".feature", ".project-grid > li",
+    ".two-col > div", ".plain-list", ".contact-list", ".skills > div", ".contact-grid > *", ".gh-grid > div", ".gh-head > .btn",
     ".detail-head", ".case-cell", ".details-title", ".stats-grid", ".info-card", ".tech-row", ".flow",
     ".prose > :not(.info-grid):not(.tech-table)", ".shots h2", ".shots-grid > li", ".detail-cta-inner", ".pn-link",
     ".footer-top"
@@ -243,6 +243,7 @@
     });
 
     if (timeline) {
+      timeline.classList.add("is-tracked");
       const r = timeline.getBoundingClientRect();
       const mark = vh * 0.62;
       timeline.style.setProperty("--progress", clamp((mark - r.top) / r.height).toFixed(4));

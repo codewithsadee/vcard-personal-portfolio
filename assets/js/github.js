@@ -85,8 +85,8 @@
       </li>`).join("");
 
     root.querySelector("[data-gh-stats]").innerHTML = `
-      <div><strong>${data.count}</strong><span>${t.repos}</span></div>
-      <div><strong>${Object.keys(counts).length}</strong><span>${t.langsN}</span></div>
+      <div><strong data-count="${data.count}">${data.count}</strong><span>${t.repos}</span></div>
+      <div><strong data-count="${Object.keys(counts).length}">${Object.keys(counts).length}</strong><span>${t.langsN}</span></div>
       <div><strong class="gh-ago">${ago(data.lastPush)}</strong><span>${t.last}</span></div>`;
     root.querySelector("[data-gh-langs]").innerHTML = `
       <h3 class="gh-title">${t.langs}</h3>
