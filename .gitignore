@@ -1,0 +1,10 @@
+# Copies de travail (non publiées)
+CV/
+Claude outputs/
+
+# Fichiers système
+Thumbs.db
+.DS_Store
+
+# Captures d'origine (versions WebP publiées dans assets/images)
+assets/ketsanova captures/
