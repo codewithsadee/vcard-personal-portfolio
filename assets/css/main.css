@@ -1661,3 +1661,31 @@ html[data-theme="light"] .site-footer .footer-status .dot { background: #16A34A;
 .fx .footer-top[data-reveal] .footer-cta a { background-size: 0 2px; transition: background-size 1.2s var(--ease-out) .5s, color var(--dur-fast); }
 .fx .footer-top[data-reveal].is-in .footer-cta a { background-size: 100% 2px; }
 .fx .footer-top[data-reveal].is-in .footer-cta a:hover { background-size: 0 2px; background-position: 100% 100%; transition-delay: 0ms; }
+
+/* ==========================================================
+   Miniatures de projets : un même écrin pour toutes
+   chaque capture est posée, comme une fenêtre, sur le fond nuit éclairé d'or et de bleu
+   ========================================================== */
+.media-inner, .card-media {
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(244,185,66,.16), transparent 60%),
+    radial-gradient(100% 90% at 0% 100%, rgba(76,110,245,.13), transparent 60%),
+    var(--night-deep);
+}
+.media-inner { padding: clamp(14px, 3.4%, 32px); }
+.card-media { padding: clamp(10px, 4%, 16px); }
+.media-frame {
+  display: block; position: relative; width: 100%; height: 100%; overflow: hidden;
+  border-radius: 10px; background: var(--panel);
+  box-shadow: 0 24px 40px -22px rgba(0,0,0,.75), 0 0 0 1px rgba(255,255,255,.08);
+  transform: translateZ(0);
+}
+.card-media .media-frame { border-radius: 8px; }
+.media-frame img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+html[data-theme="light"] .media-inner, html[data-theme="light"] .card-media {
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(244,185,66,.22), transparent 60%),
+    radial-gradient(100% 90% at 0% 100%, rgba(76,110,245,.10), transparent 60%),
+    #E7EBF3;
+}
+html[data-theme="light"] .media-frame { box-shadow: 0 24px 40px -24px rgba(16,26,46,.35), 0 0 0 1px rgba(16,26,46,.08); }
