@@ -117,16 +117,14 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 
 async function notifyOwner(env, f) {
   const owner = env.SENDER_EMAIL || "contact@devwithshanny.com";
-  const text = `Nouveau message depuis le formulaire de devwithshanny.com\n\nNom : ${f.fullname}\nEmail : ${f.email}\nLangue du site : ${f.lang}\n\n${f.message}\n\nRépondre à cet e-mail écrit directement à ${f.email}. Un accusé de réception lui a été envoyé.`;
-  const html = `<div style="font-family:Segoe UI,Arial,sans-serif;font-size:15px;line-height:1.55;color:#1A2438;max-width:600px">
-<p style="margin:0 0 14px;color:#6B768C">Nouveau message depuis le formulaire de devwithshanny.com</p>
-<table style="border-collapse:collapse;margin-bottom:16px">
-<tr><td style="padding:4px 16px 4px 0;color:#6B768C">Nom</td><td style="padding:4px 0"><strong>${esc(f.fullname)}</strong></td></tr>
-<tr><td style="padding:4px 16px 4px 0;color:#6B768C">Email</td><td style="padding:4px 0"><a href="mailto:${esc(f.email)}">${esc(f.email)}</a></td></tr>
-<tr><td style="padding:4px 16px 4px 0;color:#6B768C">Langue</td><td style="padding:4px 0">${f.lang === "en" ? "anglais" : "français"}</td></tr>
-</table>
-<div style="white-space:pre-wrap;background:#F4F5F8;border-left:4px solid #F4B942;padding:14px 16px;border-radius:6px">${esc(f.message)}</div>
-<p style="margin:16px 0 0;color:#6B768C;font-size:13px">Répondre à cet e-mail écrit directement à ${esc(f.email)}. Un accusé de réception lui a été envoyé.</p></div>`;
+  // Notification sobre, comme un message transféré : pas de gabarit ni de couleur
+  const langue = f.lang === "en" ? "en anglais" : "en français";
+  const text = `${f.fullname} <${f.email}> a écrit depuis devwithshanny.com (site ${langue}) :\n\n${f.message}\n\n--\nRépondre à cet e-mail lui écrit directement. Un accusé de réception lui a déjà été envoyé.`;
+  const html = `<!doctype html><html><body style="margin:0;padding:0"><div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#222">
+<p style="margin:0 0 14px">${esc(f.fullname)} &lt;<a href="mailto:${esc(f.email)}">${esc(f.email)}</a>&gt; a écrit depuis devwithshanny.com (site ${langue}) :</p>
+<p style="margin:0 0 18px;white-space:pre-wrap">${esc(f.message)}</p>
+<p style="margin:0;color:#9aa0a6;font-size:12px">Répondre à cet e-mail lui écrit directement. Un accusé de réception lui a déjà été envoyé.</p>
+</div></body></html>`;
   const res = await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST",
     headers: { "api-key": env.BREVO_API_KEY, "Content-Type": "application/json", Accept: "application/json" },
@@ -134,7 +132,7 @@ async function notifyOwner(env, f) {
       sender: { name: "Portfolio devwithshanny.com", email: owner },
       to: [{ email: owner, name: "Shanny Rahajarasony" }],
       replyTo: { email: f.email, name: f.fullname.slice(0, 70) },
-      subject: `Nouveau message de ${f.fullname.slice(0, 60)} (devwithshanny.com)`,
+      subject: `Message de ${f.fullname.slice(0, 60)} via le portfolio`,
       textContent: text,
       htmlContent: html,
       tags: ["message-portfolio"]
