@@ -1363,11 +1363,11 @@ html[data-theme="light"] .cmdk-panel::before, html[data-theme="light"] .stats-ca
 /* Accueil : un espacement par groupe plutôt qu'un écart uniforme.
    disponibilité → titre → texte forment un bloc ; icônes et boutons un autre ; les chiffres un troisième */
 .hero .hero-text { gap: 0; }
-.hero .hero-text > .status-pill { margin-bottom: clamp(18px, 3.2vh, 32px); }
-.hero .hero-text > .hero-sub { margin-top: clamp(14px, 2.4vh, 24px); }
-.hero .hero-text > .hero-socials { margin-top: clamp(22px, 4vh, 40px); }
-.hero .hero-text > .hero-cta { margin-top: clamp(14px, 2.2vh, 20px); }
-.hero .hero-text > .stats-card { margin-top: clamp(28px, 5.4vh, 56px); }
+.hero .hero-text > .status-pill { margin-bottom: clamp(22px, 4vh, 40px); }
+.hero .hero-text > .hero-sub { margin-top: clamp(18px, 3vh, 30px); line-height: 1.75; }
+.hero .hero-text > .hero-socials { margin-top: clamp(28px, 5vh, 52px); }
+.hero .hero-text > .hero-cta { margin-top: clamp(26px, 4.4vh, 44px); }
+.hero .hero-text > .stats-card { margin-top: clamp(44px, 8.4vh, 88px); }
 
 /* ── Recherche Ctrl+K : même langage que l'accueil ─────────────
    pas de cadre doré ni de dégradé ; titres en serif, mot clé en italique doré,
@@ -1596,3 +1596,26 @@ html[data-theme="light"] .timeline > li.is-active .when::before { color: var(--g
 
 /* note sous les créneaux d'appel : même taille que les liens de la barre de navigation */
 .booking-note { font-size: var(--fs-sm); color: var(--muted); margin-top: 16px; line-height: 1.6; }
+
+/* Disponibilité dans le pied de page : sa propre ligne, bien lisible, juste avant l'appel à écrire */
+.site-footer .footer-status {
+  grid-column: 1 / -1; order: 2; justify-self: start; align-self: auto;
+  margin: 8px 0 0; padding: 0; gap: 14px; border: 0; border-radius: 0;
+  background: none !important; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none;
+  font-size: clamp(1.1rem, 1.5vw, 1.35rem); line-height: 1.4; color: var(--text);
+}
+.site-footer .footer-status::before { display: none; }
+.site-footer .footer-status .dot {
+  width: 10px; height: 10px; background: #4ADE80; box-shadow: 0 0 0 5px rgba(74, 222, 128, .16);
+}
+.site-footer .footer-status .pill-time {
+  padding: 0 0 0 16px; border: 0; border-left: 1px solid var(--glass-border); border-radius: 0;
+  background: none !important; font-size: .85em; color: var(--muted);
+}
+.site-footer .footer-status .pill-time time { color: var(--text); }
+html[data-theme="light"] .site-footer .footer-status .dot { background: #16A34A; box-shadow: 0 0 0 5px rgba(22, 163, 74, .14); }
+@media (max-width: 640px) {
+  .site-footer .footer-status { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; row-gap: 8px; }
+  .site-footer .footer-status .dot { margin-top: .5em; align-self: start; }
+  .site-footer .footer-status .pill-time { grid-column: 2; justify-self: start; border-left: 0; padding-left: 0; }
+}
