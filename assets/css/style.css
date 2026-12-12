@@ -1880,3 +1880,63 @@ textarea.form-input::-webkit-resizer { display: none; }
   .timeline-text { max-width: 700px; }
 
 }
+/* Portfolio accessibility and responsive improvements */
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+
+.project-list > .project-item,
+.project-list > .project-item > .content-card {
+  min-width: 0;
+}
+
+.project-list .content-card > .h3 {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+
+.project-list .content-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+}
+
+.project-list .content-card > .h3,
+.project-list .content-card > .project-category,
+.project-list .content-card > .about-text,
+.project-list .content-card > .about-text p {
+  margin: 0;
+}
+
+.project-list .content-card > .about-text {
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 580px) {
+  .project-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .project-list .content-card {
+    padding: 20px;
+  }
+
+  .about-text,
+  .project-list .content-card > .project-category {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .skills-list .h4 {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+  }
+}
