@@ -12,8 +12,8 @@ export const profile = {
   name: 'Daniel Rajakumar',
   role: 'Software Engineer',
   tagline:
-    'Full-stack software engineer building reliable applications, retrieval systems, and evaluation tooling with Next.js, TypeScript, and PostgreSQL.',
-  location: 'Mahwah, NJ',
+    'Full-stack, cloud, and applied AI software engineer building reliable web and mobile apps, retrieval systems, and AWS infrastructure.',
+  location: 'New York City Metropolitan Area',
   email: 'contact@danielrajakumar.com',
   phone: '+1 (609) 388-1811',
   resumeUrl: '/resume.pdf',
@@ -22,16 +22,16 @@ export const profile = {
     available: true,
   },
   currentRole: {
-    title: 'Software Engineering Intern',
+    title: 'Manufacturing Excellence Intern, Software Engineering',
     organization: 'dsm-firmenich',
   },
   avatar: '/assets/images/profile-picture-11.png',
   ogAvatar: '/assets/images/profile-picture-11-og.png',
   about: [
-    "I'm a software engineer and a 2026 Computer Science graduate of Ramapo College of New Jersey. Right now I'm a software engineering intern at dsm-firmenich, where I build an internal assessment platform used across the company's manufacturing network.",
-    'At dsm-firmenich, I replaced 22 tracking spreadsheets with a Next.js and TypeScript application for 50+ employees across 8 manufacturing sites. I also built an Excel import pipeline for 500+ records per upload, integrated company single sign-on, and deployed the platform to AWS on Amazon RDS for PostgreSQL.',
-    'Outside of work, I build and maintain RockyGPT, a source-grounded campus assistant. Most of my time goes into its PostgreSQL and pgvector retrieval pipeline, validation layers, and an evaluation harness with 2,200+ scored queries and 43 automated test suites.',
-    "I'm looking for full-time software engineering roles where I can build reliable products with teams that care about strong technical fundamentals.",
+    "I'm a software engineer and a June 2026 Computer Science graduate of Ramapo College of New Jersey. Right now I'm a software engineering intern at dsm-firmenich (extended through December 2026), where I built and launched an internal health-assessment platform in beta as the sole developer, consolidating 22 spreadsheets into one workflow designed for 50+ production managers.",
+    'At dsm-firmenich, I designed a PostgreSQL and Drizzle ORM schema for autosaved drafts, answer-level attribution, immutable submission snapshots, and version checks, plus a transactional ExcelJS import pipeline validating 500+ records per upload (saving 2 hours per cycle and cutting invalid records by 40%). I also implemented Microsoft Entra ID SSO with server-enforced RBAC, deployed multi-AZ AWS infrastructure (ECS Fargate, RDS PostgreSQL, Secrets Manager, CloudWatch Logs) via TypeScript AWS CDK and keyless GitHub Actions OIDC, ran a two-week beta in Spain with ~15 testers, fixed a live storage bug, and secured approval for a multi-country rollout.',
+    'Outside of work, I build RockyGPT, a source-grounded campus assistant in Next.js, React, and FastAPI (Python) using an embedded ~6 MB LadybugDB knowledge graph, a custom int8 vector index shrinking 47,000 embeddings by 75% with 99.5% top-10 recall within 512 MB of RAM, and 2,100+ automated tests (cutting answer-generation costs by 46.7% and raising dual-grader acceptance from 66.7% to 78% across 150 benchmark runs). I also shipped ScoreBiteZ to the iOS App Store using React Native, Expo, Express, Upstash Redis write locking, and daily Gemini verification.',
+    "I'm looking for full-time New Grad / Early Career Software Engineering roles starting January 2027 where I can take end-to-end ownership of reliable products and systems.",
   ],
 }
 
@@ -49,24 +49,29 @@ export const education: TimelineItem[] = [
       'Presidential Scholarship Recipient (full-tuition merit award)',
     ],
     coursework: [
+      'Software Design',
+      'Data Structures',
+      'Database Design',
+      'Operating Systems',
+      'Web Application Development',
+      'Machine Learning',
       'Computer Vision',
       'Data Analysis & Visualization',
-      'Machine Learning',
-      'Web App Development',
     ],
   },
 ]
 
 export const professionalExperience: TimelineItem[] = [
   {
-    title: 'Manufacturing Excellence Intern, Software Engineering',
+    title: 'Manufacturing Excellence Intern, Software Engineering (extended into fall)',
     org: 'dsm-firmenich – Plainsboro, NJ',
     range: 'Jun 2026 — Present',
     details: [
-      'Replaced 22 tracking spreadsheets with a Next.js and TypeScript application for 50+ employees across 7 business units and 8 manufacturing sites, centralizing assessment rubrics, element scoring, and reviewer submissions.',
-      'Cut data-entry time by 2 hours per assessment cycle and reduced invalid records by 40% by designing an Excel import pipeline with ExcelJS that validates and migrates 500+ records per upload.',
-      'Integrated Microsoft Entra ID through NextAuth v5 for company single sign-on, removing the need for a separate user store, and enforced email-driven manager/reviewer role gating on every protected route.',
-      'Resolved an Edge-runtime auth failure by splitting provider config out of the middleware, and deployed the app to an AWS sandbox on Amazon RDS for PostgreSQL, which I maintain through ongoing releases.',
+      'Built and launched a beta assessment platform as the sole developer, replacing 22 spreadsheets with a single Next.js and TypeScript workflow designed for 50+ production managers.',
+      'Designed a PostgreSQL schema with Drizzle ORM to autosave drafts, track each reviewer’s edits, and preserve submitted assessments as immutable snapshots, adding version checks to reject stale submissions.',
+      'Built a transactional ExcelJS import pipeline that validates 500+ records per upload, saving 2 hours per assessment cycle and reducing invalid records by 40%.',
+      'Enforced role-based access by business unit and site with Microsoft Entra ID SSO and server-side checks, and deployed the application to AWS ECS Fargate with GitHub Actions.',
+      'Ran a two-week beta in Spain with about 15 testers, resolved a production storage bug, and worked with international stakeholders to secure approval for a multi-country rollout.',
     ],
   },
 ]
@@ -77,9 +82,20 @@ export const resumeProjects: TimelineItem[] = [
     org: 'rockygpt.danielrajakumar.com',
     range: 'Jan 2026 — Present',
     details: [
-      'Built a full-stack campus assistant with Next.js 16, React 19, and TypeScript that answers questions on dining, events, directories, transit, housing, and safety, returning every answer with linked sources at a 2.1s median response time.',
-      'Eliminated redundant embedding cost by engineering a PostgreSQL/pgvector retrieval pipeline with 1,536-dimension embeddings and content-addressed chunk storage that re-embeds only when source text or model changes.',
-      'Raised intent-classification accuracy from 72.6% to 83.9% and outcome accuracy to 100% by building an eval harness spanning 2,200+ scored queries and 43 automated test suites covering retrieval safety, privacy, and rate limiting.',
+      'Built a campus chatbot with Next.js, React, and FastAPI (Python) that answers students’ questions with links to Ramapo sources and streams progress updates to the browser using server-sent events.',
+      'Reduced vector index size by 75% with int8 quantization, retaining 99.5% top-10 recall across 400 queries and keeping the service within 512 MB of RAM.',
+      'Redesigned the LLM answer generator, cutting generation costs by 46.7% and raising the share of answers accepted by both graders from 66.7% to 78% across 150 benchmark runs.',
+      'Built 2,100+ automated tests across the Python backend and TypeScript data pipelines.',
+    ],
+  },
+  {
+    title: 'ScoreBiteZ – Restaurant Deals App',
+    org: 'scorebitez.app',
+    range: 'Nov 2026 — Present',
+    details: [
+      'Shipped a restaurant deals app to the iOS App Store using React Native, Expo, and TypeScript; built an Android version and added over-the-air updates, saved restaurant preferences, and daily push notifications.',
+      'Built a REST API with Express and Upstash Redis to serve active deals, serializing writes with a lock to prevent concurrent updates from overwriting one another.',
+      'Automated daily deal discovery with Gemini and Vercel Cron, checking each offer against an official source, filtering duplicates, and preserving active deals when a lookup failed.',
     ],
   },
   {
@@ -96,7 +112,7 @@ export const resumeProjects: TimelineItem[] = [
 
 export const leadership: TimelineItem[] = [
   {
-    title: 'Lead, Google Developer Student Club',
+    title: 'Founding Lead, Google Developer Student Club',
     org: 'Ramapo College',
     range: 'Aug 2023 — May 2025',
     details: [
@@ -118,19 +134,19 @@ export const leadership: TimelineItem[] = [
 export const resumeSkillGroups = [
   {
     label: 'Languages',
-    items: ['TypeScript', 'JavaScript', 'Python', 'C++', 'Java', 'SQL', 'HTML/CSS'],
+    items: ['TypeScript', 'JavaScript', 'Python', 'Java', 'SQL', 'C++'],
   },
   {
     label: 'Frameworks & Libraries',
-    items: ['Next.js', 'React', 'Node.js', 'NextAuth', 'Tailwind CSS', 'Playwright', 'ExcelJS'],
+    items: ['React', 'Next.js', 'Node.js', 'Express', 'FastAPI', 'React Native', 'Expo', 'Drizzle ORM'],
   },
   {
     label: 'Databases & Cloud',
-    items: ['PostgreSQL', 'pgvector', 'Redis', 'AWS RDS', 'Microsoft Entra ID'],
+    items: ['PostgreSQL', 'Redis', 'AWS (ECS Fargate, RDS, CDK, ECR)', 'Docker', 'Microsoft Entra ID'],
   },
   {
     label: 'Tools & APIs',
-    items: ['Git/GitHub', 'OpenAI API', 'REST APIs', 'embeddings/RAG'],
+    items: ['Git', 'GitHub Actions', 'Playwright', 'REST APIs', 'OpenAI API', 'Gemini API', 'ExcelJS'],
   },
 ]
 
@@ -138,19 +154,19 @@ export const services: Service[] = [
   {
     title: 'Full-stack applications',
     description:
-      'Build end-to-end products with Next.js, React, TypeScript, Node.js, and PostgreSQL.',
+      'Build end-to-end web and mobile products with Next.js, React, React Native, TypeScript, FastAPI, and PostgreSQL.',
     icon: 'dev',
   },
   {
     title: 'Retrieval & evaluation systems',
     description:
-      'Create source-grounded AI workflows with pgvector, OpenAI APIs, automated evaluations, and regression testing.',
+      'Design source-grounded AI pipelines with embedded knowledge graphs, quantized vector search, claim verification, and automated evaluation harnesses.',
     icon: 'data',
   },
   {
     title: 'Secure internal platforms',
     description:
-      'Integrate SSO, role-based access, data imports, and PostgreSQL on AWS into dependable business tools.',
+      'Integrate Microsoft Entra ID SSO, role-based access, automated data pipelines, and AWS cloud infrastructure.',
     icon: 'systems',
   },
   {
@@ -171,7 +187,7 @@ export const testimonials: Testimonial[] = [
 export const clients: Client[] = [
   // { name: "client-1", logo: "/assets/images/logo-1.svg" },
   // { name: "client-2", logo: "/assets/images/logo-2.svg" },
-  // { name: "client-3", logo: "/assets/images/logo-3.svg" },
+  // { name: "client-3", logo: "/assets/images/logo-2.svg" },
   // { name: "client-4", logo: "/assets/images/logo-4.svg" },
   // { name: "client-5", logo: "/assets/images/logo-5.svg" },
   // { name: "client-6", logo: "/assets/images/logo-6.svg" },
@@ -183,14 +199,17 @@ export const projects: Project[] = [
     category: 'Web development',
     period: 'Jan 2026 — Present',
     description:
-      'Built a source-grounded campus assistant with Next.js 16, React 19, and TypeScript that answers questions on dining, events, directories, transit, housing, and safety, returning every answer with linked sources at a 2.1s median response time. Its PostgreSQL and pgvector retrieval pipeline uses 1,536-dimension embeddings and content-addressed chunk storage, while an evaluation harness spanning 2,200+ scored queries and 43 automated test suites raised intent-classification accuracy from 72.6% to 83.9% and outcome accuracy to 100%.',
+      'Source-grounded Ramapo campus assistant in Next.js, React, and FastAPI (Python) using server-sent events and an embedded ~6 MB LadybugDB knowledge graph (avoiding live scraping at runtime). Implemented a custom int8 vector index shrinking 47,000 embeddings by 75% with 99.5% top-10 recall within 512 MB of RAM, redesigned answer generation to cut cost by 46.7% and raise dual-grader acceptance from 66.7% to 78% across 150 benchmark runs, and built 2,100+ automated tests.',
     tech: [
-      'Next.js 16',
+      'Next.js',
+      'React',
       'TypeScript',
+      'FastAPI',
+      'Python',
       'PostgreSQL',
-      'pgvector',
+      'LadybugDB',
+      'Cloudflare R2',
       'OpenAI API',
-      'Redis',
     ],
     image: '/assets/images/projects/RockyGPT/thumbnail.png',
     status: 'In Progress',
@@ -202,17 +221,65 @@ export const projects: Project[] = [
     ],
   },
   {
+    title: 'ScoreBiteZ: Restaurant Deals App',
+    category: 'Applications',
+    period: 'Nov 2026 — Present',
+    description:
+      'Shipped a restaurant deals app to the iOS App Store using React Native, Expo, and TypeScript (plus an Android build), with EAS Update over-the-air releases, saved restaurant preferences, and daily push notifications. Backed by an Express and Upstash Redis REST API with write locking and an automated daily Gemini + Vercel Cron pipeline verifying offers against official restaurant sources.',
+    tech: [
+      'React Native',
+      'Expo',
+      'TypeScript',
+      'Express',
+      'Upstash Redis',
+      'Gemini API',
+      'Vercel Cron',
+    ],
+    image: '/assets/images/projects/ScoreBiteZ/thumbnail.png',
+    status: 'Shipped',
+    links: [
+      {
+        label: 'Live site',
+        href: 'https://scorebitez.app',
+      },
+    ],
+    screenshots: [
+      {
+        src: '/assets/images/projects/ScoreBiteZ/1-deals.png',
+        caption: 'Active Deals Feed',
+      },
+      {
+        src: '/assets/images/projects/ScoreBiteZ/2-picker.png',
+        caption: 'Restaurant Preferences Picker',
+      },
+      {
+        src: '/assets/images/projects/ScoreBiteZ/3-coming-up.png',
+        caption: 'Upcoming Deals Schedule',
+      },
+      {
+        src: '/assets/images/projects/ScoreBiteZ/4-notifications.png',
+        caption: 'Daily Push Notification Settings',
+      },
+      {
+        src: '/assets/images/projects/ScoreBiteZ/5-dark.png',
+        caption: 'Dark Mode Experience',
+      },
+    ],
+  },
+  {
     title: 'Bubble PoppAR',
     category: 'Applications',
     period: 'Feb 2026',
     description:
-      'Finished runner-up at HackRamapo 2026, an MLH Official 2026 Season event, with a six-hour prototype built with one teammate, then rebuilt and expanded it solo. This two-player webcam game uses MediaPipe for hand and eye gesture tracking, Three.js for rendering, and Socket.IO for real-time multiplayer with server-authoritative scoring.',
+      'Finished runner-up at HackRamapo 2026, an MLH Official 2026 Season event, with a six-hour prototype built with one teammate, then rebuilt and expanded it solo. This two-player webcam game uses MediaPipe for hand and eye gesture tracking, Three.js for rendering, WebRTC for video streaming, and Express + Socket.IO for real-time multiplayer with server-authoritative scoring.',
     tech: [
       'TypeScript',
       'Next.js',
       'React',
       'MediaPipe',
       'Three.js',
+      'WebRTC',
+      'Express',
       'Socket.IO',
       'Docker',
     ],
@@ -291,7 +358,7 @@ export const projects: Project[] = [
       },
       {
         label: 'Source code',
-        href: 'https://github.com/daniel-rajakumar/CanogaGame',
+        href: 'https://github.com/daniel-rajakumar/canoga-game',
       },
     ],
     screenshots: [

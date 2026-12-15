@@ -1,5 +1,6 @@
 import "./globals.css";
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import Script from "next/script";
 import { Poppins } from "next/font/google";
 import { profile } from "@/lib/data";
@@ -10,7 +11,6 @@ const poppins = Poppins({
     display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 const plausibleDomain = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
 const plausibleSrc = process.env.NEXT_PUBLIC_PLAUSIBLE_SRC ?? "https://plausible.io/js/script.js";
 const umamiWebsiteId = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID;
@@ -20,26 +20,45 @@ const gaDebug = process.env.NEXT_PUBLIC_GA_DEBUG === "true" || process.env.NODE_
 const title = `${profile.name} | ${profile.role}`;
 const description = profile.tagline;
 
-export const metadata: Metadata = {
-    metadataBase: new URL(siteUrl),
-    title,
-    description,
-    icons: {
-        icon: [{ url: "/icon?v=2" }],
-        apple: [{ url: "/apple-icon?v=2" }],
-    },
-    openGraph: {
+export async function generateMetadata(): Promise<Metadata> {
+    const headerStore = await headers();
+    const host = headerStore.get("x-forwarded-host") ?? headerStore.get("host");
+    const forwardedProto = headerStore.get("x-forwarded-proto");
+    const protocol = forwardedProto ?? (host?.startsWith("localhost") ? "http" : "https");
+    const fallbackUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+    const siteUrl = host ? `${protocol}://${host}` : fallbackUrl;
+    const socialImageUrl = new URL("/og.png", siteUrl).toString();
+
+    return {
+        metadataBase: new URL(siteUrl),
         title,
         description,
-        type: "website",
-        url: siteUrl,
-    },
-    twitter: {
-        card: "summary_large_image",
-        title,
-        description,
-    },
-};
+        icons: {
+            icon: [{ url: "/icon?v=2" }],
+            apple: [{ url: "/apple-icon?v=2" }],
+        },
+        openGraph: {
+            title,
+            description,
+            type: "website",
+            url: siteUrl,
+            images: [
+                {
+                    url: socialImageUrl,
+                    width: 1200,
+                    height: 630,
+                    alt: `${profile.name} - ${profile.role}`,
+                },
+            ],
+        },
+        twitter: {
+            card: "summary_large_image",
+            title,
+            description,
+            images: [socialImageUrl],
+        },
+    };
+}
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
     return (
